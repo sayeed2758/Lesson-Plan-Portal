@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f2e8" />
+  <meta name="description" content="EZEE VISION CHAMPUA Lesson Plan Portal — a simple, organised teaching workspace for Classes 6 to 10." />
+  <title>EZEE VISION CHAMPUA | Lesson Plan Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNavigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+
+        <nav class="main-navigation" id="mainNavigation" aria-label="Main navigation">
+          <a class="nav-link active" href="#home" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
+            <span>Home</span>
+          </a>
+          <a class="nav-link" href="#classes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21" /></svg>
+            <span>Classes</span>
+          </a>
+        </nav>
+
+        <div class="header-tools" aria-label="Portal preferences">
+          <button class="icon-button future-tool" type="button" data-feature="Sound settings" aria-label="Sound settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12" /></svg>
+          </button>
+          <button class="icon-button future-tool" type="button" data-feature="Theme settings" aria-label="Theme settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.6-3.9 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.5-4-8.2-9-8.2Z" /><path d="M7.5 10h.01M10 7.2h.01M14.5 7.5h.01M17 10.5h.01" /></svg>
+          </button>
+          <button class="icon-button future-tool optional-tool" type="button" data-feature="Teaching timer" aria-label="Teaching timer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" /></svg>
+          </button>
+          <button class="icon-button future-tool optional-tool" type="button" data-feature="Notifications" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu-panel" id="mobileMenuPanel" hidden>
+        <a href="#home">Home</a>
+        <a href="#classes">Classes 6–10</a>
+        <a href="#about">About the portal</a>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero-section" aria-labelledby="welcomeTitle">
+        <div class="leaf-decoration leaf-decoration-top" aria-hidden="true"></div>
+        <div class="leaf-decoration leaf-decoration-bottom" aria-hidden="true"></div>
+
+        <div class="brand-mark" aria-label="EZEE VISION CHAMPUA logo">
+          <div class="brand-mark-inner">
+            <svg viewBox="0 0 64 48" aria-hidden="true" class="cap-icon">
+              <path d="m4 17 28-13 28 13-28 13L4 17Z" />
+              <path d="M15 23v11c10 7 24 7 34 0V23L32 31 15 23Z" />
+              <path d="M59 18v17" />
+              <circle cx="59" cy="38" r="2.5" />
+            </svg>
+            <span class="brand-initials">EV</span>
+            <span class="brand-caption">CHAMPUA</span>
+          </div>
+        </div>
+
+        <p class="eyebrow">TEACHER WORKSPACE</p>
+        <h1 id="welcomeTitle">Welcome to<br /><span>EZEE VISION CHAMPUA</span></h1>
+        <div class="hero-divider" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path d="m12 2 2.6 6.1L21 11l-6.4 2.8L12 20l-2.6-6.2L3 11l6.4-2.9L12 2Z" /></svg><span></span></div>
+        <p class="hero-tagline">Teaching Made Simple, Systematic &amp; Meaningful</p>
+        <p class="hero-description">Plan every lesson clearly. Keep every class on track.</p>
+      </section>
+
+      <section class="search-section" aria-label="Search classes">
+        <label class="search-box" for="classSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg>
+          <input id="classSearch" type="search" placeholder="Search classes (Class 6, Class 9...)" autocomplete="off" />
+          <span class="search-shortcut">⌕</span>
+        </label>
+      </section>
+
+      <section class="classes-section" id="classes" aria-labelledby="classesTitle">
+        <div class="section-heading-row">
+          <div class="section-title-wrap">
+            <span class="section-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c4 3 8 3 12 0v-5M22 9v7"/></svg></span>
+            <div>
+              <p class="section-kicker">YOUR TEACHING SPACE</p>
+              <h2 id="classesTitle">Classes</h2>
+            </div>
+          </div>
+          <span class="active-count"><i></i> 5 Classes</span>
+        </div>
+
+        <div class="class-grid" id="classGrid">
+          <button class="class-card" type="button" data-class="6" aria-label="Open Class 6 workspace">
+            <span class="class-number">06</span><span class="class-label">CLASS</span>
+            <span class="class-name">Class 6</span><span class="class-subtitle">Teaching workspace</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="class-card" type="button" data-class="7" aria-label="Open Class 7 workspace">
+            <span class="class-number">07</span><span class="class-label">CLASS</span>
+            <span class="class-name">Class 7</span><span class="class-subtitle">Teaching workspace</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="class-card" type="button" data-class="8" aria-label="Open Class 8 workspace">
+            <span class="class-number">08</span><span class="class-label">CLASS</span>
+            <span class="class-name">Class 8</span><span class="class-subtitle">Teaching workspace</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="class-card" type="button" data-class="9" aria-label="Open Class 9 workspace">
+            <span class="class-number">09</span><span class="class-label">CLASS</span>
+            <span class="class-name">Class 9</span><span class="class-subtitle">Teaching workspace</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="class-card class-card-wide" type="button" data-class="10" aria-label="Open Class 10 workspace">
+            <span class="class-number">10</span><span class="class-label">CLASS</span>
+            <span class="class-name">Class 10</span><span class="class-subtitle">Teaching workspace</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="no-results" id="noResults" hidden>No matching class found. Try Class 6 to Class 10.</p>
+      </section>
+
+      <section class="portal-note" id="about">
+        <div class="note-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></div>
+        <div class="note-copy">
+          <h2>Your lessons, organised in one place</h2>
+          <p>Choose a class to prepare for its lesson-planning workspace. Subject, chapter, classwork and homework tools will be connected in the next build phases.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-brand">EZEE VISION CHAMPUA</span>
+      <span>LESSON PLAN PORTAL</span>
+      <span class="footer-year">© <span id="currentYear"></span></span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="class-dialog" id="classDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-topline"><span class="dialog-mark">EV</span><button class="dialog-close" id="dialogClose" type="button" aria-label="Close">×</button></div>
+    <p class="dialog-kicker">TEACHING WORKSPACE</p>
+    <h2 id="dialogTitle">Class 6</h2>
+    <p class="dialog-message">This class workspace is ready for the next build phase. Subject, book, chapter and topic selection will be added in the Lesson Plan Builder.</p>
+    <button class="dialog-action" id="dialogOk" type="button">Got it</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
