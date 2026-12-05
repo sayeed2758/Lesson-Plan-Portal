@@ -1,28 +1,25 @@
-# EZEE VISION CHAMPUA — Lesson Plan Portal (Phase 1)
+# EZEE VISION CHAMPUA – Lesson Plan Portal (Phase 2)
 
-This is the Phase 1 mobile-first homepage and visual foundation.
+A mobile-first teaching portal prototype with the supplied EV logo, four animated themes, and twelve selectable sound profiles.
 
-## Files
-- `index.html` — page structure and homepage content
-- `style.css` — Sage Botanical default styling and responsive layout
-- `script.js` — mobile menu, class search, class preview dialog, and Phase 2 feature notices
+## Run on Android with Spck Editor
+1. Extract `ezee-vision-lesson-plan-phase2.zip`.
+2. Open the extracted folder as a project in Spck Editor.
+3. Open `index.html` and use Preview.
+4. Tap the speaker icon to open Sound Effects & Packs. Turn Sound ON once to allow the browser to start audio.
+5. Use **Test Sound** to preview any profile, then **Select** to make it the active tap sound.
+6. Use the palette icon to switch between Purple White, Sage Botanical, Royal Gold, and Dark Violet.
 
-## Open in Spck Editor (Android)
-1. Download and extract `ezee-vision-lesson-plan-phase1.zip`.
-2. In Spck Editor, open the extracted project folder.
-3. Open `index.html` and tap Preview (or use the browser preview option).
-4. Keep all three files in the same folder.
+## Phase 2 features
+- Supplied gold-and-navy EV logo stored at `assets/ev-logo.png`.
+- Four distinct CSS motion-graphic scenes, including large botanical leaves, purple glow/ribbons, royal-gold light rays, and dark-violet neon rings.
+- Twelve Web Audio sound profiles. The audio is synthesized in the browser; separate MP3 files are not required.
+- Sound ON/OFF and volume slider.
+- Theme, active sound pack, sound preference and volume are remembered in browser local storage.
+- Smooth button transitions, no unwanted mobile tap highlight or text-selection flash on controls.
+- Class 6–10 home screen and search from Phase 1.
 
-An internet connection is used to load the Google Fonts. The page still works with fallback system fonts if offline.
-
-## What's included in Phase 1
-- Responsive top navigation and mobile menu
-- EZEE VISION CHAMPUA logo mark and welcome hero
-- Class 6–10 cards
-- Working class search
-- Class preview dialog
-- Header entry points for sound and theme settings, currently informing that those controls arrive in Phase 2
-
-## Planned next phases
-- Phase 2: four animated themes and selectable sound packs
-- Phase 3: full mandatory lesson-plan workflow and message generator
+## Notes
+- Browser audio requires a user gesture. Turn Sound ON or tap **Test Sound** after the page loads.
+- The lesson-plan form, subject/chapter/topic data, and group-message generation are planned for Phase 3.
+- This is a static front-end prototype; it does not yet include a server or teacher login/database.
