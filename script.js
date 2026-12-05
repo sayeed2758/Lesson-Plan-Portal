@@ -506,6 +506,20 @@
       return;
     }
     const message = makeLessonMessage();
+    const record = {
+      classNumber: planClass.value,
+      dateLabel: planDate.value,
+      subject: planSubject.value,
+      bookPart: getSelectedText(planBookPart),
+      chapter: planChapter.value === '__manual__' ? manualChapter.value.trim() : getSelectedText(planChapter),
+      topic: planTopic.value === '__manual__' ? manualTopic.value.trim() : getSelectedText(planTopic),
+      lessonType: lessonType.value === 'other' ? otherLessonType.value.trim() : lessonType.value,
+      classworkStatus: selectedClassworkStatus(),
+      classwork: $('#classworkDescription').value.trim(),
+      homework: $('#homeworkDescription').value.trim(),
+      message
+    };
+    window.dispatchEvent(new CustomEvent('ezee:lesson-created', { detail: record }));
     showMessagePreview(message);
   });
 

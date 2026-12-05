@@ -55,6 +55,11 @@
         <a class="hero-cta" href="#classes"><span>＋</span> Create Today's Lesson Plan</a>
       </section>
 
+      <section class="cloud-account" aria-label="Teacher cloud account">
+        <div class="cloud-account-copy"><span class="cloud-status-dot" id="cloudStatusDot"></span><div><strong id="cloudStatusTitle">Teacher Cloud Workspace</strong><small id="cloudStatusText">Sign in to save lessons and view history across devices.</small></div></div>
+        <div class="cloud-account-actions"><button class="secondary-action" id="teacherSignIn" type="button">Teacher Sign In</button><button class="primary-action" id="teacherHistory" type="button">Lesson History</button></div>
+      </section>
+
       <section class="search-section"><label class="search-box" for="classSearch"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="classSearch" type="search" placeholder="Search classes (Class 6, Class 9...)" autocomplete="off"><span class="search-shortcut">⌕</span></label></section>
 
       <section class="classes-section" id="classes">
@@ -73,6 +78,25 @@
     </main>
     <footer class="site-footer"><span class="footer-brand">EZEE VISION CHAMPUA</span><span>LESSON PLAN PORTAL</span><span>© <span id="currentYear"></span></span></footer>
   </div>
+
+  <dialog class="settings-dialog account-dialog" id="accountDialog">
+    <div class="dialog-header"><div><p class="dialog-kicker">SECURE TEACHER ACCESS</p><h2>Teacher Account</h2><p class="dialog-subtitle">Use your teacher email and password to sync lesson records.</p></div><button class="close-button" data-close="accountDialog" type="button" aria-label="Close">×</button></div>
+    <form id="teacherAuthForm" class="account-form">
+      <label class="field"><span>Teacher Email <b>*</b></span><input id="teacherEmail" type="email" autocomplete="username" required placeholder="teacher@example.com"></label>
+      <label class="field"><span>Password <b>*</b></span><input id="teacherPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+      <p class="field-hint" id="authModeHint">Sign in to your existing teacher account. New teachers can create an account using the option below.</p>
+      <div class="account-actions"><button class="primary-action" id="authSubmit" type="submit">Sign In</button><button class="secondary-action" id="authModeToggle" type="button">Create Account</button></div>
+      <button class="secondary-action signout-action" id="teacherSignOut" type="button" hidden>Sign Out</button>
+    </form>
+    <p class="message-footnote">Each teacher sees their own saved lesson history. Account creation should be enabled only for trusted staff; restrict access before sharing the portal publicly.</p>
+  </dialog>
+
+  <dialog class="settings-dialog history-dialog" id="historyDialog">
+    <div class="dialog-header"><div><p class="dialog-kicker">YOUR SAVED RECORDS</p><h2>Lesson History</h2><p class="dialog-subtitle" id="historySubtitle">Sign in to load your cloud lesson records.</p></div><button class="close-button" data-close="historyDialog" type="button" aria-label="Close">×</button></div>
+    <div class="history-toolbar"><input id="historySearch" type="search" placeholder="Search class, subject or chapter..."><button class="secondary-action" id="historyRefresh" type="button">Refresh</button></div>
+    <div class="history-list" id="historyList"><div class="history-empty">Your saved lesson records will appear here after teacher sign-in.</div></div>
+    <div class="dialog-footer"><p><strong id="historyCount">0 lessons</strong></p><button class="primary-action" data-close="historyDialog" type="button">Done</button></div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -133,5 +157,6 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script type="module" src="firebase-cloud.js"></script>
 </body>
 </html>
