@@ -31,3 +31,134 @@ body[data-theme="sage"] .motion-shape::before{content:"";position:absolute;left:
 body[data-theme="sage"] .scene-glow{background:repeating-linear-gradient(132deg,transparent 0 20px,rgba(92,119,78,.045) 21px 23px),radial-gradient(ellipse at 50% 48%,transparent 35%,rgba(225,222,197,.18) 100%);opacity:.9;mix-blend-mode:multiply}
 @keyframes sage-leaf-drift{0%{transform:translate3d(-1vw,0,0) rotate(-17deg) scale(.94)}50%{transform:translate3d(2vw,5vh,0) rotate(2deg) scale(1.03)}100%{transform:translate3d(7vw,10vh,0) rotate(20deg) scale(1.11)}}
 @media(prefers-reduced-motion:reduce){body[data-theme="sage"] .motion-shape{animation:none!important}}
+
+/* PHASE 3 — stronger gold emblem lighting and faster learning-themed motion */
+.learning-motifs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:#b58b24;opacity:.22}
+.learning-motif{position:absolute;display:block;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 8px 18px rgba(163,123,24,.14));will-change:transform}
+.motif-book{width:clamp(170px,27vw,330px);left:-3%;top:24%;animation:motif-flight-book 8.2s ease-in-out infinite}
+.motif-cap{width:clamp(170px,25vw,310px);right:-4%;top:8%;animation:motif-flight-cap 7.1s ease-in-out infinite}
+.motif-pencil{width:clamp(155px,22vw,275px);right:3%;bottom:5%;animation:motif-flight-pencil 6.8s ease-in-out infinite}
+.motif-atom{width:clamp(150px,21vw,250px);left:33%;bottom:12%;animation:motif-flight-atom 9.1s ease-in-out infinite}
+@keyframes motif-flight-book{0%,100%{transform:translate3d(-2vw,0,0) rotate(-13deg) scale(.94)}50%{transform:translate3d(10vw,-8vh,0) rotate(9deg) scale(1.12)}}
+@keyframes motif-flight-cap{0%,100%{transform:translate3d(0,0,0) rotate(10deg) scale(.92)}50%{transform:translate3d(-10vw,10vh,0) rotate(-9deg) scale(1.13)}}
+@keyframes motif-flight-pencil{0%,100%{transform:translate3d(0,0,0) rotate(-24deg)}50%{transform:translate3d(-8vw,-9vh,0) rotate(18deg)}}
+@keyframes motif-flight-atom{0%,100%{transform:translate3d(0,0,0) rotate(0) scale(.88)}50%{transform:translate3d(5vw,-8vh,0) rotate(180deg) scale(1.12)}}
+
+.hero-section{padding-top:54px}
+.logo-aura{position:absolute;z-index:-1;top:27px;left:50%;width:clamp(185px,26vw,250px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,226,119,.62) 0%,rgba(230,180,48,.33) 36%,rgba(208,157,32,.11) 58%,transparent 72%);filter:blur(3px);animation:gold-aura-pulse 3.5s ease-in-out infinite}
+.logo-aura::before,.logo-aura::after{content:"";position:absolute;inset:8%;border:2px solid rgba(210,163,44,.55);border-radius:50%;box-shadow:0 0 25px rgba(218,171,49,.45),inset 0 0 24px rgba(240,199,82,.2)}
+.logo-aura::after{inset:-7%;border-width:1px;border-style:dashed;border-color:rgba(205,158,38,.5);animation:gold-aura-spin 13s linear infinite}
+.brand-logo{position:relative;z-index:1;width:clamp(132px,19vw,174px);margin-bottom:19px;filter:drop-shadow(0 0 10px rgba(255,215,84,.8)) drop-shadow(0 12px 17px rgba(55,39,7,.24));animation:logo-float 3.4s ease-in-out infinite}
+.hero-orbit{border-color:rgba(211,166,53,.47);border-width:2px;box-shadow:0 0 100px rgba(220,173,49,.22),inset 0 0 75px rgba(220,173,49,.16);animation-duration:13s;opacity:.75}
+.hero-cta{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:13px 21px;border:1px solid color-mix(in srgb,var(--gold) 64%,var(--accent));border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:white;font-weight:800;font-size:13px;letter-spacing:.2px;box-shadow:0 9px 25px var(--glow),0 0 0 4px color-mix(in srgb,var(--gold) 13%,transparent);transition:transform .22s,box-shadow .22s}
+.hero-cta span{font-size:19px;line-height:12px}
+.hero-cta:active{transform:scale(.96)}
+
+/* Every theme now moves more visibly; learning symbols remain theme-tinted. */
+body[data-theme="sage"] .learning-motifs{color:#9b781e;opacity:.25}
+body[data-theme="purple"] .learning-motifs{color:#8b38cb;opacity:.20}
+body[data-theme="gold"] .learning-motifs{color:#bd8c18;opacity:.28}
+body[data-theme="dark"] .learning-motifs{color:#b568ff;opacity:.23}
+body[data-theme="sage"] .shape-one{animation-duration:8.2s}
+body[data-theme="sage"] .shape-two{animation-duration:9.4s}
+body[data-theme="sage"] .shape-three{animation-duration:10s}
+body[data-theme="sage"] .shape-four{animation-duration:8.8s}
+body[data-theme="purple"] .shape-one{animation-duration:7.2s}
+body[data-theme="purple"] .shape-two{animation-duration:5.8s}
+body[data-theme="purple"] .shape-three{animation-duration:8.2s}
+body[data-theme="purple"] .shape-four{animation-duration:10s}
+body[data-theme="gold"] .shape-one{animation-duration:22s}
+body[data-theme="gold"] .shape-two{animation-duration:12s}
+body[data-theme="gold"] .shape-three{animation-duration:8s}
+body[data-theme="gold"] .shape-four{animation-duration:5s}
+body[data-theme="dark"] .shape-one{animation-duration:12s}
+body[data-theme="dark"] .shape-two{animation-duration:5.5s}
+body[data-theme="dark"] .shape-three{animation-duration:15s}
+body[data-theme="dark"] .shape-four{animation-duration:4.8s}
+@keyframes gold-aura-pulse{0%,100%{opacity:.72;transform:translateX(-50%) scale(.92)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+@keyframes gold-aura-spin{to{transform:rotate(360deg)}}
+
+/* Phase 3 lesson-plan form and generated class-group message */
+.lesson-dialog,.message-dialog{width:min(760px,calc(100% - 22px));max-height:min(92dvh,900px);padding:0;overflow:hidden;border:1px solid var(--line);border-radius:27px;background:var(--page-2);color:var(--ink);box-shadow:0 28px 90px rgba(20,20,25,.32)}
+.lesson-dialog::backdrop,.message-dialog::backdrop{background:rgba(11,18,14,.68);backdrop-filter:blur(9px)}
+.lesson-dialog[open],.message-dialog[open]{animation:dialog-in .28s cubic-bezier(.2,.8,.2,1)}
+.lesson-dialog-header{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:22px 24px 17px;background:color-mix(in srgb,var(--page-2) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.lesson-dialog-header h2{margin:4px 0 5px;font:800 clamp(22px,4vw,29px) "Playfair Display",Georgia,serif;color:var(--accent)}
+.lesson-dialog-header .dialog-subtitle{max-width:540px}
+.lesson-dialog-header .close-button{position:static;flex:0 0 38px}
+.lesson-form{max-height:calc(92dvh - 102px);overflow:auto;padding:20px 24px 24px;overscroll-behavior:contain}
+.form-section-heading{display:flex;align-items:center;gap:12px;margin:3px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.form-section-heading:not(:first-child){margin-top:24px}
+.form-section-heading>span{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:linear-gradient(145deg,var(--accent),var(--accent-2));color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 15px var(--glow)}
+.form-section-heading div{display:flex;flex-direction:column;gap:2px}
+.form-section-heading strong{font-size:14px;color:var(--ink)}
+.form-section-heading small{font-size:11px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0;color:var(--ink);font-size:12px;font-weight:700}
+.field>span,.status-field legend{font-weight:800}
+.field b,.status-field b,.required-note b{color:#c23b34}
+.field-full{grid-column:1/-1}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:500 13px "DM Sans",Arial,sans-serif;outline:none;box-shadow:0 3px 10px var(--glow);transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:105px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px var(--glow)}
+.field input[readonly]{background:color-mix(in srgb,var(--accent-soft) 70%,var(--card));font-weight:700;letter-spacing:.2px}
+.field select:disabled{opacity:.6;cursor:not-allowed}
+.field-hint{color:var(--muted);font-size:10px;line-height:1.45;font-weight:500}
+.status-field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 15px;padding:0;border:0}
+.status-field legend{grid-column:1/-1;margin-bottom:9px;font-size:12px;color:var(--ink)}
+.status-choice{position:relative;display:flex;align-items:center;gap:10px;min-height:68px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.status-choice:has(input:checked){border-color:var(--accent-2);background:var(--accent-soft);box-shadow:0 0 0 2px var(--glow)}
+.status-choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.status-dot{width:13px;height:13px;flex:0 0 13px;border:2px solid var(--accent);border-radius:50%;box-shadow:inset 0 0 0 3px var(--card)}
+.status-choice input:checked+.status-dot{background:var(--accent)}
+.status-dot.partial{border-color:#be8a20}
+.status-choice input:checked+.status-dot.partial{background:#be8a20}
+.status-choice>span:last-child{display:flex;flex-direction:column;gap:3px}
+.status-choice strong{font-size:12px}
+.status-choice small{font-size:9px;color:var(--muted);font-weight:500;line-height:1.35}
+.required-note{margin:16px 0 12px;color:var(--muted);font-size:10px;line-height:1.5}
+.form-actions,.message-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px}
+.primary-action,.secondary-action{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:45px;padding:0 19px;border:0;border-radius:13px;font-size:12px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s}
+.primary-action{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 8px 19px var(--glow)}
+.secondary-action{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.primary-action:active,.secondary-action:active{transform:scale(.96)}
+.send-action{min-width:150px}
+.message-dialog{width:min(600px,calc(100% - 22px));padding-bottom:18px}
+.message-output{max-height:48dvh;overflow:auto;margin:18px 20px 12px;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);font:500 13px/1.7 "DM Sans",Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.message-actions{padding:0 20px;flex-wrap:wrap}
+.message-actions>*{flex:1 1 130px;text-align:center}
+.whatsapp-action{background:#168b57}
+.message-footnote{margin:12px 20px 0;color:var(--muted);font-size:10px;line-height:1.5}
+[hidden]{display:none!important}
+
+@media(max-width:600px){
+  .learning-motifs{opacity:.19}
+  .motif-book{width:190px;left:-45px;top:24%}
+  .motif-cap{width:190px;right:-54px;top:12%}
+  .motif-pencil{width:165px;right:-26px;bottom:9%}
+  .motif-atom{width:155px;left:23%;bottom:16%}
+  .hero-section{padding-top:42px}
+  .brand-logo{width:140px}
+  .logo-aura{top:18px;width:190px}
+  .hero-cta{margin-top:14px;padding:12px 17px;font-size:11px}
+  .lesson-dialog,.message-dialog{width:calc(100% - 12px);max-height:94dvh;border-radius:21px}
+  .lesson-dialog-header{padding:17px 16px 13px}
+  .lesson-dialog-header h2{font-size:22px}
+  .lesson-form{max-height:calc(94dvh - 92px);padding:15px 15px 19px}
+  .form-grid{grid-template-columns:1fr;gap:12px}
+  .field-full{grid-column:auto}
+  .status-field{grid-template-columns:1fr}
+  .status-choice{min-height:59px}
+  .form-section-heading:not(:first-child){margin-top:20px}
+  .field input,.field select,.field textarea{font-size:12px}
+  .form-actions{position:sticky;bottom:-19px;padding:12px 0 3px;background:linear-gradient(0deg,var(--page-2) 78%,transparent);justify-content:stretch}
+  .form-actions>*{flex:1}
+  .send-action{min-width:0}
+  .message-dialog .lesson-dialog-header{padding:16px}
+  .message-output{margin:14px 14px 10px;padding:14px;font-size:12px}
+  .message-actions{padding:0 14px;gap:7px}
+  .message-actions>*{flex-basis:100px;padding:0 10px;font-size:11px}
+  .message-footnote{margin:10px 14px 0}
+}
+@media(max-width:370px){.lesson-dialog-header h2{font-size:20px}.primary-action,.secondary-action{padding:0 12px;font-size:11px}.message-actions{gap:6px}}
+@media(prefers-reduced-motion:reduce){.learning-motif,.logo-aura::after{animation:none!important}.learning-motifs{opacity:.12}}

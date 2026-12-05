@@ -1,44 +1,137 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f1e5"><meta name="description" content="EZEE VISION CHAMPUA Lesson Plan Portal">
-<title>EZEE VISION CHAMPUA | Lesson Plan Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1e5">
+  <meta name="description" content="EZEE VISION CHAMPUA teacher lesson planning portal">
+  <title>EZEE VISION CHAMPUA | Lesson Plan Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body data-theme="sage">
-<div class="scene-backdrop" aria-hidden="true"><span class="motion-shape shape-one"></span><span class="motion-shape shape-two"></span><span class="motion-shape shape-three"></span><span class="motion-shape shape-four"></span><span class="scene-glow"></span></div>
-<div class="page-shell">
-<header class="site-header"><div class="header-inner">
-<button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<nav class="main-navigation" id="mainNavigation"><a class="nav-link active" href="#home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="nav-link" href="#classes"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21"/></svg><span>Classes</span></a></nav>
-<div class="header-tools"><button class="icon-button" id="soundOpen" type="button" aria-label="Sound settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg></button><button class="icon-button" id="themeOpen" type="button" aria-label="Choose theme" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.6-3.9 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.5-4-8.2-9-8.2Z"/><path d="M7.5 10h.01M10 7.2h.01M14.5 7.5h.01M17 10.5h.01"/></svg></button><button class="icon-button optional-tool" id="timerButton" type="button" aria-label="Teaching timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"/></svg></button><button class="icon-button optional-tool" id="noticeButton" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></button></div>
-</div><div class="mobile-menu-panel" id="mobileMenuPanel" hidden><a href="#home">Home</a><a href="#classes">Classes 6–10</a><a href="#about">About the portal</a></div></header>
-<main id="home">
-<section class="hero-section"><div class="hero-orbit" aria-hidden="true"></div><img class="brand-logo" src="assets/ev-logo.png" alt="EZEE VISION emblem"><p class="eyebrow">TEACHER WORKSPACE</p><h1>Welcome to<br><span>EZEE VISION CHAMPUA</span></h1><div class="hero-divider"><span></span><svg viewBox="0 0 24 24"><path d="m12 2 2.6 6.1L21 11l-6.4 2.8L12 20l-2.6-6.2L3 11l6.4-2.9L12 2Z"/></svg><span></span></div><p class="hero-tagline">LESSON PLAN PORTAL</p><p class="hero-description">Teaching Made Simple, Systematic &amp; Meaningful</p></section>
-<section class="search-section"><label class="search-box" for="classSearch"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="classSearch" type="search" placeholder="Search classes (Class 6, Class 9...)" autocomplete="off"><span class="search-shortcut">⌕</span></label></section>
-<section class="classes-section" id="classes"><div class="section-heading-row"><div class="section-title-wrap"><span class="section-icon"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c4 3 8 3 12 0v-5M22 9v7"/></svg></span><div><p class="section-kicker">YOUR TEACHING SPACE</p><h2>Choose Your Class</h2></div></div><span class="active-count"><i></i> 5 Classes</span></div>
-<div class="class-grid" id="classGrid">
-<button class="class-card" data-class="6" type="button"><span class="class-number">06</span><span class="class-label">CLASS</span><span class="class-name">Class 6</span><span class="class-subtitle">Teaching workspace</span><span class="card-arrow">↗</span></button>
-<button class="class-card" data-class="7" type="button"><span class="class-number">07</span><span class="class-label">CLASS</span><span class="class-name">Class 7</span><span class="class-subtitle">Teaching workspace</span><span class="card-arrow">↗</span></button>
-<button class="class-card" data-class="8" type="button"><span class="class-number">08</span><span class="class-label">CLASS</span><span class="class-name">Class 8</span><span class="class-subtitle">Teaching workspace</span><span class="card-arrow">↗</span></button>
-<button class="class-card" data-class="9" type="button"><span class="class-number">09</span><span class="class-label">CLASS</span><span class="class-name">Class 9</span><span class="class-subtitle">Teaching workspace</span><span class="card-arrow">↗</span></button>
-<button class="class-card class-card-wide" data-class="10" type="button"><span class="class-number">10</span><span class="class-label">CLASS</span><span class="class-name">Class 10</span><span class="class-subtitle">Teaching workspace</span><span class="card-arrow">↗</span></button>
-</div><p class="no-results" id="noResults" hidden>No matching class found.</p></section>
-<section class="portal-note" id="about"><div class="note-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></div><div><h2>Your lessons, organised in one place</h2><p>Choose a class to prepare for its lesson-planning workspace. Subject, chapter, topic, classwork and homework tools are coming in the next phase.</p></div></section>
-</main><footer class="site-footer"><span class="footer-brand">EZEE VISION CHAMPUA</span><span>LESSON PLAN PORTAL</span><span>© <span id="currentYear"></span></span></footer></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog class="settings-dialog sound-dialog" id="soundDialog"><div class="dialog-header"><div><p class="dialog-kicker">PERSONALISE YOUR EXPERIENCE</p><h2>Sound Effects &amp; Packs</h2><p class="dialog-subtitle">12 audio profiles · Choose your favourite tap sound</p></div><button class="close-button" data-close="soundDialog" aria-label="Close sound settings" type="button">×</button></div>
-<div class="sound-controls"><button class="sound-switch" id="soundToggle" type="button"><span class="speaker-icon">◖))</span><span id="soundState">Sound OFF</span></button><label class="volume-control"><span>Volume</span><input id="volumeSlider" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></label></div>
-<div class="sound-list" id="soundList"></div><div class="dialog-footer"><p>Active pack: <strong id="activePackName">Modern Glass</strong></p><button class="primary-action" data-close="soundDialog" type="button">Done</button></div></dialog>
-<dialog class="settings-dialog theme-dialog" id="themeDialog"><div class="dialog-header"><div><p class="dialog-kicker">MAKE IT YOURS</p><h2>Choose Your Theme</h2><p class="dialog-subtitle">Four distinct animated worlds for your teaching space</p></div><button class="close-button" data-close="themeDialog" aria-label="Close theme settings" type="button">×</button></div><div class="theme-grid" id="themeGrid">
-<button class="theme-card" data-theme-choice="purple" type="button"><span class="theme-preview preview-purple"><i></i><i></i><i></i><b>✦</b></span><span class="theme-card-copy"><strong>1. Purple White</strong><small>Royal Violet · Flowing glow</small></span><span class="theme-check">✓</span></button>
-<button class="theme-card selected" data-theme-choice="sage" type="button"><span class="theme-preview preview-sage"><i></i><i></i><i></i><b>❧</b></span><span class="theme-card-copy"><strong>2. Sage Botanical</strong><small>Olive &amp; Cream · Floating leaves</small></span><span class="theme-check">✓</span></button>
-<button class="theme-card" data-theme-choice="gold" type="button"><span class="theme-preview preview-gold"><i></i><i></i><i></i><b>✦</b></span><span class="theme-card-copy"><strong>3. Royal Gold</strong><small>Champagne &amp; Gold · Light rays</small></span><span class="theme-check">✓</span></button>
-<button class="theme-card" data-theme-choice="dark" type="button"><span class="theme-preview preview-dark"><i></i><i></i><i></i><b>✧</b></span><span class="theme-card-copy"><strong>4. Dark Violet</strong><small>Obsidian Night · Neon motion</small></span><span class="theme-check">✓</span></button>
-</div><div class="dialog-footer theme-footer"><p>Selected: <strong id="activeThemeName">Sage Botanical</strong></p><button class="primary-action" data-close="themeDialog" type="button">Done</button></div></dialog>
-<dialog class="class-dialog" id="classDialog"><div class="class-dialog-logo"><img src="assets/ev-logo.png" alt="EV logo"></div><button class="close-button" data-close="classDialog" aria-label="Close" type="button">×</button><p class="dialog-kicker">TEACHING WORKSPACE</p><h2 id="dialogTitle">Class 6</h2><p class="dialog-message">This class workspace is ready. The subject, chapter and lesson planning form will be connected in Phase 3.</p><button class="primary-action full-action" data-close="classDialog" type="button">Got it</button></dialog>
-<script src="script.js"></script>
-</body></html>
+  <div class="scene-backdrop" aria-hidden="true">
+    <span class="motion-shape shape-one"></span><span class="motion-shape shape-two"></span>
+    <span class="motion-shape shape-three"></span><span class="motion-shape shape-four"></span>
+    <span class="scene-glow"></span>
+  </div>
+  <div class="learning-motifs" aria-hidden="true">
+    <svg class="learning-motif motif-book" viewBox="0 0 190 140"><path d="M95 32C72 13 40 13 15 23v91c29-11 57-9 80 10 23-19 51-21 80-10V23c-25-10-57-10-80 9Z"/><path d="M95 32v92M28 43c19-6 38-4 54 5M28 65c19-6 38-4 54 5M108 48c16-9 35-11 54-5M108 70c16-9 35-11 54-5"/></svg>
+    <svg class="learning-motif motif-cap" viewBox="0 0 190 130"><path d="m12 44 83-31 83 31-83 32-83-32Z"/><path d="M43 57v31c30 22 74 22 104 0V57M178 45v48M178 93c-8 5-8 13 0 18"/><path d="M147 68v23"/></svg>
+    <svg class="learning-motif motif-pencil" viewBox="0 0 190 190"><path d="m37 145 16 16 96-96-16-16-96 96Z"/><path d="m37 145-9 29 25-13M133 45l16-16 16 16-16 16M56 126l16 16M69 113l16 16M82 100l16 16"/></svg>
+    <svg class="learning-motif motif-atom" viewBox="0 0 190 160"><ellipse cx="95" cy="80" rx="78" ry="28"/><ellipse cx="95" cy="80" rx="78" ry="28" transform="rotate(58 95 80)"/><ellipse cx="95" cy="80" rx="78" ry="28" transform="rotate(-58 95 80)"/><circle cx="95" cy="80" r="9"/></svg>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <nav class="main-navigation" id="mainNavigation">
+          <a class="nav-link active" href="#home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+          <a class="nav-link" href="#classes"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21"/></svg><span>New Plan</span></a>
+        </nav>
+        <div class="header-tools">
+          <button class="icon-button" id="soundOpen" type="button" aria-label="Sound settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg></button>
+          <button class="icon-button" id="themeOpen" type="button" aria-label="Choose theme" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.6-3.9 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.5-4-8.2-9-8.2Z"/><path d="M7.5 10h.01M10 7.2h.01M14.5 7.5h.01M17 10.5h.01"/></svg></button>
+          <button class="icon-button optional-tool" id="timerButton" type="button" aria-label="Teaching timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"/></svg></button>
+          <button class="icon-button optional-tool" id="noticeButton" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></button>
+        </div>
+      </div>
+      <div class="mobile-menu-panel" id="mobileMenuPanel" hidden><a href="#home">Home</a><a href="#classes">New Lesson Plan</a><a href="#about">About the portal</a></div>
+    </header>
+
+    <main id="home">
+      <section class="hero-section">
+        <div class="hero-orbit" aria-hidden="true"></div>
+        <div class="logo-aura" aria-hidden="true"></div>
+        <img class="brand-logo" src="assets/ev-logo.png" alt="EZEE VISION emblem">
+        <p class="eyebrow">TEACHER WORKSPACE</p>
+        <h1>Welcome to<br><span>EZEE VISION CHAMPUA</span></h1>
+        <div class="hero-divider"><span></span><svg viewBox="0 0 24 24"><path d="m12 2 2.6 6.1L21 11l-6.4 2.8L12 20l-2.6-6.2L3 11l6.4-2.9L12 2Z"/></svg><span></span></div>
+        <p class="hero-tagline">LESSON PLAN PORTAL</p>
+        <p class="hero-description">Teaching Made Simple, Systematic &amp; Meaningful</p>
+        <a class="hero-cta" href="#classes"><span>＋</span> Create Today's Lesson Plan</a>
+      </section>
+
+      <section class="search-section"><label class="search-box" for="classSearch"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="classSearch" type="search" placeholder="Search classes (Class 6, Class 9...)" autocomplete="off"><span class="search-shortcut">⌕</span></label></section>
+
+      <section class="classes-section" id="classes">
+        <div class="section-heading-row"><div class="section-title-wrap"><span class="section-icon"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c4 3 8 3 12 0v-5M22 9v7"/></svg></span><div><p class="section-kicker">YOUR TEACHING SPACE</p><h2>Choose Your Class</h2></div></div><span class="active-count"><i></i> 5 Classes</span></div>
+        <div class="class-grid" id="classGrid">
+          <button class="class-card" data-class="6" type="button"><span class="class-number">06</span><span class="class-label">CLASS</span><span class="class-name">Class 6</span><span class="class-subtitle">Create lesson plan</span><span class="card-arrow">↗</span></button>
+          <button class="class-card" data-class="7" type="button"><span class="class-number">07</span><span class="class-label">CLASS</span><span class="class-name">Class 7</span><span class="class-subtitle">Create lesson plan</span><span class="card-arrow">↗</span></button>
+          <button class="class-card" data-class="8" type="button"><span class="class-number">08</span><span class="class-label">CLASS</span><span class="class-name">Class 8</span><span class="class-subtitle">Create lesson plan</span><span class="card-arrow">↗</span></button>
+          <button class="class-card" data-class="9" type="button"><span class="class-number">09</span><span class="class-label">CLASS</span><span class="class-name">Class 9</span><span class="class-subtitle">Create lesson plan</span><span class="card-arrow">↗</span></button>
+          <button class="class-card class-card-wide" data-class="10" type="button"><span class="class-number">10</span><span class="class-label">CLASS</span><span class="class-name">Class 10</span><span class="class-subtitle">Create lesson plan</span><span class="card-arrow">↗</span></button>
+        </div>
+        <p class="no-results" id="noResults" hidden>No matching class found.</p>
+      </section>
+
+      <section class="portal-note" id="about"><div class="note-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></div><div><h2>Your lessons, organised in one place</h2><p>Select a class, fill in the classwork and homework details, then create a ready-to-share message for the class group.</p></div></section>
+    </main>
+    <footer class="site-footer"><span class="footer-brand">EZEE VISION CHAMPUA</span><span>LESSON PLAN PORTAL</span><span>© <span id="currentYear"></span></span></footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="settings-dialog sound-dialog" id="soundDialog">
+    <div class="dialog-header"><div><p class="dialog-kicker">PERSONALISE YOUR EXPERIENCE</p><h2>Sound Effects &amp; Packs</h2><p class="dialog-subtitle">12 audio profiles · Choose your favourite tap sound</p></div><button class="close-button" data-close="soundDialog" aria-label="Close sound settings" type="button">×</button></div>
+    <div class="sound-controls"><button class="sound-switch" id="soundToggle" type="button"><span class="speaker-icon">◖))</span><span id="soundState">Sound OFF</span></button><label class="volume-control"><span>Volume</span><input id="volumeSlider" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></label></div>
+    <div class="sound-list" id="soundList"></div><div class="dialog-footer"><p>Active pack: <strong id="activePackName">Modern Glass</strong></p><button class="primary-action" data-close="soundDialog" type="button">Done</button></div>
+  </dialog>
+
+  <dialog class="settings-dialog theme-dialog" id="themeDialog">
+    <div class="dialog-header"><div><p class="dialog-kicker">MAKE IT YOURS</p><h2>Choose Your Theme</h2><p class="dialog-subtitle">Four animated worlds for your teaching space</p></div><button class="close-button" data-close="themeDialog" aria-label="Close theme settings" type="button">×</button></div>
+    <div class="theme-grid" id="themeGrid">
+      <button class="theme-card" data-theme-choice="purple" type="button"><span class="theme-preview preview-purple"><i></i><i></i><i></i><b>✦</b></span><span class="theme-card-copy"><strong>1. Purple White</strong><small>Royal Violet · Moving light waves</small></span><span class="theme-check">✓</span></button>
+      <button class="theme-card selected" data-theme-choice="sage" type="button"><span class="theme-preview preview-sage"><i></i><i></i><i></i><b>❧</b></span><span class="theme-card-copy"><strong>2. Sage Botanical</strong><small>Olive &amp; Cream · Flying leaves</small></span><span class="theme-check">✓</span></button>
+      <button class="theme-card" data-theme-choice="gold" type="button"><span class="theme-preview preview-gold"><i></i><i></i><i></i><b>✦</b></span><span class="theme-card-copy"><strong>3. Royal Gold</strong><small>Champagne &amp; Gold · Rays and shine</small></span><span class="theme-check">✓</span></button>
+      <button class="theme-card" data-theme-choice="dark" type="button"><span class="theme-preview preview-dark"><i></i><i></i><i></i><b>✧</b></span><span class="theme-card-copy"><strong>4. Dark Violet</strong><small>Obsidian Night · Neon motion</small></span><span class="theme-check">✓</span></button>
+    </div>
+    <div class="dialog-footer theme-footer"><p>Selected: <strong id="activeThemeName">Sage Botanical</strong></p><button class="primary-action" data-close="themeDialog" type="button">Done</button></div>
+  </dialog>
+
+  <dialog class="lesson-dialog" id="classDialog">
+    <div class="lesson-dialog-header"><div><p class="dialog-kicker">EZEE VISION CHAMPUA · TEACHER WORKSPACE</p><h2>Prepare Lesson Plan</h2><p class="dialog-subtitle">Complete every required field before creating the class-group message.</p></div><button class="close-button" data-close="classDialog" aria-label="Close lesson plan" type="button">×</button></div>
+    <form id="lessonPlanForm" class="lesson-form">
+      <div class="form-section-heading"><span>01</span><div><strong>Class Details</strong><small>Choose class, subject and chapter</small></div></div>
+      <div class="form-grid">
+        <label class="field"><span>Class <b>*</b></span><select id="planClass" name="class" required><option value="">Select class</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
+        <label class="field"><span>Date <b>*</b></span><input id="planDate" name="date" type="text" readonly required></label>
+        <label class="field"><span>Subject <b>*</b></span><select id="planSubject" name="subject" required><option value="">Select subject</option><option>Mathematics</option><option>Science</option><option>English Language</option><option>English Literature</option><option>Social Science</option></select></label>
+        <label class="field"><span>Book / Part <b>*</b></span><select id="planBookPart" name="bookPart" required><option value="single">Single Book</option><option value="part1">Part 1</option><option value="part2">Part 2</option></select></label>
+        <label class="field field-full"><span>Chapter <b>*</b></span><select id="planChapter" name="chapter" required disabled><option value="">Select class and subject first</option></select><small id="chapterHint" class="field-hint">Chapter list will appear after class and subject are selected. Until then, manual entry is available.</small></label>
+        <label class="field field-full" id="manualChapterWrap" hidden><span>Enter Chapter Name <b>*</b></span><input id="manualChapter" type="text" placeholder="Write the chapter name" disabled></label>
+      </div>
+
+      <div class="form-section-heading"><span>02</span><div><strong>Lesson Details</strong><small>What was taught today?</small></div></div>
+      <div class="form-grid">
+        <label class="field"><span>Lesson Type <b>*</b></span><select id="lessonType" name="lessonType" required><option value="">Select lesson type</option><option>New Topic</option><option>Revision</option><option>Previous Topic Continued</option><option>Doubt Clearing</option><option>Practice / Written Work</option><option>Test / Assessment</option><option value="other">Other</option></select></label>
+        <label class="field" id="otherLessonTypeWrap" hidden><span>Specify Lesson Type <b>*</b></span><input id="otherLessonType" type="text" placeholder="Enter lesson type" disabled></label>
+        <label class="field field-full"><span>Topic <b>*</b></span><select id="planTopic" name="topic" required disabled><option value="">Select chapter first</option></select><small id="topicHint" class="field-hint">Topic options will load from the selected chapter.</small></label>
+        <label class="field field-full" id="manualTopicWrap" hidden><span>Enter Topic <b>*</b></span><input id="manualTopic" type="text" placeholder="Write the topic taught" disabled></label>
+      </div>
+
+      <div class="form-section-heading"><span>03</span><div><strong>Classwork</strong><small>Record completion and teaching details</small></div></div>
+      <fieldset class="status-field"><legend>Classwork Status <b>*</b></legend><label class="status-choice"><input type="radio" name="classworkStatus" value="Completed" required><span class="status-dot"></span><span><strong>Completed</strong><small>Today's planned work is complete</small></span></label><label class="status-choice"><input type="radio" name="classworkStatus" value="Partially Completed" required><span class="status-dot partial"></span><span><strong>Partially Completed</strong><small>Some portion will continue later</small></span></label></fieldset>
+      <label class="field field-full"><span>Classwork Description <b>*</b></span><textarea id="classworkDescription" name="classwork" rows="4" minlength="3" required placeholder="Clearly describe what was taught, explained, solved or practised in class..."></textarea></label>
+
+      <div class="form-section-heading"><span>04</span><div><strong>Homework</strong><small>Homework is mandatory for submission</small></div></div>
+      <label class="field field-full"><span>Homework Description <b>*</b></span><textarea id="homeworkDescription" name="homework" rows="4" minlength="3" required placeholder="Write complete homework details: exercise, questions, pages, writing task or preparation..."></textarea></label>
+      <p class="required-note"><b>*</b> All fields are compulsory. The plan cannot be submitted without classwork and homework details.</p>
+      <div class="form-actions"><button class="secondary-action" type="reset">Reset Form</button><button class="primary-action send-action" type="submit">Send Now <span>➜</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="message-dialog" id="messageDialog">
+    <div class="lesson-dialog-header"><div><p class="dialog-kicker">READY TO SHARE</p><h2>Class Group Message</h2><p class="dialog-subtitle">Review the update, then copy or share it with your class group.</p></div><button class="close-button" data-close="messageDialog" aria-label="Close message preview" type="button">×</button></div>
+    <pre class="message-output" id="messageOutput"></pre>
+    <div class="message-actions"><button class="secondary-action" id="copyMessage" type="button">▣ Copy Message</button><button class="secondary-action" id="shareMessage" type="button">↗ Share</button><a class="primary-action whatsapp-action" id="whatsappMessage" href="#" target="_blank" rel="noopener">WhatsApp ➜</a></div>
+    <p class="message-footnote">WhatsApp will open with the message prepared. Select the correct class group and send it yourself.</p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
