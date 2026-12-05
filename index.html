@@ -31,6 +31,7 @@
         <nav class="main-navigation" id="mainNavigation">
           <a class="nav-link active" href="#home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
           <a class="nav-link" href="#classes"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21"/></svg><span>New Plan</span></a>
+          <button class="nav-link teacher-nav-button" type="button" data-open-teacher><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Teacher Portal</span></button>
         </nav>
         <div class="header-tools">
           <button class="icon-button" id="soundOpen" type="button" aria-label="Sound settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg></button>
@@ -39,7 +40,7 @@
           <button class="icon-button optional-tool" id="noticeButton" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></button>
         </div>
       </div>
-      <div class="mobile-menu-panel" id="mobileMenuPanel" hidden><a href="#home">Home</a><a href="#classes">New Lesson Plan</a><a href="#about">About the portal</a></div>
+      <div class="mobile-menu-panel" id="mobileMenuPanel" hidden><a href="#home">Home</a><a href="#classes">New Lesson Plan</a><a href="#about">About the portal</a><button type="button" data-open-teacher>Teacher Portal / Login</button></div>
     </header>
 
     <main id="home">
@@ -70,6 +71,20 @@
       </section>
 
       <section class="portal-note" id="about"><div class="note-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></div><div><h2>Your lessons, organised in one place</h2><p>Select a class, fill in the classwork and homework details, then create a ready-to-share message for the class group.</p></div></section>
+
+      <section class="teacher-workspace-section" id="teacherWorkspace">
+        <div class="section-heading-row"><div class="section-title-wrap"><span class="section-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><p class="section-kicker">SECURE TEACHER AREA</p><h2>Teacher Portal</h2></div></div><span class="active-count"><i></i> Cloud Workspace</span></div>
+        <div class="cloud-account">
+          <div class="cloud-account-copy"><span class="cloud-status-dot" id="cloudStatusDot"></span><div><strong id="cloudStatusTitle">Teacher Cloud Workspace</strong><small id="cloudStatusText">Sign in to save lessons and view your history across devices.</small></div></div>
+          <div class="cloud-account-actions"><button class="primary-action" id="teacherSignIn" type="button">Teacher Sign In</button><button class="secondary-action" id="teacherHistory" type="button" disabled>Lesson History</button></div>
+        </div>
+        <div class="dashboard-stats" aria-label="Teacher dashboard statistics">
+          <article class="dashboard-stat"><span class="dashboard-stat-icon">📚</span><div><small>Total Lessons</small><strong id="metricLessonCount">—</strong></div></article>
+          <article class="dashboard-stat"><span class="dashboard-stat-icon">🎓</span><div><small>Classes Covered</small><strong id="metricClassCount">—</strong></div></article>
+          <article class="dashboard-stat"><span class="dashboard-stat-icon">🗓️</span><div><small>Latest Lesson</small><strong id="metricRecent">—</strong></div></article>
+        </div>
+        <p class="dashboard-note">Your lesson records are private to the signed-in teacher account. Sign in before or after preparing a lesson to sync it to your cloud history.</p>
+      </section>
     </main>
     <footer class="site-footer"><span class="footer-brand">EZEE VISION CHAMPUA</span><span>LESSON PLAN PORTAL</span><span>© <span id="currentYear"></span></span></footer>
   </div>
@@ -132,6 +147,30 @@
     <p class="message-footnote">WhatsApp will open with the message prepared. Select the correct class group and send it yourself.</p>
   </dialog>
 
+  <dialog class="account-dialog" id="accountDialog">
+    <div class="lesson-dialog-header"><div><p class="dialog-kicker">EZEE VISION CHAMPUA · TEACHER ACCESS</p><h2>Teacher Account</h2><p class="dialog-subtitle">Sign in to sync lesson plans and open your private dashboard.</p></div><button class="close-button" data-close="accountDialog" aria-label="Close teacher account" type="button">×</button></div>
+    <form id="teacherAuthForm" class="account-form">
+      <label class="field"><span>Teacher Email <b>*</b></span><input id="teacherEmail" type="email" name="email" autocomplete="username" required placeholder="Enter your teacher email"></label>
+      <label class="field"><span>Password <b>*</b></span><input id="teacherPassword" type="password" name="password" autocomplete="current-password" minlength="6" required placeholder="Minimum 6 characters"></label>
+      <p id="authModeHint" class="auth-mode-hint">Sign in with your existing teacher account. Only trusted teachers should create accounts.</p>
+      <div class="account-actions"><button class="primary-action" id="authSubmit" type="submit">Sign In</button><button class="secondary-action" id="authModeToggle" type="button">Create Account</button></div>
+    </form>
+    <button class="secondary-action signout-action" id="teacherSignOut" type="button" hidden>Sign Out</button>
+  </dialog>
+
+  <dialog class="history-dialog" id="historyDialog">
+    <div class="lesson-dialog-header"><div><p class="dialog-kicker">YOUR PRIVATE CLOUD RECORDS</p><h2>Lesson History</h2><p class="dialog-subtitle" id="historySubtitle">Saved lessons for this teacher account.</p></div><button class="close-button" data-close="historyDialog" aria-label="Close lesson history" type="button">×</button></div>
+    <div class="history-summary-row"><span class="history-count" id="historyCount">0 lessons</span><span class="history-count">Phase 5 · Dashboard</span></div>
+    <div class="history-toolbar history-filters">
+      <input id="historySearch" type="search" placeholder="Search chapter, topic, classwork…" aria-label="Search lesson history">
+      <select id="historyClassFilter" aria-label="Filter by class"><option value="">All Classes</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select>
+      <select id="historySubjectFilter" aria-label="Filter by subject"><option value="">All Subjects</option><option>Mathematics</option><option>Science</option><option>English Language</option><option>English Literature</option><option>Social Science</option></select>
+    </div>
+    <div class="history-toolbar history-actions"><button class="secondary-action" id="historyRefresh" type="button">↻ Refresh</button><button class="primary-action" id="historyExportCsv" type="button">↓ Export CSV</button></div>
+    <div class="history-list" id="historyList"><div class="history-empty">Sign in to load your saved lesson history.</div></div>
+  </dialog>
+
   <script src="script.js"></script>
+  <script type="module" src="firebase-cloud.js"></script>
 </body>
 </html>
