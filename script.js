@@ -511,51 +511,161 @@
     "English Literature": {
       "Poorvi — Unit 1: Learning Together": [
         {
-          "name": "Unit 1: Learning Together",
+          "name": "Chapter 1: The Day the River Spoke",
           "topics": [
-            "The Day the River Spoke",
-            "Try Again",
-            "Three Days to See"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Try Again",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
+          ]
+        },
+        {
+          "name": "Chapter 2: Three Days to See",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ],
       "Poorvi — Unit 2: Wit and Humour": [
         {
-          "name": "Unit 2: Wit and Humour",
+          "name": "Chapter 3: Animals, Birds, and Dr. Dolittle",
           "topics": [
-            "Animals, Birds, and Dr. Dolittle",
-            "A Funny Man",
-            "Say the Right Thing"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: A Funny Man",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
+          ]
+        },
+        {
+          "name": "Chapter 4: Say the Right Thing",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ],
       "Poorvi — Unit 3: Dreams and Discoveries": [
         {
-          "name": "Unit 3: Dreams and Discoveries",
+          "name": "Chapter 5: My Brother’s Great Invention",
           "topics": [
-            "My Brother’s Great Invention",
-            "Paper Boats",
-            "North, South, East, West"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Paper Boats",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
+          ]
+        },
+        {
+          "name": "Chapter 6: North, South, East, West",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ],
       "Poorvi — Unit 4: Travel and Adventure": [
         {
-          "name": "Unit 4: Travel and Adventure",
+          "name": "Chapter 7: The Tunnel",
           "topics": [
-            "The Tunnel",
-            "Travel",
-            "Conquering the Summit"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Travel",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
+          ]
+        },
+        {
+          "name": "Chapter 8: Conquering the Summit",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ],
       "Poorvi — Unit 5: Bravehearts": [
         {
-          "name": "Unit 5: Bravehearts",
+          "name": "Chapter 9: A Homage to Our Brave Soldiers",
           "topics": [
-            "A Homage to Our Brave Soldiers",
-            "My Dear Soldiers",
-            "Rani Abbakka"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: My Dear Soldiers",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
+          ]
+        },
+        {
+          "name": "Chapter 10: Rani Abbakka",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ]
@@ -564,65 +674,154 @@
       "Ganita Prakash — Part I": [
         {
           "name": "Chapter 1: Large Numbers Around Us",
-          "topics": []
+          "topics": [
+            "1.1 A Lakh Varieties!",
+            "1.2 Land of Tens",
+            "1.3 Of Crores and Crores!",
+            "1.4 Exact and Approximate Values",
+            "1.5 Patterns in Products",
+            "1.6 Did You Ever Wonder…?"
+          ]
         },
         {
           "name": "Chapter 2: Arithmetic Expressions",
-          "topics": []
+          "topics": [
+            "2.1 Simple Expressions",
+            "2.2 Reading and Evaluating Complex Expressions"
+          ]
         },
         {
           "name": "Chapter 3: A Peek Beyond the Point",
-          "topics": []
+          "topics": [
+            "3.1 The Need for Smaller Units",
+            "3.2 A Tenth Part",
+            "3.3 A Hundredth Part",
+            "3.4 Decimal Place Value",
+            "3.5 Units of Measurement",
+            "3.6 Locating and Comparing Decimals",
+            "3.7 Addition and Subtraction of Decimals",
+            "3.8 More on the Decimal System"
+          ]
         },
         {
           "name": "Chapter 4: Expressions Using Letter-Numbers",
-          "topics": []
+          "topics": [
+            "4.1 The Notion of Letter-Numbers",
+            "4.2 Revisiting Arithmetic Expressions",
+            "4.3 Omission of the Multiplication Symbol",
+            "4.4 Simplification of Algebraic Expressions",
+            "4.5 Pick Patterns and Reveal Relationships"
+          ]
         },
         {
           "name": "Chapter 5: Parallel and Intersecting Lines",
-          "topics": []
+          "topics": [
+            "5.1 Across the Line",
+            "5.2 Intersecting Lines",
+            "5.3 Between Lines",
+            "5.4 Parallel and Perpendicular Lines in Paper Folding",
+            "5.5 Transversals",
+            "5.6 Corresponding Angles",
+            "5.7 Drawing Parallel Lines",
+            "5.8 Alternate Angles",
+            "5.9 Parallel Illusions"
+          ]
         },
         {
           "name": "Chapter 6: Number Play",
-          "topics": []
+          "topics": [
+            "6.1 Numbers Tell Us Things",
+            "6.2 Picking Parity",
+            "6.3 Some Explorations in Grids",
+            "6.4 Virahanka–Fibonacci Numbers",
+            "6.5 Digits in Disguise"
+          ]
         },
         {
           "name": "Chapter 7: A Tale of Three Intersecting Lines",
-          "topics": []
+          "topics": [
+            "7.1 Equilateral Triangles",
+            "7.2 Constructing a Triangle When Its Sides Are Given",
+            "7.3 Constructing Triangles with Given Sides and Angles",
+            "7.4 Constructions Related to Altitudes",
+            "7.5 Types of Triangles"
+          ]
         },
         {
           "name": "Chapter 8: Working with Fractions",
-          "topics": []
+          "topics": [
+            "8.1 Multiplication of Fractions",
+            "8.2 Division of Fractions",
+            "8.3 Problems Involving Fractions"
+          ]
         }
       ],
       "Ganita Prakash — Part II": [
         {
           "name": "Chapter 9: Geometric Twins",
-          "topics": []
+          "topics": [
+            "Geometric Twins",
+            "Congruence of Triangles",
+            "Angles of Isosceles Triangles",
+            "Angles of Equilateral Triangles"
+          ]
         },
         {
           "name": "Chapter 10: Operations with Integers",
-          "topics": []
+          "topics": [
+            "A Quick Recap of Integers",
+            "Multiplication of Integers",
+            "Properties of Integer Multiplication",
+            "Word Problems with Integers"
+          ]
         },
         {
           "name": "Chapter 11: Finding Common Ground",
-          "topics": []
+          "topics": [
+            "Greatest Common Divisor (GCD)",
+            "Least Common Multiple (LCM)",
+            "Common Factors and Multiples",
+            "Patterns and Properties",
+            "Efficient Procedures"
+          ]
         },
         {
           "name": "Chapter 12: Another Peek Beyond the Point",
-          "topics": []
+          "topics": [
+            "A Quick Recap of Decimals",
+            "Decimal Multiplication",
+            "Decimal Division",
+            "Estimation and Checking Answers"
+          ]
         },
         {
-          "name": "Chapter 13: Connecting the Dots...",
-          "topics": []
+          "name": "Chapter 13: Connecting the Dots…",
+          "topics": [
+            "Questions and Statements",
+            "Representative Values",
+            "Visualising Data",
+            "Data Detective",
+            "Interpreting Data Displays"
+          ]
         },
         {
           "name": "Chapter 14: Constructions and Tilings",
-          "topics": []
+          "topics": [
+            "Geometric Constructions",
+            "Constructing Shapes",
+            "Tiling",
+            "Patterns Using Tiles"
+          ]
         },
         {
           "name": "Chapter 15: Finding the Unknown",
-          "topics": []
+          "topics": [
+            "Finding Unknown Values",
+            "Solving Equations Systematically",
+            "Checking Solutions",
+            "Common Errors and Corrections",
+            "A Pinch of History"
+          ]
         }
       ]
     },
@@ -630,51 +829,134 @@
       "Curiosity": [
         {
           "name": "Chapter 1: The Ever-Evolving World of Science",
-          "topics": []
+          "topics": [
+            "Science as a Way of Thinking",
+            "Observation and Exploration",
+            "Asking Questions and Testing Ideas",
+            "Patterns in Nature",
+            "Interconnection of Scientific Ideas"
+          ]
         },
         {
-          "name": "Chapter 2: Exploring Substances: Acidic, Basic, and Neutral",
-          "topics": []
+          "name": "Chapter 2: Exploring Substances: Acidic, Basic and Neutral",
+          "topics": [
+            "Acids, Bases and Salts",
+            "Identifying Acidic and Basic Substances",
+            "Natural Indicators",
+            "Synthetic Indicators",
+            "Neutralisation Reaction",
+            "Neutralisation in Everyday Life"
+          ]
         },
         {
           "name": "Chapter 3: Electricity: Circuits and Their Components",
-          "topics": []
+          "topics": [
+            "Electric Cells and Batteries",
+            "Bulb, Switch and Connecting Wires",
+            "Making a Complete Electric Circuit",
+            "Circuit Diagrams and Symbols",
+            "Conductors and Insulators",
+            "Troubleshooting a Simple Circuit"
+          ]
         },
         {
           "name": "Chapter 4: The World of Metals and Non-metals",
-          "topics": []
+          "topics": [
+            "Physical Properties of Metals",
+            "Malleability and Ductility",
+            "Sonority and Conductivity",
+            "Properties of Non-metals",
+            "Uses of Metals and Non-metals",
+            "Reaction of Iron with Air and Water"
+          ]
         },
         {
           "name": "Chapter 5: Changes Around Us: Physical and Chemical",
-          "topics": []
+          "topics": [
+            "Physical Changes",
+            "Chemical Changes",
+            "Reversible and Irreversible Changes",
+            "Signs of a Chemical Change",
+            "Combustion and Rusting",
+            "Changes in Nature and Everyday Life"
+          ]
         },
         {
           "name": "Chapter 6: Adolescence: A Stage of Growth and Change",
-          "topics": []
+          "topics": [
+            "Growing Up and Adolescence",
+            "Changes During Puberty",
+            "Secondary Sexual Characteristics",
+            "Hormones and Their Role",
+            "Reproductive Maturity",
+            "Nutrition, Hygiene and Healthy Habits"
+          ]
         },
         {
           "name": "Chapter 7: Heat Transfer in Nature",
-          "topics": []
+          "topics": [
+            "Heat and Temperature",
+            "Conduction",
+            "Convection",
+            "Radiation",
+            "Land Breeze and Sea Breeze",
+            "Water Cycle and Heat Transfer"
+          ]
         },
         {
           "name": "Chapter 8: Measurement of Time and Motion",
-          "topics": []
+          "topics": [
+            "Traditional Methods of Measuring Time",
+            "Modern Time Measurement",
+            "Oscillation and Time Period",
+            "Simple Pendulum",
+            "Distance and Speed",
+            "Uniform and Non-uniform Motion"
+          ]
         },
         {
           "name": "Chapter 9: Life Processes in Animals",
-          "topics": []
+          "topics": [
+            "Nutrition and Digestion in Animals",
+            "Human Digestive System",
+            "Breathing and Respiration",
+            "Respiration in Different Animals",
+            "Transport of Materials in Animals",
+            "Excretion and Removal of Wastes"
+          ]
         },
         {
           "name": "Chapter 10: Life Processes in Plants",
-          "topics": []
+          "topics": [
+            "Requirements for Plant Growth",
+            "Photosynthesis",
+            "Stomata and Exchange of Gases",
+            "Transport of Water and Minerals",
+            "Transport of Food in Plants",
+            "Respiration in Plants"
+          ]
         },
         {
           "name": "Chapter 11: Light: Shadows and Reflections",
-          "topics": []
+          "topics": [
+            "Sources of Light",
+            "Straight-line Travel of Light",
+            "Transparent, Translucent and Opaque Materials",
+            "Formation and Properties of Shadows",
+            "Reflection in a Plane Mirror",
+            "Pinhole Camera, Periscope and Kaleidoscope"
+          ]
         },
         {
           "name": "Chapter 12: Earth, Moon, and the Sun",
-          "topics": []
+          "topics": [
+            "The Sun and the Earth-Moon System",
+            "Rotation of the Earth and Day-Night",
+            "Revolution of the Earth and Seasons",
+            "Phases and Movement of the Moon",
+            "Solar Eclipse",
+            "Lunar Eclipse"
+          ]
         }
       ]
     },
@@ -682,85 +964,214 @@
       "Exploring Society: India and Beyond — Part I": [
         {
           "name": "Chapter 1: Geographical Diversity of India",
-          "topics": []
+          "topics": [
+            "The Himalayan Mountains",
+            "The Northern Plains",
+            "The Peninsular Plateau",
+            "The Thar Desert",
+            "Coastal Plains and Islands",
+            "How Geography Shapes Life"
+          ]
         },
         {
           "name": "Chapter 2: Understanding the Weather",
-          "topics": []
+          "topics": [
+            "Weather and Its Elements",
+            "Temperature and Rainfall",
+            "Air Pressure and Wind",
+            "Humidity and Clouds",
+            "Weather Instruments and Records",
+            "Daily Weather Changes"
+          ]
         },
         {
           "name": "Chapter 3: Climates of India",
-          "topics": []
+          "topics": [
+            "Weather and Climate",
+            "Factors Affecting India’s Climate",
+            "The Monsoon",
+            "Seasons of India",
+            "Regional Climatic Differences",
+            "Climate and Human Activities"
+          ]
         },
         {
           "name": "Chapter 4: New Beginnings: Cities and States",
-          "topics": []
+          "topics": [
+            "Sources for Studying Early Medieval India",
+            "Growth of Cities and Towns",
+            "Emergence of Regional States",
+            "Trade and Craft Production",
+            "Political and Social Changes"
+          ]
         },
         {
           "name": "Chapter 5: The Rise of Empires",
-          "topics": []
+          "topics": [
+            "Emergence of Large Kingdoms",
+            "Formation and Expansion of Empires",
+            "Administration and Governance",
+            "Trade, Agriculture and Revenue",
+            "Military Organisation and Society"
+          ]
         },
         {
           "name": "Chapter 6: The Age of Reorganisation",
-          "topics": []
+          "topics": [
+            "Political Changes after Large Empires",
+            "Regional Powers and Kingdoms",
+            "New Political Arrangements",
+            "Changes in Society and Economy",
+            "Cultural and Religious Developments"
+          ]
         },
         {
           "name": "Chapter 7: The Gupta Era: An Age of Tireless Creativity",
-          "topics": []
+          "topics": [
+            "Gupta Political History",
+            "Administration and Economy",
+            "Literature and Education",
+            "Science and Mathematics",
+            "Art, Architecture and Sculpture",
+            "Trade and Cultural Achievements"
+          ]
         },
         {
           "name": "Chapter 8: How the Land Becomes Sacred",
-          "topics": []
+          "topics": [
+            "Sacred Geography",
+            "Rivers, Mountains and Pilgrimage Sites",
+            "Sacred Landscapes and Traditions",
+            "Pilgrimage Networks",
+            "People, Place and Belief"
+          ]
         },
         {
           "name": "Chapter 9: From the Rulers to the Ruled: Types of Governments",
-          "topics": []
+          "topics": [
+            "Meaning of Government",
+            "Monarchy and Other Forms of Rule",
+            "Democracy and Republics",
+            "Who Holds Power?",
+            "Participation and Accountability"
+          ]
         },
         {
           "name": "Chapter 10: The Constitution of India — An Introduction",
-          "topics": []
+          "topics": [
+            "Why a Constitution Is Needed",
+            "Making of the Indian Constitution",
+            "The Preamble",
+            "Key Constitutional Values",
+            "Rights and Duties",
+            "Constitution as the Supreme Law"
+          ]
         },
         {
           "name": "Chapter 11: From Barter to Money",
-          "topics": []
+          "topics": [
+            "Barter and Its Limitations",
+            "Need for a Medium of Exchange",
+            "Evolution of Money",
+            "Forms of Modern Money",
+            "Functions of Money",
+            "Digital Payments and Safe Transactions"
+          ]
         },
         {
           "name": "Chapter 12: Understanding Markets",
-          "topics": []
+          "topics": [
+            "What Is a Market?",
+            "Buyers and Sellers",
+            "Demand and Supply",
+            "Price and Exchange",
+            "Different Types of Markets",
+            "Markets in Everyday Life"
+          ]
         }
       ],
       "Exploring Society: India and Beyond — Part II": [
         {
-          "name": "Chapter 13: The Story of Indian Farming",
-          "topics": []
+          "name": "Chapter 1: The Story of Indian Farming",
+          "topics": [
+            "Agriculture and Its Importance",
+            "Types of Farming",
+            "Crops and Cropping Seasons",
+            "Irrigation and Agricultural Practices",
+            "Farmers, Markets and Technology",
+            "Challenges in Agriculture"
+          ]
         },
         {
-          "name": "Chapter 14: India and Her Neighbours",
-          "topics": []
+          "name": "Chapter 2: India and Her Neighbours",
+          "topics": [
+            "India’s Geographical Neighbours",
+            "Land and Maritime Boundaries",
+            "Historical and Cultural Connections",
+            "Trade and Connectivity",
+            "Regional Cooperation"
+          ]
         },
         {
-          "name": "Chapter 15: Empires and Kingdoms: 6th to 10th Centuries",
-          "topics": []
+          "name": "Chapter 3: Empires and Kingdoms: 6th to 10th Centuries",
+          "topics": [
+            "Political Landscape after the Gupta Period",
+            "Regional Kingdoms",
+            "Major Dynasties and Rulers",
+            "Administration and Warfare",
+            "Culture, Temples and Trade"
+          ]
         },
         {
-          "name": "Chapter 16: Turning Tides: 11th and 12th Centuries",
-          "topics": []
+          "name": "Chapter 4: Turning Tides: 11th and 12th Centuries",
+          "topics": [
+            "Political Changes in the 11th Century",
+            "Regional Powers and Conflicts",
+            "New Invasions and Encounters",
+            "Changes in Administration",
+            "Continuity and Change in Society"
+          ]
         },
         {
-          "name": "Chapter 17: India, a Home to Many",
-          "topics": []
+          "name": "Chapter 5: India, a Home to Many",
+          "topics": [
+            "India’s Cultural Diversity",
+            "Languages and Communities",
+            "Migration and Cultural Exchange",
+            "Religious and Philosophical Traditions",
+            "Unity in Diversity"
+          ]
         },
         {
-          "name": "Chapter 18: The State, the Government, and You",
-          "topics": []
+          "name": "Chapter 6: The State, the Government, and You",
+          "topics": [
+            "Meaning of State and Government",
+            "Citizens and the State",
+            "Public Services",
+            "Rules, Laws and Institutions",
+            "Participation and Accountability"
+          ]
         },
         {
-          "name": "Chapter 19: Infrastructure: Engine of India’s Development",
-          "topics": []
+          "name": "Chapter 7: Infrastructure: Engine of India’s Development",
+          "topics": [
+            "Meaning and Types of Infrastructure",
+            "Transport Networks",
+            "Communication and Digital Infrastructure",
+            "Energy, Water and Sanitation",
+            "Infrastructure and Economic Development"
+          ]
         },
         {
-          "name": "Chapter 20: Banks and the Magic of Finance",
-          "topics": []
+          "name": "Chapter 8: Banks and the Magic of Finance",
+          "topics": [
+            "Why Banks Are Needed",
+            "Savings and Deposits",
+            "Loans and Interest",
+            "Banking Services",
+            "Digital Banking and Financial Safety",
+            "Financial Inclusion"
+          ]
         }
       ]
     }
@@ -769,51 +1180,161 @@
     "English Literature": {
       "Poorvi — Unit 1: Wit and Wisdom": [
         {
-          "name": "Unit 1: Wit and Wisdom",
+          "name": "Chapter 1: The Wit that Won Hearts",
           "topics": [
-            "The Wit that Won Hearts",
-            "A Concrete Example",
-            "Wisdom Paves the Way"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Chapter 2: A Concrete Example",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Chapter 3: Wisdom Paves the Way",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ],
       "Poorvi — Unit 2: Values and Dispositions": [
         {
-          "name": "Unit 2: Values and Dispositions",
+          "name": "Chapter 4: A Tale of Valour: Major Somnath Sharma and the Battle of Badgam",
           "topics": [
-            "A Tale of Valour: Major Somnath Sharma and the Battle of Badgam",
-            "Somebody’s Mother",
-            "Verghese Kurien — I Too Had a Dream"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Somebody’s Mother",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
+          ]
+        },
+        {
+          "name": "Chapter 5: Verghese Kurien — I Too Had a Dream",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ],
       "Poorvi — Unit 3: Mystery and Magic": [
         {
-          "name": "Unit 3: Mystery and Magic",
+          "name": "Chapter 6: The Case of the Fifth Word",
           "topics": [
-            "The Case of the Fifth Word",
-            "The Magic Brush of Dreams",
-            "Spectacular Wonders"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Chapter 7: The Magic Brush of Dreams",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Chapter 8: Spectacular Wonders",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ],
       "Poorvi — Unit 4: Environment": [
         {
-          "name": "Unit 4: Environment",
+          "name": "Chapter 9: The Cherry Tree",
           "topics": [
-            "The Cherry Tree",
-            "Harvest Hymn",
-            "Waiting for the Rain"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Harvest Hymn",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
+          ]
+        },
+        {
+          "name": "Chapter 10: Waiting for the Rain",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ],
       "Poorvi — Unit 5: Science and Curiosity": [
         {
-          "name": "Unit 5: Science and Curiosity",
+          "name": "Chapter 11: Feathered Friend",
           "topics": [
-            "Feathered Friend",
-            "Magnifying Glass",
-            "Bibha Chowdhuri: The Beam of Light that Lit the Path for Women in Indian Science"
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Chapter 12: Magnifying Glass",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Chapter 13: Bibha Chowdhuri: The Beam of Light that Lit the Path for Women in Indian Science",
+          "topics": [
+            "Reading and Explanation",
+            "Theme, Message and Values",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Comprehension and Text-based Questions"
           ]
         }
       ]
@@ -822,61 +1343,153 @@
       "Ganita Prakash — Part I": [
         {
           "name": "Chapter 1: A Square and a Cube",
-          "topics": []
+          "topics": [
+            "Squares of Natural Numbers",
+            "Patterns in Square Numbers",
+            "Square Roots",
+            "Cubes of Natural Numbers",
+            "Cube Roots",
+            "Perfect Squares and Perfect Cubes"
+          ]
         },
         {
           "name": "Chapter 2: Power Play",
-          "topics": []
+          "topics": [
+            "Powers and Exponents",
+            "Repeated Multiplication",
+            "Laws of Exponents",
+            "Powers of 10",
+            "Large Numbers in Exponential Form",
+            "Scientific Notation"
+          ]
         },
         {
           "name": "Chapter 3: A Story of Numbers",
-          "topics": []
+          "topics": [
+            "Evolution of Number Systems",
+            "Number Symbols in Ancient Civilisations",
+            "Place Value Systems",
+            "Decimal Number System",
+            "Zero and Its Importance",
+            "Comparing Numeral Systems"
+          ]
         },
         {
           "name": "Chapter 4: Quadrilaterals",
-          "topics": []
+          "topics": [
+            "Polygons and Quadrilaterals",
+            "Types of Quadrilaterals",
+            "Properties of Parallelograms",
+            "Properties of Rectangles and Squares",
+            "Angle Sum of a Quadrilateral",
+            "Diagonals of Quadrilaterals"
+          ]
         },
         {
           "name": "Chapter 5: Number Play",
-          "topics": []
+          "topics": [
+            "Number Patterns",
+            "Number Puzzles",
+            "Divisibility and Remainders",
+            "Reasoning with Numbers",
+            "Exploring Mathematical Patterns"
+          ]
         },
         {
           "name": "Chapter 6: We Distribute, Yet Things Multiply",
-          "topics": []
+          "topics": [
+            "Distributive Property",
+            "Algebraic Expressions",
+            "Multiplying Monomials and Polynomials",
+            "Expansion of Algebraic Expressions",
+            "Using Identities and Patterns"
+          ]
         },
         {
-          "name": "Chapter 7: Proportional Reasoning — 1",
-          "topics": []
+          "name": "Chapter 7: Proportional Reasoning–1",
+          "topics": [
+            "Ratios and Equivalent Ratios",
+            "Proportion",
+            "Unit Rates",
+            "Direct Proportion",
+            "Solving Proportional Situations",
+            "Applications in Daily Life"
+          ]
         }
       ],
       "Ganita Prakash — Part II": [
         {
           "name": "Chapter 8: Fractions in Disguise",
-          "topics": []
+          "topics": [
+            "Fractions as Percentages",
+            "Percentage of a Quantity",
+            "Using Percentages",
+            "Converting Fractions, Decimals and Percentages",
+            "Comparing Quantities",
+            "Discounts and Everyday Applications"
+          ]
         },
         {
           "name": "Chapter 9: The Baudhāyana-Pythagoras Theorem",
-          "topics": []
+          "topics": [
+            "Doubling a Square",
+            "Halving a Square",
+            "Right-angled Triangles",
+            "The Baudhāyana-Pythagoras Relation",
+            "Integer Side-length Triples",
+            "Applications of the Theorem"
+          ]
         },
         {
-          "name": "Chapter 10: Proportional Reasoning — 2",
-          "topics": []
+          "name": "Chapter 10: Proportional Reasoning–2",
+          "topics": [
+            "Review of Ratios and Proportions",
+            "Inverse Proportion",
+            "Proportional Relationships",
+            "Maps and Scales",
+            "Pie Charts",
+            "Applications of Proportional Reasoning"
+          ]
         },
         {
           "name": "Chapter 11: Exploring Some Geometric Themes",
-          "topics": []
+          "topics": [
+            "Three-dimensional Shapes",
+            "Visualising Solids",
+            "Patterns and Fractals",
+            "Geometric Repetition",
+            "Exploring Shape and Structure"
+          ]
         },
         {
           "name": "Chapter 12: Tales by Dots and Lines",
-          "topics": []
+          "topics": [
+            "Collecting and Representing Data",
+            "Arithmetic Mean",
+            "Reading Line Graphs",
+            "Interpreting Trends",
+            "Drawing Conclusions from Data"
+          ]
         },
         {
           "name": "Chapter 13: Algebra Play",
-          "topics": []
+          "topics": [
+            "Algebraic Expressions and Patterns",
+            "Using Variables to Represent Situations",
+            "Forming Equations",
+            "Solving Simple Equations",
+            "Algebraic Identities and Reasoning"
+          ]
         },
         {
           "name": "Chapter 14: Area",
-          "topics": []
+          "topics": [
+            "Area of Triangles",
+            "Area of Quadrilaterals",
+            "Area of Parallelograms and Trapeziums",
+            "Decomposing Shapes to Find Area",
+            "Applications of Area"
+          ]
         }
       ]
     },
@@ -884,55 +1497,145 @@
       "Curiosity": [
         {
           "name": "Chapter 1: Exploring the Investigative World of Science",
-          "topics": []
+          "topics": [
+            "Science as an Investigation",
+            "Observation and Evidence",
+            "Asking Testable Questions",
+            "Planning Fair Tests",
+            "Recording and Interpreting Results"
+          ]
         },
         {
           "name": "Chapter 2: The Invisible Living World: Beyond Our Naked Eye",
-          "topics": []
+          "topics": [
+            "What Is a Cell?",
+            "Cell Shape and Structure",
+            "Cell Membrane, Cytoplasm and Nucleus",
+            "Plant and Animal Cells",
+            "Microorganisms Around Us",
+            "Cells as the Basic Unit of Life"
+          ]
         },
         {
           "name": "Chapter 3: Health: The Ultimate Treasure",
-          "topics": []
+          "topics": [
+            "Health and Well-being",
+            "Physical, Mental and Social Health",
+            "Causes and Types of Diseases",
+            "Communicable and Non-communicable Diseases",
+            "Prevention and Control of Diseases",
+            "Healthy Habits and Public Health"
+          ]
         },
         {
           "name": "Chapter 4: Electricity: Magnetic and Heating Effects",
-          "topics": []
+          "topics": [
+            "Heating Effect of Electric Current",
+            "Electric Fuse and Safety",
+            "Magnetic Effect of Current",
+            "Electromagnets",
+            "Electric Bell and Its Working",
+            "Safe Use of Electricity"
+          ]
         },
         {
           "name": "Chapter 5: Exploring Forces",
-          "topics": []
+          "topics": [
+            "Force as a Push or Pull",
+            "Effects of Force",
+            "Force as an Interaction",
+            "Contact Forces",
+            "Non-contact Forces",
+            "Weight and Measurement of Force"
+          ]
         },
         {
           "name": "Chapter 6: Pressure, Winds, Storms, and Cyclones",
-          "topics": []
+          "topics": [
+            "Pressure and Its Effects",
+            "Air Pressure",
+            "Wind and Its Movement",
+            "Unequal Heating of Earth",
+            "Storms and Cyclones",
+            "Safety During Cyclones"
+          ]
         },
         {
           "name": "Chapter 7: Particulate Nature of Matter",
-          "topics": []
+          "topics": [
+            "Matter and Its Particles",
+            "Arrangement of Particles in Solids",
+            "Particles in Liquids and Gases",
+            "Movement of Particles",
+            "Diffusion",
+            "Changes of State and Particle Model"
+          ]
         },
         {
           "name": "Chapter 8: Nature of Matter: Elements, Compounds, and Mixtures",
-          "topics": []
+          "topics": [
+            "What Are Mixtures?",
+            "Pure Substances",
+            "Elements and Compounds",
+            "Difference Between Elements and Compounds",
+            "Uses of Elements, Compounds and Mixtures",
+            "Minerals and Their Importance"
+          ]
         },
         {
           "name": "Chapter 9: The Amazing World of Solutes, Solvents, and Solutions",
-          "topics": []
+          "topics": [
+            "Solute and Solvent",
+            "Formation of a Solution",
+            "Soluble and Insoluble Substances",
+            "Concentration of Solutions",
+            "Saturated and Unsaturated Solutions",
+            "Separation of Components of Solutions"
+          ]
         },
         {
           "name": "Chapter 10: Light: Mirrors and Lenses",
-          "topics": []
+          "topics": [
+            "Reflection of Light",
+            "Plane Mirrors",
+            "Spherical Mirrors",
+            "Concave and Convex Mirrors",
+            "Lenses and Image Formation",
+            "Uses of Mirrors and Lenses"
+          ]
         },
         {
           "name": "Chapter 11: Keeping Time with the Skies",
-          "topics": []
+          "topics": [
+            "Observing the Sky",
+            "Apparent Motion of the Sun",
+            "Phases of the Moon",
+            "Calendars and Timekeeping",
+            "Seasons and Celestial Cycles",
+            "Using Sky Observations"
+          ]
         },
         {
           "name": "Chapter 12: How Nature Works in Harmony",
-          "topics": []
+          "topics": [
+            "Organisms and Their Surroundings",
+            "Interactions Among Organisms",
+            "Food Chains and Food Webs",
+            "Interdependence in Ecosystems",
+            "Balance in Nature",
+            "Human Activities and Ecosystem Health"
+          ]
         },
         {
           "name": "Chapter 13: Our Home: Earth, a Unique Life-Sustaining Planet",
-          "topics": []
+          "topics": [
+            "Earth as a Habitable Planet",
+            "Conditions Necessary for Life",
+            "Air, Water and Suitable Temperature",
+            "Earth Compared with Other Planets",
+            "Habitats and Biodiversity",
+            "Protecting Earth’s Life-support Systems"
+          ]
         }
       ]
     },
@@ -940,65 +1643,169 @@
       "Exploring Society: India and Beyond — Part I": [
         {
           "name": "Chapter 1: Natural Resources and Their Use",
-          "topics": []
+          "topics": [
+            "Meaning and Types of Natural Resources",
+            "Renewable and Non-renewable Resources",
+            "Land, Water and Forest Resources",
+            "Resource Use and Human Needs",
+            "Conservation and Sustainable Use"
+          ]
         },
         {
           "name": "Chapter 2: Reshaping India’s Political Map",
-          "topics": []
+          "topics": [
+            "Regional Kingdoms and Political Change",
+            "The Delhi Sultanate",
+            "The Mughal Empire",
+            "Vijayanagara and Other Regional Powers",
+            "Rani Durgavati and Regional Resistance",
+            "Changing Political Boundaries"
+          ]
         },
         {
           "name": "Chapter 3: The Rise of the Marathas",
-          "topics": []
+          "topics": [
+            "Background to the Maratha Power",
+            "Shivaji and Swarajya",
+            "Administration and Ashtapradhan",
+            "Maratha Military Organisation",
+            "Expansion of Maratha Power",
+            "Legacy of the Marathas"
+          ]
         },
         {
           "name": "Chapter 4: The Colonial Era in India",
-          "topics": []
+          "topics": [
+            "Arrival of European Trading Companies",
+            "Expansion of East India Company Rule",
+            "Colonial Administration",
+            "Economic and Social Impact of Colonialism",
+            "Resistance to Colonial Rule",
+            "Changes in Education and Society"
+          ]
         },
         {
           "name": "Chapter 5: Universal Franchise and India’s Electoral System",
-          "topics": []
+          "topics": [
+            "Meaning of Universal Adult Franchise",
+            "One Person, One Vote, One Value",
+            "Constituencies and Representation",
+            "Election Commission of India",
+            "Voting and EVMs",
+            "Free and Fair Elections"
+          ]
         },
         {
           "name": "Chapter 6: The Parliamentary System: Legislature and Executive",
-          "topics": []
+          "topics": [
+            "Parliament and Its Houses",
+            "Composition of the Lok Sabha and Rajya Sabha",
+            "Law-making Process",
+            "Role of the Executive",
+            "Prime Minister and Council of Ministers",
+            "Accountability to the Legislature"
+          ]
         },
         {
           "name": "Chapter 7: Factors of Production",
-          "topics": []
+          "topics": [
+            "Land as a Factor of Production",
+            "Labour and Human Resources",
+            "Physical Capital",
+            "Human Capital and Entrepreneurship",
+            "Combining Factors of Production",
+            "Productivity and Output"
+          ]
         }
       ],
       "Exploring Society: India and Beyond — Part II": [
         {
-          "name": "Chapter 8: World Geography: Some Glimpses",
-          "topics": []
+          "name": "Chapter 1: World Geography: Some Glimpses",
+          "topics": [
+            "The Complexity of Mapping the Earth",
+            "Oceans and Ocean Currents",
+            "Continents and Major Landscapes",
+            "Mountains, Plateaus and Deserts of the World",
+            "People, Climate and Environment",
+            "Geographical Comparisons with India"
+          ]
         },
         {
-          "name": "Chapter 9: India’s Long Road to Independence",
-          "topics": []
+          "name": "Chapter 2: India’s Long Road to Independence",
+          "topics": [
+            "Company Rule and Colonial Expansion",
+            "Popular Resistance and Revolts",
+            "The Revolt of 1857",
+            "Growth of National Consciousness",
+            "National Movement and Mass Participation",
+            "Towards Independence"
+          ]
         },
         {
-          "name": "Chapter 10: A Journey Through Indian Architecture",
-          "topics": []
+          "name": "Chapter 3: A Journey Through Indian Architecture",
+          "topics": [
+            "Early Indian Architecture",
+            "Stupas, Chaityas and Viharas",
+            "Temple Architecture",
+            "Indo-Islamic Architecture",
+            "Colonial and Modern Architecture",
+            "Architecture as Cultural Heritage"
+          ]
         },
         {
-          "name": "Chapter 11: The Role of the Judiciary in Our Society",
-          "topics": []
+          "name": "Chapter 4: The Role of the Judiciary in Our Society",
+          "topics": [
+            "Why Do We Need Courts?",
+            "Structure of the Indian Judiciary",
+            "Supreme Court and High Courts",
+            "District and Subordinate Courts",
+            "Independence of the Judiciary",
+            "Access to Justice and Public Interest Litigation"
+          ]
         },
         {
-          "name": "Chapter 12: Citizenship: Rights and Duties",
-          "topics": []
+          "name": "Chapter 5: Citizenship: Rights and Duties",
+          "topics": [
+            "Meaning of Citizenship",
+            "Constitutional Rights",
+            "Fundamental Duties",
+            "Responsible Citizenship",
+            "Equality and Inclusion",
+            "Participation in Community Life"
+          ]
         },
         {
-          "name": "Chapter 13: Dynamics of Population",
-          "topics": []
+          "name": "Chapter 6: Dynamics of Population",
+          "topics": [
+            "Population Distribution",
+            "Population Density",
+            "Population Growth and Change",
+            "Age and Sex Composition",
+            "Migration and Urbanisation",
+            "Population and Resources"
+          ]
         },
         {
-          "name": "Chapter 14: India’s Urban Landscape",
-          "topics": []
+          "name": "Chapter 7: India’s Urban Landscape",
+          "topics": [
+            "Growth of Towns and Cities",
+            "Urban Settlements and Functions",
+            "Urban Services and Infrastructure",
+            "Housing, Transport and Waste",
+            "Challenges of Urbanisation",
+            "Sustainable and Inclusive Cities"
+          ]
         },
         {
-          "name": "Chapter 15: Cultural Currents: 13th to 17th Centuries",
-          "topics": []
+          "name": "Chapter 8: Cultural Currents: 13th to 17th Centuries",
+          "topics": [
+            "Bhakti Traditions",
+            "Sufi Traditions",
+            "Regional Languages and Literature",
+            "Music, Art and Architecture",
+            "Cultural Interaction and Exchange",
+            "Continuity and Change in Indian Culture"
+          ]
         }
       ]
     }
@@ -1007,73 +1814,177 @@
     "English Literature": {
       "Kaveri — Unit 1": [
         {
-          "name": "Unit 1: Reading and Reflection",
+          "name": "Chapter 1: How I Taught My Grandmother to Read",
           "topics": [
-            "How I Taught My Grandmother to Read",
-            "Bharat Our Land"
+            "Reading and Explanation",
+            "Theme and Central Message",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Bharat Our Land",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
           ]
         }
       ],
       "Kaveri — Unit 2": [
         {
-          "name": "Unit 2: Work and Vocation",
+          "name": "Chapter 2: The Pot Maker",
           "topics": [
-            "The Pot Maker",
-            "Gifts of Grace: Honouring Our Vocations"
+            "Reading and Explanation",
+            "Theme and Central Message",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Gifts of Grace: Honouring Our Vocations",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
           ]
         }
       ],
       "Kaveri — Unit 3": [
         {
-          "name": "Unit 3: Change and Growth",
+          "name": "Chapter 3: Winds of Change",
           "topics": [
-            "Winds of Change",
-            "Canvas of Soil"
+            "Reading and Explanation",
+            "Theme and Central Message",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Canvas of Soil",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
           ]
         }
       ],
       "Kaveri — Unit 4": [
         {
-          "name": "Unit 4: Memory and Relationships",
+          "name": "Chapter 4: Vitamin-M",
           "topics": [
-            "Vitamin-M",
-            "I Cannot Remember My Mother"
+            "Reading and Explanation",
+            "Theme and Central Message",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: I Cannot Remember My Mother",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
           ]
         }
       ],
       "Kaveri — Unit 5": [
         {
-          "name": "Unit 5: Possibilities and Achievement",
+          "name": "Chapter 5: The World of Limitless Possibilities",
           "topics": [
-            "The World of Limitless Possibilities",
-            "Nine Gold Medals"
+            "Reading and Explanation",
+            "Theme and Central Message",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Nine Gold Medals",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
           ]
         }
       ],
       "Kaveri — Unit 6": [
         {
-          "name": "Unit 6: Music and Harmony",
+          "name": "Chapter 6: Twin Melodies",
           "topics": [
-            "Twin Melodies",
-            "A Friend Found in Music"
+            "Reading and Explanation",
+            "Theme and Central Message",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: A Friend Found in Music",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
           ]
         }
       ],
       "Kaveri — Unit 7": [
         {
-          "name": "Unit 7: Language and Expression",
+          "name": "Chapter 7: Carrier of Words",
           "topics": [
-            "Carrier of Words",
-            "Words"
+            "Reading and Explanation",
+            "Theme and Central Message",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Words",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
           ]
         }
       ],
       "Kaveri — Unit 8": [
         {
-          "name": "Unit 8: Aspirations",
+          "name": "Chapter 8: Follow That Dream",
           "topics": [
-            "Follow That Dream",
-            "Believe in Yourself"
+            "Reading and Explanation",
+            "Theme and Central Message",
+            "Characters and Events",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
+        },
+        {
+          "name": "Poem: Believe in Yourself",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Questions"
           ]
         }
       ]
@@ -1082,61 +1993,162 @@
       "Ganita Manjari — Part I": [
         {
           "name": "Chapter 1: Orienting Yourself: The Use of Coordinates",
-          "topics": []
+          "topics": [
+            "The Cartesian Plane",
+            "Axes, Origin and Quadrants",
+            "Ordered Pairs",
+            "Plotting Points",
+            "Reading Coordinates from a Graph",
+            "Applications of Coordinates"
+          ]
         },
         {
           "name": "Chapter 2: Introduction to Linear Polynomials",
-          "topics": []
+          "topics": [
+            "Algebraic Expressions and Polynomials",
+            "Degree and Coefficients",
+            "Linear Polynomials",
+            "Zeroes of a Polynomial",
+            "Graphical Representation",
+            "Linear Patterns and y = ax + b"
+          ]
         },
         {
           "name": "Chapter 3: The World of Numbers",
-          "topics": []
+          "topics": [
+            "Rational Numbers and Their Properties",
+            "Decimal Expansions",
+            "Terminating and Non-terminating Decimals",
+            "Irrational Numbers",
+            "Surds and Real Numbers",
+            "Number Line Representation"
+          ]
         },
         {
           "name": "Chapter 4: Exploring Algebraic Identities",
-          "topics": []
+          "topics": [
+            "Algebraic Identities",
+            "Square of a Sum and Difference",
+            "Product of Sum and Difference",
+            "Factorisation Using Identities",
+            "Geometric Verification of Identities",
+            "Applications of Algebraic Identities"
+          ]
         },
         {
           "name": "Chapter 5: I’m Up and Down, and Round and Round",
-          "topics": []
+          "topics": [
+            "Angles and Rotations",
+            "Circles and Their Elements",
+            "Symmetry in Circles",
+            "Chords and Angles",
+            "Perpendicular Bisectors of Chords",
+            "Arcs and Angles Subtended",
+            "Concyclic Points"
+          ]
         },
         {
           "name": "Chapter 6: Measuring Space: Perimeter and Area",
-          "topics": []
+          "topics": [
+            "Perimeter and Circumference",
+            "Length of an Arc",
+            "Area of a Circle",
+            "Area of Composite Figures",
+            "Heron’s Formula",
+            "Applications of Perimeter and Area"
+          ]
         },
         {
           "name": "Chapter 7: The Mathematics of Maybe: Introduction to Probability",
-          "topics": []
+          "topics": [
+            "Random Experiments",
+            "Outcomes and Sample Space",
+            "Favourable Outcomes",
+            "Theoretical Probability",
+            "Experimental Probability",
+            "Tree Diagrams and Everyday Chance"
+          ]
         },
         {
           "name": "Chapter 8: Predicting What Comes Next: Exploring Sequences and Progressions",
-          "topics": []
+          "topics": [
+            "Patterns and Sequences",
+            "Explicit Rules",
+            "Recursive Rules",
+            "Arithmetic Progressions",
+            "Geometric Progressions",
+            "Sum of the First n Terms",
+            "Predicting and Generalising Patterns"
+          ]
         }
       ],
       "Ganita Manjari — Part II": [
         {
           "name": "Chapter 9: Propositions and Their Converses",
-          "topics": []
+          "topics": [
+            "Statements and Propositions",
+            "If–Then Statements",
+            "Converse of a Proposition",
+            "Counterexamples",
+            "Testing Mathematical Claims",
+            "Converse of the Pythagoras Theorem"
+          ]
         },
         {
           "name": "Chapter 10: How Quantities Combine: Understanding Data",
-          "topics": []
+          "topics": [
+            "Collecting and Organising Data",
+            "Representative Values",
+            "Weighted Averages",
+            "Mixtures and Combined Averages",
+            "Bar and Stacked-bar Charts",
+            "Interpreting Data Displays"
+          ]
         },
         {
           "name": "Chapter 11: The World of Algorithms",
-          "topics": []
+          "topics": [
+            "What Is an Algorithm?",
+            "Step-by-step Procedures",
+            "Factors and Greatest Common Divisor",
+            "Euclid’s Algorithm",
+            "Efficiency of Algorithms",
+            "Applying Algorithms to Problems"
+          ]
         },
         {
           "name": "Chapter 12: Quadrilaterals",
-          "topics": []
+          "topics": [
+            "Types of Quadrilaterals",
+            "Properties of Parallelograms",
+            "Midpoint Theorem",
+            "Diagonals and Their Properties",
+            "Centroid and Related Constructions",
+            "Tiling with Quadrilaterals"
+          ]
         },
         {
           "name": "Chapter 13: Two Variables, One Line",
-          "topics": []
+          "topics": [
+            "Linear Equations in Two Variables",
+            "Solutions and Ordered Pairs",
+            "Graph of a Linear Equation",
+            "Slope and Intercept",
+            "Pairs of Linear Equations",
+            "Applications of Linear Relationships"
+          ]
         },
         {
           "name": "Chapter 14: Math of Space: Surface Area and Volume",
-          "topics": []
+          "topics": [
+            "Three-dimensional Solids",
+            "Cuboids and Cubes",
+            "Cylinders and Cones",
+            "Pyramids and Spheres",
+            "Surface Area",
+            "Volume and Capacity",
+            "Applications of Mensuration"
+          ]
         }
       ]
     },
@@ -1144,55 +2156,145 @@
       "Exploration": [
         {
           "name": "Chapter 1: Exploration: Entering the World of Secondary Science",
-          "topics": []
+          "topics": [
+            "Science as a Process of Inquiry",
+            "Observation, Questions and Evidence",
+            "Designing Investigations",
+            "Measurement and Data",
+            "Scientific Communication and Safety"
+          ]
         },
         {
           "name": "Chapter 2: Cell: The Building Block of Life",
-          "topics": []
+          "topics": [
+            "Discovery and Cell Theory",
+            "Cell Structure and Cell Organelles",
+            "Plant and Animal Cells",
+            "Cell Membrane and Transport",
+            "Diffusion and Osmosis",
+            "Cell as the Basic Unit of Life"
+          ]
         },
         {
           "name": "Chapter 3: Tissues in Action",
-          "topics": []
+          "topics": [
+            "Organisation in Multicellular Organisms",
+            "Plant Tissues",
+            "Meristematic and Permanent Tissues",
+            "Animal Tissues",
+            "Muscular and Nervous Tissues",
+            "Functions of Different Tissues"
+          ]
         },
         {
           "name": "Chapter 4: Describing Motion Around Us",
-          "topics": []
+          "topics": [
+            "Rest and Motion",
+            "Distance and Displacement",
+            "Speed and Velocity",
+            "Uniform and Non-uniform Motion",
+            "Distance-time Graphs",
+            "Velocity-time Graphs and Acceleration"
+          ]
         },
         {
           "name": "Chapter 5: Exploring Mixtures and Their Separation",
-          "topics": []
+          "topics": [
+            "Pure Substances and Mixtures",
+            "Homogeneous and Heterogeneous Mixtures",
+            "Solutions, Suspensions and Colloids",
+            "Filtration and Sedimentation",
+            "Evaporation, Distillation and Crystallisation",
+            "Chromatography and Separation Choices"
+          ]
         },
         {
           "name": "Chapter 6: How Forces Affect Motion",
-          "topics": []
+          "topics": [
+            "Force and Its Effects",
+            "Balanced and Unbalanced Forces",
+            "Newton’s Laws of Motion",
+            "Inertia and Momentum",
+            "Friction and Its Effects",
+            "Gravity and Free Fall"
+          ]
         },
         {
           "name": "Chapter 7: Work, Energy, and Simple Machines",
-          "topics": []
+          "topics": [
+            "Work and Its Scientific Meaning",
+            "Energy and Its Forms",
+            "Kinetic and Potential Energy",
+            "Conservation and Transformation of Energy",
+            "Power",
+            "Simple Machines and Mechanical Advantage"
+          ]
         },
         {
           "name": "Chapter 8: Journey Inside the Atom",
-          "topics": []
+          "topics": [
+            "Structure of the Atom",
+            "Electrons, Protons and Neutrons",
+            "Atomic Models",
+            "Atomic Number and Mass Number",
+            "Isotopes and Ions",
+            "Electronic Configuration"
+          ]
         },
         {
           "name": "Chapter 9: Atomic Foundations of Matter",
-          "topics": []
+          "topics": [
+            "Atoms and Molecules",
+            "Laws of Chemical Combination",
+            "Chemical Symbols and Formulae",
+            "Valency",
+            "Writing Chemical Formulae",
+            "Molecular and Formula Mass"
+          ]
         },
         {
           "name": "Chapter 10: Sound Waves: Characteristics and Applications",
-          "topics": []
+          "topics": [
+            "Production of Sound",
+            "Propagation of Sound",
+            "Longitudinal Waves",
+            "Frequency, Amplitude and Time Period",
+            "Pitch and Loudness",
+            "Reflection and Applications of Sound"
+          ]
         },
         {
           "name": "Chapter 11: Reproduction: How Life Continues",
-          "topics": []
+          "topics": [
+            "Reproduction and Its Importance",
+            "Asexual Reproduction",
+            "Sexual Reproduction in Plants",
+            "Human Reproductive System",
+            "Fertilisation and Development",
+            "Reproductive Health and Responsible Behaviour"
+          ]
         },
         {
           "name": "Chapter 12: Patterns in Life: Diversity and Classification",
-          "topics": []
+          "topics": [
+            "Need for Classification",
+            "Characteristics of Living Organisms",
+            "Major Groups of Organisms",
+            "Plant Classification",
+            "Animal Classification",
+            "Adaptation and Biodiversity"
+          ]
         },
         {
           "name": "Chapter 13: Earth as a System: Energy, Matter, and Life",
-          "topics": []
+          "topics": [
+            "Earth Systems: Geosphere, Hydrosphere and Atmosphere",
+            "Energy Flow on Earth",
+            "Water and Carbon Cycles",
+            "Ecosystems and Life",
+            "Human Impact on Earth Systems",
+            "Sustainability and Environmental Responsibility"
+          ]
         }
       ]
     },
@@ -1200,65 +2302,169 @@
       "Understanding Society: India and Beyond — Part I": [
         {
           "name": "Chapter 1: Understanding Social Science",
-          "topics": []
+          "topics": [
+            "Meaning and Scope of Social Science",
+            "Interconnectedness of History, Geography, Civics and Economics",
+            "Sources and Methods of Social Inquiry",
+            "Evidence, Perspective and Interpretation",
+            "Understanding Society Through Questions"
+          ]
         },
         {
           "name": "Chapter 2: Shaping of the Earth’s Surface",
-          "topics": []
+          "topics": [
+            "Interior of the Earth",
+            "Plate Tectonics",
+            "Earthquakes and Volcanoes",
+            "Weathering and Erosion",
+            "Mountains, Plateaus and Plains",
+            "External Forces Shaping Landforms"
+          ]
         },
         {
           "name": "Chapter 3: Atmosphere and Climate",
-          "topics": []
+          "topics": [
+            "Composition and Structure of the Atmosphere",
+            "Temperature and Heat Balance",
+            "Air Pressure and Winds",
+            "Humidity, Clouds and Precipitation",
+            "Weather and Climate",
+            "Climate Change and Its Impacts"
+          ]
         },
         {
           "name": "Chapter 4: Early Humans and Beginning of Civilisation",
-          "topics": []
+          "topics": [
+            "Human Evolution and Early Humans",
+            "Hunter-gatherer Communities",
+            "Stone Tools and Technology",
+            "Beginning of Agriculture",
+            "Permanent Settlements",
+            "Early Civilisations"
+          ]
         },
         {
           "name": "Chapter 5: State and Society up to 1000 CE",
-          "topics": []
+          "topics": [
+            "Early States and Mahajanapadas",
+            "Vedic Society and Ideas",
+            "Buddhism and Jainism",
+            "Mauryan Empire and Governance",
+            "Gupta Period and Regional States",
+            "Society, Economy and Culture"
+          ]
         },
         {
           "name": "Chapter 6: Democracy",
-          "topics": []
+          "topics": [
+            "Meaning and Principles of Democracy",
+            "Popular Sovereignty",
+            "Equality and Rule of Law",
+            "Constitutional Government",
+            "Rights and Responsibilities",
+            "Participation and Challenges"
+          ]
         },
         {
           "name": "Chapter 7: Elections",
-          "topics": []
+          "topics": [
+            "Purpose of Elections",
+            "Universal Adult Franchise",
+            "Constituencies and Representation",
+            "Candidates and Political Parties",
+            "Election Commission and Electoral Process",
+            "Free and Fair Elections"
+          ]
         },
         {
           "name": "Chapter 8: Building Blocks in Economics: The Problem of Choice",
-          "topics": []
+          "topics": [
+            "Scarcity and Limited Resources",
+            "Needs, Wants and Choices",
+            "Opportunity Cost and Trade-offs",
+            "Production Possibility Frontier",
+            "Economic Systems",
+            "Entrepreneurship and Economic Decisions"
+          ]
         },
         {
           "name": "Chapter 9: The Price Puzzle: What Drives the Market",
-          "topics": []
+          "topics": [
+            "Markets and Exchange",
+            "Demand",
+            "Supply",
+            "Market Equilibrium and Price",
+            "Competition and Market Incentives",
+            "Changes in Prices and Government Role"
+          ]
         }
       ],
       "Understanding Society: India and Beyond — Part II": [
         {
-          "name": "Chapter 10: Oceans and Life",
-          "topics": []
+          "name": "Chapter 1: Oceans and Life",
+          "topics": [
+            "Ocean Basins and Relief",
+            "Ocean Water and Salinity",
+            "Waves, Tides and Currents",
+            "Marine Ecosystems",
+            "Ocean Resources and Livelihoods",
+            "Ocean Pollution and Conservation"
+          ]
         },
         {
-          "name": "Chapter 11: Life on Earth",
-          "topics": []
+          "name": "Chapter 2: Life on Earth",
+          "topics": [
+            "Biosphere and Biomes",
+            "Ecosystems and Habitats",
+            "Biodiversity",
+            "Food Chains and Food Webs",
+            "Human Dependence on Nature",
+            "Conservation of Life on Earth"
+          ]
         },
         {
-          "name": "Chapter 12: Resistance and Resilience (1000–1700 CE)",
-          "topics": []
+          "name": "Chapter 3: Resistance and Resilience (1000–1700 CE)",
+          "topics": [
+            "Regional Kingdoms and Political Change",
+            "Resistance to External Powers",
+            "Local Communities and Leadership",
+            "Cultural and Social Resilience",
+            "Sources for Medieval History",
+            "Continuity and Change, 1000–1700 CE"
+          ]
         },
         {
-          "name": "Chapter 13: Governance and Public Policy",
-          "topics": []
+          "name": "Chapter 4: Governance and Public Policy",
+          "topics": [
+            "Meaning of Governance",
+            "Public Policy: Formulation and Implementation",
+            "Role of Institutions",
+            "Citizen Participation",
+            "Public Services and Accountability",
+            "Evaluating Public Policies"
+          ]
         },
         {
-          "name": "Chapter 14: Managing Your Personal Finances",
-          "topics": []
+          "name": "Chapter 5: Managing Your Personal Finances",
+          "topics": [
+            "Needs, Wants and Financial Goals",
+            "Budgeting and Saving",
+            "Bank Accounts and Digital Payments",
+            "Borrowing, Interest and Debt",
+            "Insurance and Risk",
+            "Fraud Awareness and Financial Safety"
+          ]
         },
         {
-          "name": "Chapter 15: From Ideas to Startups",
-          "topics": []
+          "name": "Chapter 6: From Ideas to Startups",
+          "topics": [
+            "Identifying a Problem or Need",
+            "Generating and Evaluating Ideas",
+            "Entrepreneurship and Innovation",
+            "Business Models and Resources",
+            "Planning a Startup",
+            "Risks, Ethics and Social Impact"
+          ]
         }
       ]
     }
@@ -1268,119 +2474,287 @@
       "First Flight — Prose": [
         {
           "name": "Chapter 1: A Letter to God",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         },
         {
           "name": "Chapter 2: Nelson Mandela: Long Walk to Freedom",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         },
         {
           "name": "Chapter 3: Two Stories about Flying",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         },
         {
           "name": "Chapter 4: From the Diary of Anne Frank",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         },
         {
           "name": "Chapter 5: Glimpses of India",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         },
         {
           "name": "Chapter 6: Mijbil the Otter",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         },
         {
           "name": "Chapter 7: Madam Rides the Bus",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         },
         {
           "name": "Chapter 8: The Sermon at Benares",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         },
         {
-          "name": "Chapter 9: The Proposal",
-          "topics": []
+          "name": "Chapter 9: The Proposal (Play)",
+          "topics": [
+            "Plot and Sequence of Events",
+            "Characters and Setting",
+            "Theme and Central Message",
+            "Vocabulary and Expressions",
+            "Reading Comprehension and Text-based Questions"
+          ]
         }
       ],
       "First Flight — Poems": [
         {
-          "name": "Poem: Dust of Snow",
-          "topics": []
+          "name": "Poem 1: Dust of Snow",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: Fire and Ice",
-          "topics": []
+          "name": "Poem 2: Fire and Ice",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: A Tiger in the Zoo",
-          "topics": []
+          "name": "Poem 3: A Tiger in the Zoo",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: How to Tell Wild Animals",
-          "topics": []
+          "name": "Poem 4: How to Tell Wild Animals",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: The Ball Poem",
-          "topics": []
+          "name": "Poem 5: The Ball Poem",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: Amanda!",
-          "topics": []
+          "name": "Poem 6: Amanda!",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: The Trees",
-          "topics": []
+          "name": "Poem 7: The Trees",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: Fog",
-          "topics": []
+          "name": "Poem 8: Fog",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: The Tale of Custard the Dragon",
-          "topics": []
+          "name": "Poem 9: The Tale of Custard the Dragon",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         },
         {
-          "name": "Poem: For Anne Gregory",
-          "topics": []
+          "name": "Poem 10: For Anne Gregory",
+          "topics": [
+            "Stanza-wise Explanation",
+            "Central Idea and Theme",
+            "Poetic Devices and Imagery",
+            "Rhyme, Rhythm and Tone",
+            "Poetic Appreciation and Text-based Questions"
+          ]
         }
       ],
       "Footprints Without Feet": [
         {
           "name": "Chapter 1: A Triumph of Surgery",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         },
         {
           "name": "Chapter 2: The Thief’s Story",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         },
         {
           "name": "Chapter 3: The Midnight Visitor",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         },
         {
           "name": "Chapter 4: A Question of Trust",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         },
         {
           "name": "Chapter 5: Footprints Without Feet",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         },
         {
           "name": "Chapter 6: The Making of a Scientist",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         },
         {
           "name": "Chapter 7: The Necklace",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         },
         {
           "name": "Chapter 8: Bholi",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         },
         {
           "name": "Chapter 9: The Book That Saved the Earth",
-          "topics": []
+          "topics": [
+            "Plot and Sequence of Events",
+            "Character Sketches",
+            "Theme and Message",
+            "Vocabulary and Expressions",
+            "Inference and Long-answer Questions"
+          ]
         }
       ]
     },
@@ -1388,59 +2762,146 @@
       "Mathematics": [
         {
           "name": "Chapter 1: Real Numbers",
-          "topics": []
+          "topics": [
+            "1.1 Introduction",
+            "1.2 The Fundamental Theorem of Arithmetic",
+            "1.3 Revisiting Irrational Numbers",
+            "Prime Factorisation",
+            "HCF and LCM Applications"
+          ]
         },
         {
           "name": "Chapter 2: Polynomials",
-          "topics": []
+          "topics": [
+            "2.1 Introduction",
+            "2.2 Geometrical Meaning of the Zeroes of a Polynomial",
+            "2.3 Relationship between Zeroes and Coefficients",
+            "Finding Zeroes Algebraically",
+            "Quadratic Polynomial Applications"
+          ]
         },
         {
           "name": "Chapter 3: Pair of Linear Equations in Two Variables",
-          "topics": []
+          "topics": [
+            "3.1 Introduction",
+            "3.2 Graphical Method of Solution",
+            "3.3 Algebraic Methods of Solving a Pair",
+            "Substitution Method",
+            "Elimination Method",
+            "Word Problems and Applications"
+          ]
         },
         {
           "name": "Chapter 4: Quadratic Equations",
-          "topics": []
+          "topics": [
+            "4.1 Introduction",
+            "4.2 Quadratic Equations",
+            "4.3 Solution by Factorisation",
+            "4.4 Nature of Roots",
+            "Quadratic Formula and Applications"
+          ]
         },
         {
           "name": "Chapter 5: Arithmetic Progressions",
-          "topics": []
+          "topics": [
+            "5.1 Introduction",
+            "Common Difference",
+            "nth Term of an Arithmetic Progression",
+            "Sum of First n Terms",
+            "Applications of Arithmetic Progressions"
+          ]
         },
         {
           "name": "Chapter 6: Triangles",
-          "topics": []
+          "topics": [
+            "Similar Figures",
+            "Similarity of Triangles",
+            "Criteria for Similarity",
+            "Basic Proportionality Theorem",
+            "Areas of Similar Triangles",
+            "Pythagoras Theorem and Converse"
+          ]
         },
         {
           "name": "Chapter 7: Coordinate Geometry",
-          "topics": []
+          "topics": [
+            "Introduction to the Coordinate Plane",
+            "Distance Formula",
+            "Section Formula",
+            "Area of a Triangle",
+            "Applications of Coordinate Geometry"
+          ]
         },
         {
           "name": "Chapter 8: Introduction to Trigonometry",
-          "topics": []
+          "topics": [
+            "Trigonometric Ratios",
+            "Trigonometric Ratios of Specific Angles",
+            "Trigonometric Identities",
+            "Complementary Angles",
+            "Applications of Trigonometric Ratios"
+          ]
         },
         {
           "name": "Chapter 9: Some Applications of Trigonometry",
-          "topics": []
+          "topics": [
+            "Line of Sight",
+            "Angle of Elevation",
+            "Angle of Depression",
+            "Heights and Distances",
+            "Solving Real-life Problems"
+          ]
         },
         {
           "name": "Chapter 10: Circles",
-          "topics": []
+          "topics": [
+            "Tangent to a Circle",
+            "Number of Tangents from a Point",
+            "Tangent-Radius Relationship",
+            "Lengths of Tangents from an External Point",
+            "Proof-based Problems"
+          ]
         },
         {
           "name": "Chapter 11: Areas Related to Circles",
-          "topics": []
+          "topics": [
+            "Circumference and Area of a Circle",
+            "Area of a Sector",
+            "Length of an Arc",
+            "Area of a Segment",
+            "Areas of Combined Plane Figures"
+          ]
         },
         {
           "name": "Chapter 12: Surface Areas and Volumes",
-          "topics": []
+          "topics": [
+            "Surface Area of Combined Solids",
+            "Volume of Combined Solids",
+            "Conversion of Solids",
+            "Frustum of a Cone",
+            "Applications in Daily Life"
+          ]
         },
         {
           "name": "Chapter 13: Statistics",
-          "topics": []
+          "topics": [
+            "Mean of Grouped Data",
+            "Assumed Mean Method",
+            "Step-deviation Method",
+            "Median of Grouped Data",
+            "Mode of Grouped Data",
+            "Ogives and Graphical Interpretation"
+          ]
         },
         {
           "name": "Chapter 14: Probability",
-          "topics": []
+          "topics": [
+            "Classical Probability",
+            "Random Experiments and Outcomes",
+            "Probability of an Event",
+            "Complementary Events",
+            "Simple Applications of Probability"
+          ]
         }
       ]
     },
@@ -1448,153 +2909,425 @@
       "Science": [
         {
           "name": "Chapter 1: Chemical Reactions and Equations",
-          "topics": []
+          "topics": [
+            "Chemical Reactions and Their Characteristics",
+            "Writing Chemical Equations",
+            "Balancing Chemical Equations",
+            "Types of Chemical Reactions",
+            "Oxidation and Reduction",
+            "Corrosion and Rancidity"
+          ]
         },
         {
           "name": "Chapter 2: Acids, Bases and Salts",
-          "topics": []
+          "topics": [
+            "Acids and Bases: Chemical Properties",
+            "Indicators and pH Scale",
+            "Reaction of Acids and Bases with Metals and Carbonates",
+            "Neutralisation",
+            "Importance of pH in Everyday Life",
+            "Common Salts and Their Uses"
+          ]
         },
         {
           "name": "Chapter 3: Metals and Non-metals",
-          "topics": []
+          "topics": [
+            "Physical Properties of Metals and Non-metals",
+            "Chemical Properties of Metals",
+            "Reactivity Series",
+            "Ionic Compounds",
+            "Extraction of Metals",
+            "Corrosion and Its Prevention"
+          ]
         },
         {
           "name": "Chapter 4: Carbon and Its Compounds",
-          "topics": []
+          "topics": [
+            "Covalent Bonding in Carbon",
+            "Versatile Nature of Carbon",
+            "Saturated and Unsaturated Hydrocarbons",
+            "Homologous Series and Functional Groups",
+            "Nomenclature of Carbon Compounds",
+            "Ethanol, Ethanoic Acid and Soaps"
+          ]
         },
         {
-          "name": "Chapter 5: Life Processes",
-          "topics": []
+          "name": "Chapter 5: Periodic Classification of Elements",
+          "topics": [
+            "Need for Classification of Elements",
+            "Early Attempts at Classification",
+            "Mendeleev’s Periodic Table",
+            "Modern Periodic Law",
+            "Trends in the Modern Periodic Table",
+            "Valency, Atomic Size and Metallic Character"
+          ]
         },
         {
-          "name": "Chapter 6: Control and Coordination",
-          "topics": []
+          "name": "Chapter 6: Life Processes",
+          "topics": [
+            "Nutrition in Living Organisms",
+            "Autotrophic and Heterotrophic Nutrition",
+            "Human Digestive System",
+            "Respiration",
+            "Transportation in Plants and Animals",
+            "Excretion"
+          ]
         },
         {
-          "name": "Chapter 7: How Do Organisms Reproduce?",
-          "topics": []
+          "name": "Chapter 7: Control and Coordination",
+          "topics": [
+            "Nervous System in Animals",
+            "Neuron and Reflex Action",
+            "Human Brain and Spinal Cord",
+            "Coordination in Plants",
+            "Plant Hormones",
+            "Hormones in Animals"
+          ]
         },
         {
-          "name": "Chapter 8: Heredity",
-          "topics": []
+          "name": "Chapter 8: How Do Organisms Reproduce?",
+          "topics": [
+            "Importance of Reproduction",
+            "Asexual Reproduction",
+            "Sexual Reproduction in Flowering Plants",
+            "Human Male Reproductive System",
+            "Human Female Reproductive System",
+            "Reproductive Health and Contraception"
+          ]
         },
         {
-          "name": "Chapter 9: Light — Reflection and Refraction",
-          "topics": []
+          "name": "Chapter 9: Heredity and Evolution",
+          "topics": [
+            "Inheritance and Variation",
+            "Mendel’s Experiments",
+            "Dominant and Recessive Traits",
+            "Sex Determination in Humans",
+            "Inherited and Acquired Traits",
+            "Evolution and Speciation"
+          ]
         },
         {
-          "name": "Chapter 10: The Human Eye and the Colourful World",
-          "topics": []
+          "name": "Chapter 10: Light: Reflection and Refraction",
+          "topics": [
+            "Reflection by Spherical Mirrors",
+            "Image Formation by Concave and Convex Mirrors",
+            "Mirror Formula and Magnification",
+            "Refraction of Light",
+            "Refraction through a Glass Slab and Lenses",
+            "Lens Formula and Magnification"
+          ]
         },
         {
-          "name": "Chapter 11: Electricity",
-          "topics": []
+          "name": "Chapter 11: The Human Eye and the Colourful World",
+          "topics": [
+            "Structure and Function of the Human Eye",
+            "Power of Accommodation",
+            "Defects of Vision and Their Correction",
+            "Refraction through a Prism",
+            "Dispersion of White Light",
+            "Atmospheric Refraction and Scattering"
+          ]
         },
         {
-          "name": "Chapter 12: Magnetic Effects of Electric Current",
-          "topics": []
+          "name": "Chapter 12: Electricity",
+          "topics": [
+            "Electric Current and Circuit",
+            "Potential Difference",
+            "Ohm’s Law",
+            "Resistance and Resistivity",
+            "Resistors in Series and Parallel",
+            "Heating Effect and Electric Power"
+          ]
         },
         {
-          "name": "Chapter 13: Our Environment",
-          "topics": []
+          "name": "Chapter 13: Magnetic Effects of Electric Current",
+          "topics": [
+            "Magnetic Field and Field Lines",
+            "Magnetic Field Due to a Current-carrying Conductor",
+            "Right-hand Thumb Rule",
+            "Force on a Current-carrying Conductor",
+            "Electric Motor and Electromagnetic Induction",
+            "Electric Generator and Domestic Circuits"
+          ]
+        },
+        {
+          "name": "Chapter 14: Sources of Energy",
+          "topics": [
+            "Good Source of Energy",
+            "Conventional Sources of Energy",
+            "Fossil Fuels and Thermal Power",
+            "Solar, Wind and Hydroelectric Energy",
+            "Biomass, Tidal and Geothermal Energy",
+            "Environmental Consequences and Sustainable Choices"
+          ]
+        },
+        {
+          "name": "Chapter 15: Our Environment",
+          "topics": [
+            "Ecosystem and Its Components",
+            "Food Chains and Food Webs",
+            "Trophic Levels and Energy Flow",
+            "Biodegradable and Non-biodegradable Substances",
+            "Ozone Layer and Its Depletion",
+            "Waste Management"
+          ]
+        },
+        {
+          "name": "Chapter 16: Management of Natural Resources",
+          "topics": [
+            "Natural Resources and Sustainable Management",
+            "Forest and Wildlife Conservation",
+            "Water Harvesting and Conservation",
+            "Coal and Petroleum",
+            "Reduce, Reuse and Recycle",
+            "Role of Individuals and Communities"
+          ]
         }
       ]
     },
     "Social Science": {
-      "India and the Contemporary World — II (History)": [
+      "India and Contemporary World — II (History)": [
         {
           "name": "Chapter 1: The Rise of Nationalism in Europe",
-          "topics": []
+          "topics": [
+            "The French Revolution and the Idea of the Nation",
+            "The Making of Nationalism in Europe",
+            "The Age of Revolutions: 1830–1848",
+            "The Making of Germany and Italy",
+            "Visualising the Nation",
+            "Nationalism and Imperialism"
+          ]
         },
         {
           "name": "Chapter 2: Nationalism in India",
-          "topics": []
+          "topics": [
+            "The First World War and the Khilafat Movement",
+            "Non-Cooperation Movement",
+            "Civil Disobedience Movement",
+            "Participation of Different Social Groups",
+            "Limits of the Civil Disobedience Movement",
+            "The Sense of Collective Belonging"
+          ]
         },
         {
           "name": "Chapter 3: The Making of a Global World",
-          "topics": []
+          "topics": [
+            "The Pre-modern World",
+            "Silk Routes and Early Trade",
+            "Conquest, Disease and Trade",
+            "The Nineteenth-century World Economy",
+            "The Inter-war Economy",
+            "Rebuilding the World Economy"
+          ]
         },
         {
           "name": "Chapter 4: The Age of Industrialisation",
-          "topics": []
+          "topics": [
+            "Before the Industrial Revolution",
+            "Hand Labour and Steam Power",
+            "Industrialisation in the Colonies",
+            "Factories and Workers",
+            "Industrial Growth in India",
+            "Market for Goods and Advertising"
+          ]
         },
         {
           "name": "Chapter 5: Print Culture and the Modern World",
-          "topics": []
+          "topics": [
+            "The First Printed Books",
+            "Print Comes to Europe",
+            "The Print Revolution and Its Impact",
+            "Print Culture and the French Revolution",
+            "The Nineteenth Century and Print",
+            "Print Culture in India"
+          ]
         }
       ],
       "Contemporary India — II (Geography)": [
         {
           "name": "Chapter 1: Resources and Development",
-          "topics": []
+          "topics": [
+            "Types of Resources",
+            "Development of Resources",
+            "Resource Planning in India",
+            "Land Resources and Land Use",
+            "Soil Types and Soil Erosion",
+            "Soil Conservation"
+          ]
         },
         {
           "name": "Chapter 2: Forest and Wildlife Resources",
-          "topics": []
+          "topics": [
+            "Biodiversity and Its Importance",
+            "Flora and Fauna in India",
+            "Causes of Depletion",
+            "Conservation of Forests and Wildlife",
+            "Community and Conservation",
+            "Project Tiger and Protected Areas"
+          ]
         },
         {
           "name": "Chapter 3: Water Resources",
-          "topics": []
+          "topics": [
+            "Water Scarcity and Need for Conservation",
+            "Multi-purpose River Projects",
+            "Dams: Benefits and Problems",
+            "Rainwater Harvesting",
+            "Traditional Water Harvesting Systems",
+            "Sustainable Water Management"
+          ]
         },
         {
           "name": "Chapter 4: Agriculture",
-          "topics": []
+          "topics": [
+            "Types of Farming",
+            "Cropping Seasons",
+            "Major Crops of India",
+            "Technological and Institutional Reforms",
+            "Contribution of Agriculture to the Economy",
+            "Globalisation and Indian Agriculture"
+          ]
         },
         {
           "name": "Chapter 5: Minerals and Energy Resources",
-          "topics": []
+          "topics": [
+            "Types of Minerals",
+            "Mode of Occurrence of Minerals",
+            "Distribution of Minerals in India",
+            "Conventional Energy Resources",
+            "Non-conventional Energy Resources",
+            "Conservation of Minerals and Energy"
+          ]
         },
         {
           "name": "Chapter 6: Manufacturing Industries",
-          "topics": []
+          "topics": [
+            "Importance of Manufacturing",
+            "Contribution to the National Economy",
+            "Factors Affecting Industrial Location",
+            "Major Industries in India",
+            "Industrial Pollution and Environmental Degradation",
+            "Control of Environmental Degradation"
+          ]
         },
         {
           "name": "Chapter 7: Lifelines of National Economy",
-          "topics": []
+          "topics": [
+            "Roadways and Railways",
+            "Pipelines and Waterways",
+            "Major Seaports and Airports",
+            "Communication Networks",
+            "International Trade",
+            "Tourism as a Trade"
+          ]
         }
       ],
       "Democratic Politics — II (Political Science)": [
         {
           "name": "Chapter 1: Power-sharing",
-          "topics": []
+          "topics": [
+            "Belgium and Sri Lanka: Case Studies",
+            "Majoritarianism in Sri Lanka",
+            "Accommodation in Belgium",
+            "Why Power Sharing Is Desirable",
+            "Forms of Power Sharing"
+          ]
         },
         {
           "name": "Chapter 2: Federalism",
-          "topics": []
+          "topics": [
+            "Meaning and Features of Federalism",
+            "Federalism in India",
+            "Linguistic States and Language Policy",
+            "Centre-State Relations",
+            "Decentralisation and Local Government"
+          ]
         },
         {
           "name": "Chapter 3: Gender, Religion and Caste",
-          "topics": []
+          "topics": [
+            "Gender and Politics",
+            "Feminist Movements and Representation",
+            "Religion, Communalism and Politics",
+            "Caste Inequalities",
+            "Caste in Politics and Politics in Caste"
+          ]
         },
         {
           "name": "Chapter 4: Political Parties",
-          "topics": []
+          "topics": [
+            "Meaning and Functions of Political Parties",
+            "Party Systems",
+            "National and Regional Parties",
+            "Challenges to Political Parties",
+            "Reforms in Political Parties"
+          ]
         },
         {
           "name": "Chapter 5: Outcomes of Democracy",
-          "topics": []
+          "topics": [
+            "Accountable, Responsive and Legitimate Government",
+            "Economic Growth and Development",
+            "Reduction of Inequality and Poverty",
+            "Accommodation of Social Diversity",
+            "Dignity and Freedom of Citizens"
+          ]
         }
       ],
       "Understanding Economic Development (Economics)": [
         {
           "name": "Chapter 1: Development",
-          "topics": []
+          "topics": [
+            "What Development Promises",
+            "Different People, Different Goals",
+            "Income and Other Goals",
+            "National Development",
+            "Income and Other Criteria",
+            "Public Facilities and Sustainability"
+          ]
         },
         {
           "name": "Chapter 2: Sectors of the Indian Economy",
-          "topics": []
+          "topics": [
+            "Primary, Secondary and Tertiary Sectors",
+            "Comparing the Three Sectors",
+            "Employment and Underemployment",
+            "Organised and Unorganised Sectors",
+            "Public and Private Sectors"
+          ]
         },
         {
           "name": "Chapter 3: Money and Credit",
-          "topics": []
+          "topics": [
+            "Money as a Medium of Exchange",
+            "Modern Forms of Money",
+            "Loan Activities of Banks",
+            "Terms of Credit",
+            "Formal and Informal Sources of Credit",
+            "Self-help Groups"
+          ]
         },
         {
           "name": "Chapter 4: Globalisation and the Indian Economy",
-          "topics": []
+          "topics": [
+            "Production Across Countries",
+            "Interlinking Production Across Countries",
+            "Foreign Trade and Integration of Markets",
+            "Factors Enabling Globalisation",
+            "World Trade Organisation",
+            "Impact of Globalisation in India"
+          ]
         },
         {
           "name": "Chapter 5: Consumer Rights",
-          "topics": []
+          "topics": [
+            "Consumer in the Marketplace",
+            "Consumer Exploitation",
+            "Consumer Movement",
+            "Consumer Rights and Duties",
+            "Redressal Mechanisms",
+            "COPRA and Consumer Awareness"
+          ]
         }
       ]
     }
