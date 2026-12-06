@@ -3679,9 +3679,7 @@
   }
 
   function makeLessonMessage() {
-    const classNumber = planClass.value;
-    const subject = planSubject.value;
-    const part = getSelectedText(planBookPart);
+    const subject = planSubject.value.trim();
     const chapter = planChapter.value === '__manual__' ? manualChapter.value.trim() : (() => {
       const chapters = getSyllabusChapters();
       const index = Number(String(planChapter.value).replace('chapter_', ''));
@@ -3694,26 +3692,29 @@
       const topicIndex = Number(String(planTopic.value).replace('topic_', ''));
       return topics[topicIndex] || getSelectedText(planTopic);
     })();
-    const type = lessonType.value === 'other' ? otherLessonType.value.trim() : lessonType.value;
-    const classworkStatus = selectedClassworkStatus();
+    const chapterMatch = chapter.match(/^\s*(?:Chapter\s*)?(\d+)\s*[:.)–—-]\s*(.+)$/i);
+    const chapterLine = chapterMatch
+      ? `📌 *Chapter ${chapterMatch[1]}:* ${chapterMatch[2].trim()}`
+      : `📌 *Chapter:* ${chapter}`;
     const classwork = $('#classworkDescription').value.trim();
     const homework = $('#homeworkDescription').value.trim();
 
     return [
-      '📚 EZEE VISION CHAMPUA — CLASS UPDATE',
-      `Date: ${planDate.value}`,
-      `Class: ${`Class ${classNumber}`}`,
-      `Subject: ${subject}`,
-      `Book / Unit: ${part}`,
-      `Chapter: ${chapter}`,
-      `Topic: ${topic}`,
-      `Lesson Type: ${type}`,
+      '📘 *EZEE VISION CHAMPUA*',
+      '*Daily Class Update*',
       '',
-      `CLASSWORK (${classworkStatus}):`,
+      `📅 *Date:* ${planDate.value}`,
+      `📖 *Subject:* ${subject}`,
+      chapterLine,
+      `🎯 *Topic:* ${topic}`,
+      '',
+      '✅ *Classwork:*',
       classwork,
       '',
-      'HOMEWORK:',
-      homework
+      '📝 *Homework:*',
+      homework,
+      '',
+      'Please complete the homework on time.'
     ].join('\n');
   }
 
