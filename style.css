@@ -185,3 +185,88 @@ input,select,textarea{font-weight:400}
 .field input,.field select,.field textarea{font-size:15px;line-height:1.5}
 .search-box input{font-size:16px}
 @media(max-width:600px){.message-output{font-size:14px;line-height:1.78}.field input,.field select,.field textarea{font-size:14px}}
+
+
+/* PHASE 9 — Header branding, reliable mobile form scrolling and quick starters */
+.header-brand{display:flex;align-items:center;gap:9px;min-width:0;margin-left:auto;margin-right:clamp(10px,2vw,22px);color:var(--ink);text-decoration:none;white-space:nowrap}
+.header-brand img{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(170,132,32,.24))}
+.header-brand-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.header-brand-copy strong{font-size:13px;line-height:1.1;font-weight:700;letter-spacing:1.1px;color:var(--accent)}
+.header-brand-copy small{font-size:8px;line-height:1.2;letter-spacing:1.15px;color:var(--muted);font-weight:700}
+.header-brand:active img{transform:scale(.96)}
+
+/* Keep the lesson dialog as a fixed-height flex column. Only the form body scrolls. */
+.lesson-dialog{height:min(92vh,900px);height:min(92dvh,900px);max-height:calc(100dvh - 20px);flex-direction:column;min-height:0}
+.lesson-dialog[open]{display:flex;flex-direction:column}
+.lesson-dialog-header{position:relative;top:auto;flex:0 0 auto}
+.lesson-form{flex:1 1 auto;min-height:0;max-height:none;height:auto;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.lesson-form .form-actions{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+
+.quick-starter{margin:10px 0 3px;padding:12px 13px;border:1px solid color-mix(in srgb,var(--accent) 23%,var(--line));border-radius:15px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent-soft) 76%,var(--card)),var(--card));box-shadow:0 6px 17px var(--glow);}
+.quick-starter-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--accent);font-size:12px;font-weight:700}
+.quick-starter-heading small{flex:0 0 auto;color:var(--muted);font-size:10px;font-weight:400}
+.quick-starter-preview{margin:7px 0 10px;color:var(--ink);font-size:12px;line-height:1.55;min-height:36px}
+.quick-starter-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.quick-starter-actions button{min-height:34px;padding:6px 11px;border-radius:10px;font:700 11px "Kalam","Comic Sans MS",cursive;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.quick-starter-actions button:active{transform:scale(.96)}
+.starter-next{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.starter-use{border:1px solid var(--accent);background:var(--accent);color:white;box-shadow:0 4px 12px var(--glow)}
+.quick-starter-preview.is-changing{animation:starter-text-in .22s ease both}
+@keyframes starter-text-in{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:760px){
+  .header-inner{gap:8px}
+  .header-brand{flex:1 1 auto;justify-content:center;margin:0 4px;gap:7px}
+  .header-brand img{width:33px;height:33px;flex-basis:33px}
+  .header-brand-copy strong{font-size:11px;letter-spacing:.9px}
+  .header-brand-copy small{font-size:7px;letter-spacing:.7px}
+  .header-tools{margin-left:auto;flex:0 0 auto}
+}
+@media(max-width:420px){
+  .site-header{padding:9px 10px}
+  .header-inner{gap:6px}
+  .header-brand{gap:5px;margin:0 2px}
+  .header-brand img{width:29px;height:29px;flex-basis:29px}
+  .header-brand-copy strong{font-size:10px;letter-spacing:.55px}
+  .header-brand-copy small{font-size:6.5px;letter-spacing:.35px}
+  .menu-toggle{width:37px;height:37px;flex-basis:37px}
+  .header-tools{gap:5px}
+  .header-tools .icon-button{width:36px;height:36px;flex-basis:36px}
+}
+@media(max-width:600px){
+  .lesson-dialog{width:calc(100% - 12px);height:94vh;height:94dvh;max-height:calc(100dvh - 14px);border-radius:21px}
+  .lesson-dialog-header{padding:16px 15px 12px}
+  .lesson-form{max-height:none;padding:14px 14px calc(26px + env(safe-area-inset-bottom,0px))}
+  .quick-starter{padding:10px 11px;margin-top:8px}
+  .quick-starter-preview{font-size:11px;line-height:1.55}
+  .quick-starter-actions{justify-content:stretch}
+  .quick-starter-actions button{flex:1 1 120px}
+}
+@media(prefers-reduced-motion:reduce){.quick-starter-preview.is-changing{animation:none!important}.header-brand img,.quick-starter-actions button{transition:none!important}}
+
+
+/* Phase 9 motion layer — polished, smooth and lightweight on mobile */
+.header-brand{position:relative;overflow:hidden;border-radius:14px;padding:4px 8px;transition:background .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.header-brand::after{content:"";position:absolute;inset:-30% auto -30% -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);transform:skewX(-20deg);animation:brand-sheen 8s ease-in-out infinite;pointer-events:none}
+.header-brand:hover{background:color-mix(in srgb,var(--accent-soft) 70%,transparent);transform:translateY(-1px);box-shadow:0 5px 18px var(--glow)}
+@keyframes brand-sheen{0%,68%{left:-45%;opacity:0}76%{opacity:.9}100%{left:130%;opacity:0}}
+.class-card:hover{transform:perspective(850px) translateY(-6px) rotateX(1.2deg);}
+.icon-button,.nav-link,.hero-cta,.primary-action,.secondary-action{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+
+/* Scroll reveal is progressively enhanced so unsupported browsers never hide content. */
+.motion-enhanced [data-motion-reveal]{opacity:0;transform:translate3d(0,20px,0) scale(.992);filter:blur(2px);transition:opacity .72s ease,transform .82s cubic-bezier(.18,.72,.22,1),filter .72s ease}
+.motion-enhanced [data-motion-reveal].motion-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+.motion-enhanced #classGrid.motion-visible .class-card{animation:class-card-arrive .72s cubic-bezier(.18,.72,.22,1) both}
+.motion-enhanced #classGrid.motion-visible .class-card:nth-child(2){animation-delay:70ms}
+.motion-enhanced #classGrid.motion-visible .class-card:nth-child(3){animation-delay:140ms}
+.motion-enhanced #classGrid.motion-visible .class-card:nth-child(4){animation-delay:210ms}
+.motion-enhanced #classGrid.motion-visible .class-card:nth-child(5){animation-delay:280ms}
+@keyframes class-card-arrive{from{opacity:.2;transform:translate3d(0,22px,0) scale(.975)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.quick-starter{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.quick-starter:focus-within{border-color:var(--accent-2);box-shadow:0 0 0 3px var(--glow),0 8px 20px var(--glow)}
+@media(hover:none){.header-brand:hover{transform:none;box-shadow:none}.class-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .header-brand::after{animation:none!important}
+  .motion-enhanced [data-motion-reveal]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .motion-enhanced #classGrid.motion-visible .class-card{animation:none!important}
+}

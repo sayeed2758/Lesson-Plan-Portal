@@ -3391,6 +3391,14 @@
   const copyMessageButton = $('#copyMessage');
   const shareMessageButton = $('#shareMessage');
   const whatsappMessage = $('#whatsappMessage');
+  const classworkDescription = $('#classworkDescription');
+  const homeworkDescription = $('#homeworkDescription');
+  const starterElements = {
+    classwork: { preview: $('#classworkSuggestionPreview'), count: $('#classworkSuggestionCount'), next: $('#classworkNext'), use: $('#classworkUse'), field: classworkDescription },
+    homework: { preview: $('#homeworkSuggestionPreview'), count: $('#homeworkSuggestionCount'), next: $('#homeworkNext'), use: $('#homeworkUse'), field: homeworkDescription }
+  };
+  const starterIndexes = { classwork: 0, homework: 0 };
+  const lastInsertedStarter = { classwork: '', homework: '' };
   let latestMessage = '';
 
   function saveSettings() {
@@ -3660,8 +3668,150 @@
     setManualField(otherLessonTypeWrap, otherLessonType, showOther);
   }
 
+  function getCurrentTopicForStarter() {
+    if (!planTopic?.value) return 'today’s topic';
+    if (planTopic.value === '__manual__') return manualTopic?.value.trim() || 'today’s topic';
+    if (!String(planTopic.value).startsWith('topic_')) return 'today’s topic';
+    const chapters = getSyllabusChapters();
+    const chapterIndex = Number(String(planChapter?.value || '').replace('chapter_', ''));
+    const topics = chapters[chapterIndex]?.topics || [];
+    const topicIndex = Number(String(planTopic.value).replace('topic_', ''));
+    return topics[topicIndex] || 'today’s topic';
+  }
+
+  function getClassworkStarters() {
+    const topic = getCurrentTopicForStarter();
+    const type = lessonType?.value || '';
+    const starters = {
+      'Revision': [
+        `Today I revised ${topic} and revisited its key concepts with the students.`,
+        `Today we reviewed ${topic} through examples and classroom discussion.`,
+        `Today I helped students recall the important points of ${topic} and clarified difficult areas.`,
+        `Today the class practised key questions from ${topic} to strengthen understanding.`,
+        `Today I conducted a recap of ${topic} and checked students’ understanding.`
+      ],
+      'New Topic': [
+        `Today I introduced ${topic} and explained its key concepts with examples.`,
+        `Today we began learning ${topic} and discussed its main ideas in class.`,
+        `Today I explained ${topic} step by step and connected it with familiar examples.`,
+        `Today students explored ${topic} through explanation, questions and discussion.`,
+        `Today I taught the basic concepts of ${topic} and checked students’ understanding.`
+      ],
+      'Previous Topic Continued': [
+        `Today I continued the previous lesson on ${topic} and completed the remaining concepts.`,
+        `Today we continued studying ${topic} and discussed the points left from the previous class.`,
+        `Today I explained the next part of ${topic} with examples and guided practice.`,
+        `Today students continued their classwork on ${topic} and clarified the connected concepts.`,
+        `Today I completed the next section of ${topic} and recapped the important points.`
+      ],
+      'Doubt Clearing': [
+        `Today I addressed students’ doubts about ${topic} and explained the difficult points.`,
+        `Today we discussed common questions from ${topic} and cleared students’ confusion.`,
+        `Today I re-explained the challenging concepts of ${topic} with simple examples.`,
+        `Today students asked questions about ${topic}, and we worked through the answers together.`,
+        `Today I checked students’ difficulties in ${topic} and provided further explanation.`
+      ],
+      'Practice / Written Work': [
+        `Today students practised ${topic} through written exercises and guided questions.`,
+        `Today I conducted written practice on ${topic} and discussed the correct approach.`,
+        `Today students solved practice questions based on ${topic} in their notebooks.`,
+        `Today we completed classroom exercises from ${topic} and reviewed the answers.`,
+        `Today I guided students through important practice questions on ${topic}.`
+      ],
+      'Test / Assessment': [
+        `Today students attempted a short assessment on ${topic}.`,
+        `Today I conducted a class test based on ${topic} and reviewed key responses.`,
+        `Today students answered assessment questions to check their understanding of ${topic}.`,
+        `Today we evaluated the concepts covered in ${topic} through a short written task.`,
+        `Today I checked students’ preparation on ${topic} with questions and feedback.`
+      ]
+    };
+    return starters[type] || [
+      `Today I worked with the students on ${topic} and explained the important points.`,
+      `Today we discussed ${topic} with examples and classroom questions.`,
+      `Today students completed guided classwork related to ${topic}.`,
+      `Today I reviewed the main ideas of ${topic} and checked understanding.`,
+      `Today we practised the key concepts of ${topic} together.`
+    ];
+  }
+
+  function getHomeworkStarters() {
+    const topic = getCurrentTopicForStarter();
+    const type = lessonType?.value || '';
+    const startersByType = {
+      'Revision': [
+        `Today I asked students to revise ${topic} and learn the important points.`,
+        `Today I assigned a revision worksheet on ${topic} for practice.`,
+        `Today I gave short questions from ${topic} to answer in the notebook.`,
+        `Today I asked students to read ${topic} again and prepare for a short oral recap.`,
+        `Today I assigned textbook questions related to ${topic} for revision.`
+      ],
+      'Test / Assessment': [
+        `Today I asked students to revise ${topic} and prepare for the next assessment.`,
+        `Today I assigned important questions from ${topic} for test preparation.`,
+        `Today I gave a practice worksheet based on ${topic}.`,
+        `Today students were asked to learn the key terms and definitions from ${topic}.`,
+        `Today I assigned written answers from ${topic} for assessment practice.`
+      ],
+      'Practice / Written Work': [
+        `Today I gave a worksheet on ${topic} for additional practice.`,
+        `Today I assigned textbook exercise questions related to ${topic}.`,
+        `Today I asked students to complete the remaining written questions on ${topic}.`,
+        `Today I assigned five practice questions based on ${topic}.`,
+        `Today I asked students to solve the given questions on ${topic} in their notebooks.`
+      ]
+    };
+    return startersByType[type] || [
+      `Today I assigned a worksheet on ${topic} for practice.`,
+      `Today I gave textbook exercise questions related to ${topic}.`,
+      `Today I asked students to write answers to the important questions from ${topic}.`,
+      `Today I asked students to revise ${topic} and prepare the key points for the next class.`,
+      `Today I assigned reading and written practice on ${topic} for the next class.`
+    ];
+  }
+
+  function renderQuickStarter(kind) {
+    const ui = starterElements[kind];
+    if (!ui?.preview || !ui?.count) return;
+    const suggestions = kind === 'classwork' ? getClassworkStarters() : getHomeworkStarters();
+    const index = starterIndexes[kind] % suggestions.length;
+    ui.preview.classList.remove('is-changing');
+    ui.preview.textContent = suggestions[index];
+    ui.count.textContent = `${index + 1} / ${suggestions.length}`;
+    // Restart the small text transition without using a timer.
+    void ui.preview.offsetWidth;
+    ui.preview.classList.add('is-changing');
+  }
+
+  function useQuickStarter(kind) {
+    const ui = starterElements[kind];
+    if (!ui?.field) return;
+    const suggestions = kind === 'classwork' ? getClassworkStarters() : getHomeworkStarters();
+    const suggestion = suggestions[starterIndexes[kind] % suggestions.length];
+    const currentValue = ui.field.value.trim();
+    if (!currentValue || ui.field.value === lastInsertedStarter[kind]) {
+      ui.field.value = suggestion;
+    } else {
+      ui.field.value = `${ui.field.value.trimEnd()}\n${suggestion}`;
+    }
+    lastInsertedStarter[kind] = ui.field.value;
+    ui.field.focus();
+    ui.field.dispatchEvent(new Event('input', { bubbles: true }));
+    showToast(kind === 'classwork' ? 'Classwork starter inserted. Add your lesson details.' : 'Homework starter inserted. Add pages or exercise details.');
+  }
+
+  function resetQuickStarters() {
+    starterIndexes.classwork = 0;
+    starterIndexes.homework = 0;
+    lastInsertedStarter.classwork = '';
+    lastInsertedStarter.homework = '';
+    renderQuickStarter('classwork');
+    renderQuickStarter('homework');
+  }
+
   function resetLessonForm(classNumber = '') {
     lessonForm.reset();
+    resetQuickStarters();
     if (classNumber) planClass.value = String(classNumber);
     updateDate();
     updateBookPartOptions();
@@ -3822,8 +3972,29 @@
     setManualField(manualChapterWrap, manualChapter, manual);
     updateTopicOptions(manual ? '__manual__' : planChapter.value.replace('chapter_', ''));
   });
-  planTopic?.addEventListener('change', () => setManualField(manualTopicWrap, manualTopic, planTopic.value === '__manual__'));
-  lessonType?.addEventListener('change', updateLessonTypeField);
+  planTopic?.addEventListener('change', () => {
+    setManualField(manualTopicWrap, manualTopic, planTopic.value === '__manual__');
+    renderQuickStarter('classwork');
+    renderQuickStarter('homework');
+  });
+  manualTopic?.addEventListener('input', () => { renderQuickStarter('classwork'); renderQuickStarter('homework'); });
+  lessonType?.addEventListener('change', () => {
+    updateLessonTypeField();
+    starterIndexes.classwork = 0;
+    starterIndexes.homework = 0;
+    renderQuickStarter('classwork');
+    renderQuickStarter('homework');
+  });
+  starterElements.classwork.next?.addEventListener('click', () => {
+    starterIndexes.classwork = (starterIndexes.classwork + 1) % 5;
+    renderQuickStarter('classwork');
+  });
+  starterElements.homework.next?.addEventListener('click', () => {
+    starterIndexes.homework = (starterIndexes.homework + 1) % 5;
+    renderQuickStarter('homework');
+  });
+  starterElements.classwork.use?.addEventListener('click', () => useQuickStarter('classwork'));
+  starterElements.homework.use?.addEventListener('click', () => useQuickStarter('homework'));
 
   lessonForm?.addEventListener('reset', () => {
     window.setTimeout(() => {
@@ -3869,6 +4040,24 @@
       await copyText(latestMessage);
     }
   });
+
+  resetQuickStarters();
+
+  // Premium scroll reveals. Content stays visible by default; enhancement is only enabled
+  // when IntersectionObserver exists and the visitor has not requested reduced motion.
+  const motionTargets = $$('[data-motion-reveal]');
+  const reducedMotionRequested = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (motionTargets.length && 'IntersectionObserver' in window && !reducedMotionRequested) {
+    document.documentElement.classList.add('motion-enhanced');
+    const motionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('motion-visible');
+        motionObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    motionTargets.forEach((target) => motionObserver.observe(target));
+  }
 
   $('#timerButton')?.addEventListener('click', () => showToast('Teaching Timer will be added in a later update.'));
   $('#noticeButton')?.addEventListener('click', () => showToast('You are all caught up. Notifications will appear here.'));

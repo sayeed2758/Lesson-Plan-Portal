@@ -1,3 +1,3 @@
 EZEE VISION CHAMPUA Lesson Plan Portal
-Phase 8 — Kalam Handwritten Typography + Updated WhatsApp Message Template
-Includes Phase 7 Class 6–10 syllabus database.
+Phase 9 — Premium Motion Layer + Branded Header + Mobile Lesson Form Scroll Fix + Smart Quick Starters
+Preserves Phase 8 Kalam typography, WhatsApp message format, Classes 6–10 syllabus data and Firebase files.

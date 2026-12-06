@@ -1,35 +1,29 @@
-# EZEE VISION CHAMPUA — Lesson Plan Portal
+# EZEE VISION CHAMPUA — Phase 9
 
-## Phase 7 — Complete Chapter-wise Topics (Classes 7–10)
+## Phase 9 updates
+- Added a compact EV logo and brand lockup in the previously empty mobile header area.
+- Added a light brand shimmer, smooth button/card feedback and low-cost scroll-reveal transitions.
+- Class cards enter with a staggered reveal; motion respects `prefers-reduced-motion` and content remains visible if IntersectionObserver is unavailable.
+- Rebuilt the lesson-plan dialog as a fixed-height flex column; only the lesson form body scrolls, including on small mobile screens and with safe-area bottom padding.
+- Added five rotating classwork starter suggestions that adapt to lesson type and selected topic.
+- Added five rotating homework starter suggestions, with variants for revision, practice and assessment.
+- “Use suggestion” inserts the current sentence. If the teacher has already typed text, the starter is appended rather than replacing that text. Teachers can edit every inserted sentence before submitting.
+- Preserved Phase 8 Kalam typography, the existing WhatsApp message format, Classes 6–10 syllabus database, Firebase configuration, Firestore rules, themes, sound packs and logo assets.
 
-This project retains the existing Class 6 syllabus and adds populated chapter-wise topic dropdowns for Classes 7, 8, 9 and 10. English Language remains manual-entry for every class.
+## Files changed
+- `index.html`
+- `style.css`
+- `script.js`
+- `README.md`
+- `VERSION.txt`
 
-### Syllabus structure
-- Class 7: Poorvi, Ganita Prakash Parts I & II, Curiosity, Exploring Society: India and Beyond Parts I & II.
-- Class 8: Poorvi, Ganita Prakash Parts I & II, Curiosity, Exploring Society: India and Beyond Parts I & II.
-- Class 9: Kaveri, Ganita Manjari Parts I & II, Exploration, Understanding Society: India and Beyond Parts I & II.
-- Class 10: First Flight, Footprints Without Feet, Mathematics, Science, and the four established Social Science NCERT books (History, Geography, Political Science and Economics), using 2026–27 reprints.
+## Deployment
+Upload/replace these five files in the existing GitHub repository root. Leave Firebase configuration, Firestore rules and the `assets` folder unchanged. Vercel will redeploy from the repository commit.
 
-### Topic-label policy
-Mathematics topic labels follow textbook section headings wherever available. Science and Social Science topics are chapter-wise teaching headings derived from the textbook topics and learning content; where the book's contents page does not present a numbered subsection list, these labels are concise classroom-friendly breakdowns, not claimed as verbatim NCERT section headings. English Literature dropdowns list the textbook readings/poems and add lesson-study focus options where useful. English Language is intentionally left as manual Chapter and Topic entry.
-
-### Files to replace in the existing GitHub project root
-1. `script.js` — updated syllabus database for Classes 7–10; Class 6 entries are retained.
-2. `README.md` — this project/coverage note.
-3. `VERSION.txt` — phase version.
-
-Do not replace `index.html`, `style.css`, `assets/`, `firebase-config.js`, `firebase-cloud.js`, or `firestore.rules` for this syllabus-only update.
-
-### Verification
-- Every Classes 7–10 chapter record has a non-empty topic list.
-- Class 6 database object was preserved from the previous working project.
-- `script.js` passed Node syntax check.
-- Live Vercel deployment and Firebase behavior must still be tested after committing the update.
-
-
-## Phase 8 updates
-- Applied the Kalam handwritten font family across the complete website, including headings, navigation, forms, dialogs, history and message preview.
-- Updated WhatsApp class-group message to the EZEE VISION CHAMPUA Daily Class Update format.
-- The share message shows date, subject, chapter, topic, classwork and homework.
-- Full lesson details (class, book/part, lesson type and classwork status) remain in the saved lesson record; they are omitted only from the WhatsApp message.
-- Existing Firebase settings, teacher portal, Class 6–10 syllabus data, themes and sound packs are retained.
+## Testing on mobile
+1. Open the portal and confirm the EV brand lockup appears between the menu and settings icons.
+2. Open a lesson plan and scroll from the first fields to the bottom action buttons.
+3. Select a lesson type and topic; verify the classwork suggestions update.
+4. Tap “Change suggestion” and “Use suggestion” for both classwork and homework.
+5. Add your specific classwork/homework detail after inserting the starter, submit and verify the existing WhatsApp format.
+6. Scroll down the home page to verify the gentle section and class-card reveal motion.
