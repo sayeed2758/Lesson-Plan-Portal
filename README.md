@@ -1,16 +1,14 @@
-# EZEE VISION CHAMPUA — Phase 9
+# EZEE VISION CHAMPUA – Lesson Plan Portal
 
-## Phase 9 updates
-- Added a compact EV logo and brand lockup in the previously empty mobile header area.
-- Added a light brand shimmer, smooth button/card feedback and low-cost scroll-reveal transitions.
-- Class cards enter with a staggered reveal; motion respects `prefers-reduced-motion` and content remains visible if IntersectionObserver is unavailable.
-- Rebuilt the lesson-plan dialog as a fixed-height flex column; only the lesson form body scrolls, including on small mobile screens and with safe-area bottom padding.
-- Added five rotating classwork starter suggestions that adapt to lesson type and selected topic.
-- Added five rotating homework starter suggestions, with variants for revision, practice and assessment.
-- “Use suggestion” inserts the current sentence. If the teacher has already typed text, the starter is appended rather than replacing that text. Teachers can edit every inserted sentence before submitting.
-- Preserved Phase 8 Kalam typography, the existing WhatsApp message format, Classes 6–10 syllabus database, Firebase configuration, Firestore rules, themes, sound packs and logo assets.
+## Phase 10 update
+- Teacher Account panel redesigned with a branded secure header.
+- Five selectable panel colour palettes: Amber, Ocean, Rose, Emerald and Violet.
+- Palette selection is saved locally on the device and is independent of the website's main theme.
+- Existing Firebase sign-in, create-account, sign-out, and lesson-history behaviour is retained.
+- Previous floating background blobs and drifting textbook motifs are replaced by a lightweight orbital learning-motion system around the hero logo.
+- CSS-only motion uses transforms/opacity; reduced-motion preferences disable the motion.
 
-## Files changed
+## Files changed in the Changed Files ZIP
 - `index.html`
 - `style.css`
 - `script.js`
@@ -18,12 +16,6 @@
 - `VERSION.txt`
 
 ## Deployment
-Upload/replace these five files in the existing GitHub repository root. Leave Firebase configuration, Firestore rules and the `assets` folder unchanged. Vercel will redeploy from the repository commit.
+Replace the matching files in the repository root. Keep `firebase-config.js`, `firebase-cloud.js`, `firestore.rules`, and `assets/ev-logo.png` unchanged. Commit the changes and allow Vercel to redeploy.
 
-## Testing on mobile
-1. Open the portal and confirm the EV brand lockup appears between the menu and settings icons.
-2. Open a lesson plan and scroll from the first fields to the bottom action buttons.
-3. Select a lesson type and topic; verify the classwork suggestions update.
-4. Tap “Change suggestion” and “Use suggestion” for both classwork and homework.
-5. Add your specific classwork/homework detail after inserting the starter, submit and verify the existing WhatsApp format.
-6. Scroll down the home page to verify the gentle section and class-card reveal motion.
+The Firebase integration is unchanged. Verify sign-in and account creation on the deployed site after publishing.

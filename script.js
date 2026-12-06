@@ -3898,6 +3898,26 @@
     }
   }
 
+  // Teacher Account panel colour palettes. This is independent from the public site theme.
+  const authDialog = $('#accountDialog');
+  const authPaletteButtons = $$('[data-auth-palette-choice]');
+  const authPaletteStorageKey = 'ezeeVisionTeacherAccess.palette.v1';
+  const authPalettes = ['amber', 'ocean', 'rose', 'emerald', 'violet'];
+  function applyAuthPalette(palette) {
+    const selected = authPalettes.includes(palette) ? palette : 'emerald';
+    if (authDialog) authDialog.dataset.authTheme = selected;
+    authPaletteButtons.forEach((button) => {
+      const active = button.dataset.authPaletteChoice === selected;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    try { localStorage.setItem(authPaletteStorageKey, selected); } catch (error) { /* Storage can be unavailable in private browsing. */ }
+  }
+  let savedAuthPalette = 'emerald';
+  try { savedAuthPalette = localStorage.getItem(authPaletteStorageKey) || 'emerald'; } catch (error) { /* Use the default palette. */ }
+  applyAuthPalette(savedAuthPalette);
+  authPaletteButtons.forEach((button) => button.addEventListener('click', () => applyAuthPalette(button.dataset.authPaletteChoice)));
+
   // Initial settings and panels.
   applyTheme(activeTheme);
   renderSoundPacks();
