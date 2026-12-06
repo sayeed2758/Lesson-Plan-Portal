@@ -3844,8 +3844,8 @@
     })();
     const chapterMatch = chapter.match(/^\s*(?:Chapter\s*)?(\d+)\s*[:.)–—-]\s*(.+)$/i);
     const chapterLine = chapterMatch
-      ? `📌 *Chapter ${chapterMatch[1]}:* ${chapterMatch[2].trim()}`
-      : `📌 *Chapter:* ${chapter}`;
+      ? ` *Chapter ${chapterMatch[1]}:* ${chapterMatch[2].trim()}`
+      : ` *Chapter:* ${chapter}`;
     const classwork = $('#classworkDescription').value.trim();
     const homework = $('#homeworkDescription').value.trim();
 
