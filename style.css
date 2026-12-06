@@ -388,3 +388,176 @@ input,select,textarea{font-weight:400}
   .account-dialog[open],.auth-secure-label span,.auth-decor,.auth-icon-tile,.motion-stage-glow,.motion-stage-ring,.motion-orbit,.motion-particle,.motion-chip{animation:none!important}
   .motion-graphics-stage{display:none!important}
 }
+
+
+/* PHASE 10.1 — HERO SPACING + FULL-PAGE LEARNING MOTION FIX
+   Keeps the emblem directly below the sticky header and restores gentle
+   educational motion motifs across the complete visible page experience. */
+.hero-section {
+  padding-top: clamp(16px, 2.4vh, 26px) !important;
+}
+
+/* The former broad child rule accidentally put these decorative layers
+   back into normal document flow, reserving a large blank square above
+   the emblem. Keep all three decorative layers absolutely positioned. */
+.hero-section > .hero-orbit {
+  position: absolute !important;
+  z-index: 0 !important;
+  top: -42% !important;
+  left: 50% !important;
+  width: min(82vw, 570px) !important;
+  aspect-ratio: 1 !important;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hero-section > .logo-aura {
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 8px !important;
+  left: 50% !important;
+  width: clamp(160px, 23vw, 210px) !important;
+  aspect-ratio: 1 !important;
+  transform: translateX(-50%);
+  animation: phase101-aura-breathe 5.5s ease-in-out infinite !important;
+}
+.hero-section > .motion-graphics-stage {
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 0 !important;
+  left: 50% !important;
+  width: min(100%, 720px) !important;
+  height: 285px !important;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Only real hero content receives the foreground stacking context. */
+.hero-section > :not(.motion-graphics-stage):not(.hero-orbit):not(.logo-aura) {
+  position: relative;
+  z-index: 2;
+}
+.hero-section > .brand-logo {
+  width: clamp(120px, 17vw, 150px) !important;
+  margin: 0 0 11px !important;
+  animation: phase101-logo-float 6s ease-in-out infinite !important;
+  filter: drop-shadow(0 0 12px rgba(255,215,84,.72)) drop-shadow(0 13px 18px rgba(55,39,7,.22)) !important;
+}
+.hero-section > .eyebrow { margin-top: 0; }
+
+@keyframes phase101-aura-breathe {
+  0%,100% { opacity: .56; filter: blur(5px); }
+  50% { opacity: .92; filter: blur(2px); }
+}
+@keyframes phase101-logo-float {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(0,-5px,0) scale(1.012); }
+}
+
+/* Restore the book, cap, pencil and atom as subtle fixed motifs. Since this
+   layer is fixed to the viewport, motion remains present while the teacher
+   scrolls through the full page rather than being confined to the hero. */
+.learning-motifs {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: .15 !important;
+}
+.learning-motif {
+  opacity: .78;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 7px 17px color-mix(in srgb, var(--gold) 22%, transparent));
+}
+.motif-book {
+  left: -5% !important;
+  top: 22% !important;
+  animation: phase101-book-glide 19s ease-in-out infinite !important;
+}
+.motif-cap {
+  right: -5% !important;
+  top: 12% !important;
+  animation: phase101-cap-glide 22s ease-in-out infinite !important;
+}
+.motif-pencil {
+  right: 1% !important;
+  bottom: 8% !important;
+  animation: phase101-pencil-glide 17s ease-in-out infinite !important;
+}
+.motif-atom {
+  left: 31% !important;
+  bottom: 18% !important;
+  animation: phase101-atom-glide 25s ease-in-out infinite !important;
+}
+.learning-motifs::before,
+.learning-motifs::after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: min(76vw, 720px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent) 13%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.learning-motifs::before {
+  left: 8%;
+  top: 17%;
+  animation: phase101-page-orbit 48s linear infinite;
+}
+.learning-motifs::after {
+  right: -28%;
+  bottom: -34%;
+  width: min(68vw, 620px);
+  border-style: dashed;
+  opacity: .62;
+  animation: phase101-page-orbit 62s linear infinite reverse;
+}
+@keyframes phase101-book-glide {
+  0%,100% { transform: translate3d(-1vw,0,0) rotate(-12deg); }
+  50% { transform: translate3d(5vw,-4vh,0) rotate(5deg); }
+}
+@keyframes phase101-cap-glide {
+  0%,100% { transform: translate3d(0,0,0) rotate(9deg); }
+  50% { transform: translate3d(-5vw,5vh,0) rotate(-7deg); }
+}
+@keyframes phase101-pencil-glide {
+  0%,100% { transform: translate3d(0,0,0) rotate(-20deg); }
+  50% { transform: translate3d(-4vw,-5vh,0) rotate(12deg); }
+}
+@keyframes phase101-atom-glide {
+  0%,100% { transform: translate3d(0,0,0) rotate(0) scale(.94); }
+  50% { transform: translate3d(4vw,-4vh,0) rotate(90deg) scale(1.06); }
+}
+@keyframes phase101-page-orbit { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+  .hero-section { padding-top: 14px !important; }
+  .hero-section > .brand-logo {
+    width: 128px !important;
+    margin-bottom: 9px !important;
+  }
+  .hero-section > .logo-aura {
+    top: 4px !important;
+    width: 158px !important;
+  }
+  .hero-section > .motion-graphics-stage { height: 250px !important; }
+  .learning-motifs { opacity: .12 !important; }
+  .motif-book { width: 158px !important; left: -42px !important; top: 27% !important; }
+  .motif-cap { width: 152px !important; right: -44px !important; top: 16% !important; }
+  .motif-pencil { width: 142px !important; right: -24px !important; bottom: 6% !important; }
+  .motif-atom { width: 136px !important; left: 25% !important; bottom: 16% !important; }
+  .learning-motifs::before { left: -18%; top: 18%; width: 112vw; }
+  .learning-motifs::after { right: -42%; bottom: -20%; width: 95vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section > .brand-logo,
+  .hero-section > .logo-aura,
+  .learning-motif,
+  .learning-motifs::before,
+  .learning-motifs::after {
+    animation: none !important;
+  }
+}

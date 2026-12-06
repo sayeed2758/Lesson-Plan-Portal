@@ -1,21 +1,8 @@
-# EZEE VISION CHAMPUA – Lesson Plan Portal
+# EZEE VISION CHAMPUA — Phase 10.1
 
-## Phase 10 update
-- Teacher Account panel redesigned with a branded secure header.
-- Five selectable panel colour palettes: Amber, Ocean, Rose, Emerald and Violet.
-- Palette selection is saved locally on the device and is independent of the website's main theme.
-- Existing Firebase sign-in, create-account, sign-out, and lesson-history behaviour is retained.
-- Previous floating background blobs and drifting textbook motifs are replaced by a lightweight orbital learning-motion system around the hero logo.
-- CSS-only motion uses transforms/opacity; reduced-motion preferences disable the motion.
+This maintenance update fixes the large blank gap between the site header and the hero emblem. The hero orbit and logo aura are now correctly absolutely positioned and no longer reserve empty space in the layout.
 
-## Files changed in the Changed Files ZIP
-- `index.html`
-- `style.css`
-- `script.js`
-- `README.md`
-- `VERSION.txt`
+It also restores subtle book, graduation-cap, pencil and atom motion motifs across the full visible page experience. Motion is kept behind the content and remains pointer-transparent. Reduced-motion preferences are respected.
 
-## Deployment
-Replace the matching files in the repository root. Keep `firebase-config.js`, `firebase-cloud.js`, `firestore.rules`, and `assets/ev-logo.png` unchanged. Commit the changes and allow Vercel to redeploy.
-
-The Firebase integration is unchanged. Verify sign-in and account creation on the deployed site after publishing.
+## GitHub update
+Replace only `style.css` from this patch. `README.md` and `VERSION.txt` are included for project version tracking. No HTML, JavaScript, Firebase configuration, Firestore rules, or asset changes are required.
