@@ -1,0 +1,199 @@
+name: Build EZEE VISION CHAMPUA Android APK
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-android-apk.yml"
+      - "android-app/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build installable Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # GitHub-hosted Ubuntu runners already include Android command-line tools.
+      # Do not run android-actions/setup-android here: its default package list
+      # tries to install the retired SDK package named "tools".
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager was not found under $SDK_ROOT/cmdline-tools" >&2
+            exit 1
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+
+      - name: Repair Android project layout and generate resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p android-app/app/src/main/java/com/ezeevisionchampua/lessonplan
+          mkdir -p android-app/app/src/main/res/{drawable,values,values-v31,xml}
+
+          cp android-app/android/build.gradle android-app/app/build.gradle
+          cp android-app/android/proguard-rules.pro android-app/app/proguard-rules.pro
+          cp android-app/android/src/main/java/com/ezeevisionchampua/lessonplan/MainActivity.java \
+             android-app/app/src/main/java/com/ezeevisionchampua/lessonplan/MainActivity.java
+
+          cat > android-app/app/src/main/AndroidManifest.xml <<'MANIFEST'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <application
+                  android:allowBackup="false"
+                  android:usesCleartextTraffic="false"
+                  android:networkSecurityConfig="@xml/network_security_config"
+                  android:label="@string/app_name"
+                  android:icon="@drawable/ev_icon_foreground"
+                  android:roundIcon="@drawable/ev_icon_foreground"
+                  android:theme="@style/AppTheme"
+                  android:supportsRtl="true">
+                  <activity
+                      android:name=".MainActivity"
+                      android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
+                      android:exported="true"
+                      android:windowSoftInputMode="adjustResize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          MANIFEST
+
+          cat > android-app/app/src/main/res/values/colors.xml <<'COLORS'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ev_green">#123F34</color>
+              <color name="ev_cream">#F4F1E5</color>
+              <color name="launcher_background">#123F34</color>
+          </resources>
+          COLORS
+
+          cat > android-app/app/src/main/res/values/strings.xml <<'STRINGS'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">EZEE VISION CHAMPUA</string>
+          </resources>
+          STRINGS
+
+          cat > android-app/app/src/main/res/values/styles.xml <<'STYLES'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+                  <item name="android:fontFamily">sans</item>
+                  <item name="android:colorAccent">#1B6A50</item>
+                  <item name="android:statusBarColor">#123F34</item>
+                  <item name="android:navigationBarColor">#F4F1E5</item>
+                  <item name="android:windowLightNavigationBar">true</item>
+                  <item name="android:windowBackground">#F4F1E5</item>
+              </style>
+          </resources>
+          STYLES
+
+          cat > android-app/app/src/main/res/values-v31/styles.xml <<'STYLES31'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+                  <item name="android:fontFamily">sans</item>
+                  <item name="android:colorAccent">#1B6A50</item>
+                  <item name="android:statusBarColor">#123F34</item>
+                  <item name="android:navigationBarColor">#F4F1E5</item>
+                  <item name="android:windowLightNavigationBar">true</item>
+                  <item name="android:windowBackground">#F4F1E5</item>
+                  <item name="android:windowSplashScreenBackground">#F4F1E5</item>
+                  <item name="android:windowSplashScreenAnimatedIcon">@drawable/ev_splash_logo</item>
+                  <item name="android:windowSplashScreenAnimationDuration">700</item>
+                  <item name="android:postSplashScreenTheme">@style/AppTheme</item>
+              </style>
+          </resources>
+          STYLES31
+
+          cat > android-app/app/src/main/res/xml/network_security_config.xml <<'NETWORK'
+          <?xml version="1.0" encoding="utf-8"?>
+          <network-security-config>
+              <base-config cleartextTrafficPermitted="false" />
+          </network-security-config>
+          NETWORK
+
+          cat > android-app/app/src/main/res/drawable/ev_icon_foreground.xml <<'ICON'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#123F34" android:pathData="M0,0 H108 V108 H0 Z" />
+              <path android:fillColor="#D4A843" android:pathData="M54,8 C79.4,8 100,28.6 100,54 C100,79.4 79.4,100 54,100 C28.6,100 8,79.4 8,54 C8,28.6 28.6,8 54,8 Z" />
+              <path android:fillColor="#123F34" android:pathData="M54,15 C75.5,15 93,32.5 93,54 C93,75.5 75.5,93 54,93 C32.5,93 15,75.5 15,54 C15,32.5 32.5,15 54,15 Z" />
+              <path android:fillColor="#D4A843" android:pathData="M28,31 H58 V40 H39 V49 H55 V58 H39 V68 H58 V77 H28 Z" />
+              <path android:fillColor="#FFF8E8" android:pathData="M57,31 H67 L76,61 L85,31 H95 L80,77 H71 Z" />
+          </vector>
+          ICON
+          cp android-app/app/src/main/res/drawable/ev_icon_foreground.xml android-app/app/src/main/res/drawable/ev_splash_logo.xml
+
+          cat > android-app/app/build.gradle <<'APPGRADLE'
+          plugins {
+              id 'com.android.application'
+          }
+
+          android {
+              namespace 'com.ezeevisionchampua.lessonplan'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId 'com.ezeevisionchampua.lessonplan'
+                  minSdk 23
+                  targetSdk 35
+                  versionCode 1
+                  versionName '1.0.0'
+                  buildConfigField "String", "PORTAL_URL", '"https://lessonplanportal.vercel.app/"'
+              }
+
+              buildFeatures { buildConfig true }
+
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          APPGRADLE
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build debug APK
+        run: gradle -p android-app --no-daemon assembleDebug
+
+      - name: Rename APK
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk EZEE-VISION-CHAMPUA.apk
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ezee-vision-champua-debug-apk
+          path: EZEE-VISION-CHAMPUA.apk
+          if-no-files-found: error
+          retention-days: 30
+          
