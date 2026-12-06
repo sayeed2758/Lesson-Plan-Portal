@@ -1,6 +1,6 @@
 name: Build EZEE VISION CHAMPUA Android APK
 
-"on":
+on:
   push:
     paths:
       - ".github/workflows/build-android-apk.yml"
@@ -46,6 +46,8 @@ jobs:
           mkdir -p android-app/app/src/main/java/com/ezeevisionchampua/lessonplan
           mkdir -p android-app/app/src/main/res/{drawable,values,values-v31,xml}
 
+          # Use the updated native activity from the repository. It already contains
+          # the safe-area, CSV import/export, Android share and print bridges.
           cp android-app/android/build.gradle android-app/app/build.gradle
           cp android-app/android/proguard-rules.pro android-app/app/proguard-rules.pro
           cp android-app/android/src/main/java/com/ezeevisionchampua/lessonplan/MainActivity.java \
@@ -149,103 +151,8 @@ jobs:
           ICON
           cp android-app/app/src/main/res/drawable/ev_icon_foreground.xml android-app/app/src/main/res/drawable/ev_splash_logo.xml
 
-          cat > android-app/app/build.gradle <<'APPGRADLE'
-          plugins {
-              id 'com.android.application'
-          }
-
-          android {
-              namespace 'com.ezeevisionchampua.lessonplan'
-              compileSdk 35
-
-              defaultConfig {
-                  applicationId 'com.ezeevisionchampua.lessonplan'
-                  minSdk 23
-                  targetSdk 35
-                  versionCode 2
-                  versionName '1.0.1'
-                  buildConfigField "String", "PORTAL_URL", '\"https://lessonplanportal.vercel.app/\"'
-              }
-
-              buildFeatures { buildConfig true }
-
-              compileOptions {
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
-              }
-          }
-          APPGRADLE
-
-      - name: Apply Android 15 safe-area and status-bar layout fix
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-
-          path = Path("android-app/app/src/main/java/com/ezeevisionchampua/lessonplan/MainActivity.java")
-          source = path.read_text(encoding="utf-8")
-
-          import_line = "import android.view.View;\n"
-          if "import android.view.WindowInsets;" not in source:
-              if import_line not in source:
-                  raise SystemExit("Could not find View import in MainActivity.java")
-              source = source.replace(import_line, import_line + "import android.view.WindowInsets;\n", 1)
-
-          start_marker = "        getWindow().setStatusBarColor(Color.rgb(18, 63, 52));"
-          end_marker = "\n\n        root = new FrameLayout(this);"
-          start = source.find(start_marker)
-          end = source.find(end_marker, start)
-          if start < 0 or end < 0:
-              raise SystemExit("Could not locate existing system-bar setup; refusing to patch an unexpected file")
-
-          new_window_setup = (
-              "        if (Build.VERSION.SDK_INT >= 35) {\n"
-              "            // Android 15 enforces edge-to-edge for apps targeting SDK 35.\n"
-              "            getWindow().setDecorFitsSystemWindows(false);\n"
-              "            getWindow().setStatusBarColor(Color.TRANSPARENT);\n"
-              "            getWindow().setNavigationBarColor(Color.TRANSPARENT);\n"
-              "            getWindow().getDecorView().setSystemUiVisibility(\n"
-              "                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);\n"
-              "        } else {\n"
-              "            getWindow().setStatusBarColor(Color.rgb(244, 241, 229));\n"
-              "            getWindow().setNavigationBarColor(Color.rgb(244, 241, 229));\n"
-              "            int systemUiFlags = 0;\n"
-              "            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {\n"
-              "                systemUiFlags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;\n"
-              "            }\n"
-              "            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {\n"
-              "                systemUiFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;\n"
-              "            }\n"
-              "            getWindow().getDecorView().setSystemUiVisibility(systemUiFlags);\n"
-              "            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {\n"
-              "                getWindow().setDecorFitsSystemWindows(true);\n"
-              "            }\n"
-              "        }"
-          )
-          source = source[:start] + new_window_setup + source[end:]
-
-          old_root_setup = "        offlineView.setVisibility(View.GONE);\n        setContentView(root);"
-          new_root_setup = (
-              "        offlineView.setVisibility(View.GONE);\n\n"
-              "        if (Build.VERSION.SDK_INT >= 35) {\n"
-              "            root.setBackgroundColor(Color.rgb(244, 241, 229));\n"
-              "            root.setOnApplyWindowInsetsListener((view, insets) -> {\n"
-              "                android.graphics.Insets systemBars = insets.getInsets(\n"
-              "                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());\n"
-              "                // Keep the web header below the status bar and content above navigation.\n"
-              "                view.setPadding(0, systemBars.top, 0, systemBars.bottom);\n"
-              "                return insets;\n"
-              "            });\n"
-              "        }\n\n"
-              "        setContentView(root);"
-          )
-          if old_root_setup not in source:
-              raise SystemExit("Could not match root view setup; refusing to patch an unexpected file")
-          source = source.replace(old_root_setup, new_root_setup, 1)
-          path.write_text(source, encoding="utf-8")
-          print("Applied Android 15 system-bar safe-area handling.")
-          PY
+          # Bump version so the Android phone can install this build as an update.
+          sed -i "s/versionCode 1/versionCode 3/; s/versionName '1.0.0'/versionName '1.2.0'/" android-app/app/build.gradle
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -261,7 +168,7 @@ jobs:
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: ezee-vision-champua-debug-apk-v1-0-1
+          name: ezee-vision-champua-debug-apk-v1-2-0
           path: EZEE-VISION-CHAMPUA.apk
           if-no-files-found: error
           retention-days: 30
