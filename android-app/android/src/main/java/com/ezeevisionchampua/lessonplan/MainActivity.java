@@ -4,17 +4,17 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
-import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.MediaStore;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintManager;
 import android.util.Base64;
 import android.view.View;
 import android.webkit.CookieManager;
@@ -23,6 +23,7 @@ import android.webkit.JavascriptInterface;
 import android.webkit.SslErrorHandler;
 import android.webkit.URLUtil;
 import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -33,40 +34,44 @@ import android.widget.TextView;
 import android.widget.Toast;
 import android.net.http.SslError;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 
 public class MainActivity extends Activity {
+    private static final int REQUEST_SAVE_CSV = 7401;
+    private static final int REQUEST_PICK_CSV = 7402;
+    private static final String PORTAL_HOST = "lessonplanportal.vercel.app";
+
     private WebView webView;
     private FrameLayout root;
     private TextView offlineView;
+    private byte[] pendingCsvBytes;
+    private ValueCallback<Uri[]> pendingFileChooser;
+    private String pendingCsvName = "EZEE-VISION-lesson-history.csv";
+    private final ArrayList<WebView> activePrintViews = new ArrayList<>();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private static final String PORTAL_HOST = "lessonplanportal.vercel.app";
 
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(Color.rgb(18, 63, 52));
+
+        // Keep web content inside Android's safe area so status/navigation bars
+        // never overlap the portal header or the bottom controls.
+        getWindow().setStatusBarColor(Color.rgb(244, 241, 229));
         getWindow().setNavigationBarColor(Color.rgb(244, 241, 229));
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            getWindow().setDecorFitsSystemWindows(true);
-        }
+        int systemUi = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) systemUi |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        getWindow().getDecorView().setSystemUiVisibility(systemUi);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) getWindow().setDecorFitsSystemWindows(true);
 
         root = new FrameLayout(this);
         webView = new WebView(this);
         offlineView = makeOfflineView();
         root.addView(webView, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT));
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         root.addView(offlineView, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT));
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         offlineView.setVisibility(View.GONE);
         setContentView(root);
 
@@ -82,17 +87,32 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setTextZoom(100);
-        settings.setUserAgentString(settings.getUserAgentString() + " EZEEVisionAndroid/1.0");
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            settings.setSafeBrowsingEnabled(true);
-        }
+        settings.setUserAgentString(settings.getUserAgentString() + " EZEEVisionAndroid/1.1");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) settings.setSafeBrowsingEnabled(true);
 
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
         cookieManager.setAcceptThirdPartyCookies(webView, true);
 
         webView.addJavascriptInterface(new AndroidBridge(this), "AndroidBridge");
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> filePathCallback,
+                                             FileChooserParams fileChooserParams) {
+                if (pendingFileChooser != null) pendingFileChooser.onReceiveValue(null);
+                pendingFileChooser = filePathCallback;
+                try {
+                    Intent chooserIntent = fileChooserParams.createIntent();
+                    startActivityForResult(chooserIntent, REQUEST_PICK_CSV);
+                    return true;
+                } catch (Exception e) {
+                    pendingFileChooser = null;
+                    filePathCallback.onReceiveValue(null);
+                    Toast.makeText(MainActivity.this, "Could not open the file picker.", Toast.LENGTH_LONG).show();
+                    return false;
+                }
+            }
+        });
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -108,38 +128,12 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 offlineView.setVisibility(View.GONE);
-
-                // The portal exports CSV through a browser Blob URL. Android DownloadManager
-                // cannot download blob: URLs, so intercept CSV anchor clicks and pass the
-                // generated file bytes to the native Android bridge instead.
-                String csvBridgeScript = "(function(){try{" +
-                        "if(window.__ezeeCsvBridgeInstalled || !window.AndroidBridge)return;" +
-                        "window.__ezeeCsvBridgeInstalled=true;" +
-                        "document.addEventListener('click',function(event){" +
-                        "var anchor=event.target;" +
-                        "while(anchor && anchor.tagName!=='A'){anchor=anchor.parentElement;}" +
-                        "if(!anchor || !anchor.hasAttribute('download'))return;" +
-                        "var fileName=anchor.getAttribute('download')||'ezee-vision-lesson-history.csv';" +
-                        "var href=anchor.getAttribute('href')||'';" +
-                        "if(!href.startsWith('blob:') || !fileName.toLowerCase().endsWith('.csv'))return;" +
-                        "event.preventDefault();event.stopImmediatePropagation();" +
-                        "fetch(href).then(function(response){return response.blob();}).then(function(blob){" +
-                        "return new Promise(function(resolve,reject){var reader=new FileReader();" +
-                        "reader.onload=function(){var result=String(reader.result||'');resolve(result.substring(result.indexOf(',')+1));};" +
-                        "reader.onerror=reject;reader.readAsDataURL(blob);});" +
-                        "}).then(function(base64){window.AndroidBridge.saveCsvBase64(fileName,base64,'text/csv');})" +
-                        ".catch(function(){window.AndroidBridge.showMessage('CSV export could not be prepared. Please try again.');});" +
-                        "},true);" +
-                        "}catch(error){}})();";
-                view.evaluateJavascript(csvBridgeScript, null);
-
-                // WebView versions without Web Share API get a native Android share-sheet fallback.
                 String bridgeScript = "(function(){try{" +
                         "if(window.AndroidBridge && !navigator.share){" +
                         "Object.defineProperty(navigator,'share',{configurable:true,value:async function(data){" +
                         "window.AndroidBridge.shareText(String((data&&data.text)||(data&&data.url)||''));return true;}});}" +
                         "if(window.AndroidBridge && (!navigator.clipboard || !navigator.clipboard.writeText)){" +
-                        "Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async function(t){window.AndroidBridge.copyText(String(t));}});}" +
+                        "Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async function(t){window.AndroidBridge.copyText(String(t));}}});}" +
                         "}catch(e){}})();";
                 view.evaluateJavascript(bridgeScript, null);
             }
@@ -170,12 +164,9 @@ public class MainActivity extends Activity {
     private boolean handleNavigation(Uri uri) {
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
         String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase();
-        if ((scheme.equals("https") || scheme.equals("http")) && host.equals(PORTAL_HOST)) {
-            return false;
-        }
+        if ((scheme.equals("https") || scheme.equals("http")) && host.equals(PORTAL_HOST)) return false;
         try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-            startActivity(intent);
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
         } catch (Exception e) {
             Toast.makeText(this, "No app found to open this link.", Toast.LENGTH_SHORT).show();
         }
@@ -184,11 +175,6 @@ public class MainActivity extends Activity {
 
     private void downloadFile(String url, String userAgent, String disposition, String mimeType) {
         try {
-            // Blob-based CSV downloads are handled by saveCsvBase64 in AndroidBridge.
-            if (url != null && url.startsWith("blob:")) {
-                Toast.makeText(this, "Preparing file…", Toast.LENGTH_SHORT).show();
-                return;
-            }
             android.app.DownloadManager.Request request = new android.app.DownloadManager.Request(Uri.parse(url));
             request.setMimeType(mimeType);
             String cookie = CookieManager.getInstance().getCookie(url);
@@ -197,13 +183,97 @@ public class MainActivity extends Activity {
             request.setTitle(URLUtil.guessFileName(url, disposition, mimeType));
             request.setDescription("Downloading from EZEE VISION CHAMPUA");
             request.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS,
+            request.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS,
                     URLUtil.guessFileName(url, disposition, mimeType));
             android.app.DownloadManager manager = (android.app.DownloadManager) getSystemService(DOWNLOAD_SERVICE);
             manager.enqueue(request);
             Toast.makeText(this, "Download started", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
-            Toast.makeText(this, "Unable to start download: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Unable to start download.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void beginCsvSave(String fileName, String base64Content) {
+        try {
+            pendingCsvBytes = Base64.decode(base64Content, Base64.DEFAULT);
+            pendingCsvName = safeFileName(fileName);
+            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("text/csv");
+            intent.putExtra(Intent.EXTRA_TITLE, pendingCsvName);
+            startActivityForResult(intent, REQUEST_SAVE_CSV);
+        } catch (Exception e) {
+            pendingCsvBytes = null;
+            Toast.makeText(this, "Could not open the CSV save window.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private String safeFileName(String name) {
+        String clean = name == null ? "EZEE-VISION-lesson-history.csv" : name.replaceAll("[^A-Za-z0-9._-]", "-");
+        if (!clean.toLowerCase().endsWith(".csv")) clean += ".csv";
+        return clean;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_PICK_CSV) {
+            if (pendingFileChooser != null) {
+                Uri selected = (resultCode == RESULT_OK && data != null) ? data.getData() : null;
+                pendingFileChooser.onReceiveValue(selected == null ? null : new Uri[]{selected});
+                pendingFileChooser = null;
+            }
+            return;
+        }
+        if (requestCode != REQUEST_SAVE_CSV) return;
+        if (resultCode == RESULT_OK && data != null && data.getData() != null && pendingCsvBytes != null) {
+            try (OutputStream output = getContentResolver().openOutputStream(data.getData())) {
+                if (output == null) throw new IllegalStateException("Could not open the selected file location.");
+                output.write(pendingCsvBytes);
+                output.flush();
+                Toast.makeText(this, "CSV saved successfully.", Toast.LENGTH_LONG).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "CSV could not be saved: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        } else {
+            Toast.makeText(this, "CSV save cancelled.", Toast.LENGTH_SHORT).show();
+        }
+        pendingCsvBytes = null;
+    }
+
+    private void printHtmlDocument(String title, String html) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT) {
+            Toast.makeText(this, "Printing is not supported on this Android version.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        try {
+            WebView printView = new WebView(this);
+            printView.getSettings().setJavaScriptEnabled(false);
+            activePrintViews.add(printView);
+            printView.setWebViewClient(new WebViewClient() {
+                private boolean started = false;
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    if (started) return;
+                    started = true;
+                    try {
+                        PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                        PrintDocumentAdapter adapter = view.createPrintDocumentAdapter(title);
+                        PrintAttributes attributes = new PrintAttributes.Builder()
+                                .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                                .setResolution(new PrintAttributes.Resolution("ezeevision300", "EZEE VISION 300 DPI", 300, 300))
+                                .setMinMargins(new PrintAttributes.Margins(250, 250, 250, 250))
+                                .build();
+                        printManager.print(title, adapter, attributes);
+                        Toast.makeText(MainActivity.this, "A4 print preview opened.", Toast.LENGTH_SHORT).show();
+                    } catch (Exception e) {
+                        Toast.makeText(MainActivity.this, "Could not open Android print preview: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+            printView.loadDataWithBaseURL("https://lessonplanportal.vercel.app/", html, "text/html", "UTF-8", null);
+        } catch (Exception e) {
+            Toast.makeText(this, "Could not prepare the A4 diary for printing.", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -214,75 +284,15 @@ public class MainActivity extends Activity {
         view.setTextSize(18f);
         view.setGravity(android.view.Gravity.CENTER);
         view.setBackgroundColor(Color.rgb(244, 241, 229));
-        view.setOnClickListener(v -> {
-            view.setVisibility(View.GONE);
-            webView.reload();
-        });
+        view.setOnClickListener(v -> { view.setVisibility(View.GONE); webView.reload(); });
         return view;
     }
 
-    private void showOffline() {
-        mainHandler.post(() -> offlineView.setVisibility(View.VISIBLE));
-    }
-
-    private void saveCsvToDownloads(String fileName, byte[] content, String mimeType) throws Exception {
-        String safeName = fileName == null ? "lesson-history.csv" : fileName.replaceAll("[^A-Za-z0-9._-]", "_");
-        if (!safeName.toLowerCase().endsWith(".csv")) safeName += ".csv";
-        String folderName = "EZEE VISION CHAMPUA";
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ContentValues values = new ContentValues();
-            values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
-            values.put(MediaStore.Downloads.MIME_TYPE, mimeType == null ? "text/csv" : mimeType);
-            values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + folderName);
-            values.put(MediaStore.Downloads.IS_PENDING, 1);
-            Uri collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
-            Uri item = getContentResolver().insert(collection, values);
-            if (item == null) throw new IllegalStateException("Could not create a Downloads file");
-            try (OutputStream output = getContentResolver().openOutputStream(item)) {
-                if (output == null) throw new IllegalStateException("Could not open the Downloads file");
-                output.write(content);
-                output.flush();
-            } catch (Exception error) {
-                getContentResolver().delete(item, null, null);
-                throw error;
-            }
-            ContentValues publish = new ContentValues();
-            publish.put(MediaStore.Downloads.IS_PENDING, 0);
-            getContentResolver().update(item, publish, null, null);
-        } else {
-            File base = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-            if (base == null) throw new IllegalStateException("Downloads folder is unavailable");
-            File folder = new File(base, folderName);
-            if (!folder.exists() && !folder.mkdirs()) throw new IllegalStateException("Could not create Downloads folder");
-            File outputFile = new File(folder, safeName);
-            try (FileOutputStream output = new FileOutputStream(outputFile)) {
-                output.write(content);
-                output.flush();
-            }
-        }
-    }
+    private void showOffline() { mainHandler.post(() -> offlineView.setVisibility(View.VISIBLE)); }
 
     public static class AndroidBridge {
-        private final Activity activity;
-        AndroidBridge(Activity activity) { this.activity = activity; }
-
-        @JavascriptInterface
-        public void saveCsvBase64(String fileName, String base64, String mimeType) {
-            activity.runOnUiThread(() -> {
-                try {
-                    byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
-                    ((MainActivity) activity).saveCsvToDownloads(fileName, bytes, mimeType);
-                    Toast.makeText(activity, "CSV saved in Downloads / EZEE VISION CHAMPUA", Toast.LENGTH_LONG).show();
-                } catch (Exception error) {
-                    Toast.makeText(activity, "CSV save failed: " + error.getMessage(), Toast.LENGTH_LONG).show();
-                }
-            });
-        }
-
-        @JavascriptInterface
-        public void showMessage(String message) {
-            activity.runOnUiThread(() -> Toast.makeText(activity, message, Toast.LENGTH_LONG).show());
-        }
+        private final MainActivity activity;
+        AndroidBridge(MainActivity activity) { this.activity = activity; }
 
         @JavascriptInterface
         public void shareText(String text) {
@@ -302,6 +312,18 @@ public class MainActivity extends Activity {
                 Toast.makeText(activity, "Copied to clipboard", Toast.LENGTH_SHORT).show();
             });
         }
+
+        @JavascriptInterface
+        public void saveCsv(String fileName, String base64Content) {
+            activity.runOnUiThread(() -> activity.beginCsvSave(fileName, base64Content));
+        }
+
+        @JavascriptInterface
+        public void printHtml(String title, String html) {
+            activity.runOnUiThread(() -> activity.printHtmlDocument(
+                    title == null ? "EZEE VISION CHAMPUA Diary" : title,
+                    html == null ? "" : html));
+        }
     }
 
     @Override
@@ -312,11 +334,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        if (webView != null && webView.canGoBack()) webView.goBack();
+        else super.onBackPressed();
     }
 
     @Override
@@ -328,6 +347,10 @@ public class MainActivity extends Activity {
             webView.destroy();
             webView = null;
         }
+        for (WebView printView : activePrintViews) {
+            try { printView.stopLoading(); printView.destroy(); } catch (Exception ignored) { }
+        }
+        activePrintViews.clear();
         super.onDestroy();
     }
 }
