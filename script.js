@@ -22,10 +22,492 @@
 
   const themes = { purple: 'Purple White', sage: 'Sage Botanical', gold: 'Royal Gold', dark: 'Dark Violet' };
 
-  // Add the user's chapter/topic lists here when supplied.
-  // Format: class -> subject -> book/part -> [{ name: 'Chapter name', topics: ['Topic 1', 'Topic 2'] }]
-  // Example key for a book: 'Single Book', 'Part 1', or 'Part 2'.
-  const SYLLABUS_DATA = {};
+  // Class 6 syllabus database. Names/topics are stored as dropdown labels only; no textbook pages or scans are included.
+  const SYLLABUS_DATA = {
+  "6": {
+    "English Literature": {
+      "Poorvi — Unit 1: Fables and Folk Tales": [
+        {
+          "name": "Chapter 1: A Bottle of Dew",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: The Raven and the Fox",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Rama to the Rescue",
+          "topics": []
+        }
+      ],
+      "Poorvi — Unit 2: Friendship": [
+        {
+          "name": "Chapter 4: The Unlikely Best Friends",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: A Friend's Prayer",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: The Chair",
+          "topics": []
+        }
+      ],
+      "Poorvi — Unit 3: Nurturing Nature": [
+        {
+          "name": "Chapter 7: Neem Baba",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: What a Bird Thought",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: Spices That Heal Us",
+          "topics": []
+        }
+      ],
+      "Poorvi — Unit 4: Sports and Wellness": [
+        {
+          "name": "Chapter 10: Change of Heart",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: The Winner",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Yoga: A Way of Life",
+          "topics": []
+        }
+      ],
+      "Poorvi — Unit 5: Culture and Tradition": [
+        {
+          "name": "Chapter 13: Hamara Bharat — Incredible India!",
+          "topics": []
+        },
+        {
+          "name": "Chapter 14: The Kites",
+          "topics": []
+        },
+        {
+          "name": "Chapter 15: Ila Sachani: Embroidering Dreams with Her Feet",
+          "topics": []
+        },
+        {
+          "name": "Chapter 16: National War Memorial",
+          "topics": []
+        }
+      ]
+    },
+    "Mathematics": {
+      "Ganita Prakash": [
+        {
+          "name": "Chapter 1: Patterns in Mathematics",
+          "topics": [
+            "1.1 What is Mathematics?",
+            "1.2 Patterns in Numbers",
+            "1.3 Visualising Number Sequences",
+            "1.4 Relations Among Number Sequences",
+            "1.5 Patterns in Shapes",
+            "1.6 Relation to Number Sequences"
+          ]
+        },
+        {
+          "name": "Chapter 2: Lines and Angles",
+          "topics": [
+            "2.1 Point",
+            "2.2 Line Segment",
+            "2.3 Line",
+            "2.4 Ray",
+            "2.5 Angle",
+            "2.6 Comparing Angles",
+            "2.7 Making Rotating Arms",
+            "2.8 Special Types of Angles",
+            "2.9 Measuring Angles",
+            "2.10 Drawing Angles",
+            "2.11 Types of Angles and Their Measures"
+          ]
+        },
+        {
+          "name": "Chapter 3: Number Play",
+          "topics": [
+            "3.1 Numbers Can Tell Us Things",
+            "3.2 Supercells",
+            "3.3 Patterns of Numbers on the Number Line",
+            "3.4 Playing with Digits",
+            "3.5 Pretty Palindromic Patterns",
+            "3.6 The Magic Number of Kaprekar",
+            "3.7 Clock and Calendar Numbers",
+            "3.8 Mental Math",
+            "3.9 Playing with Number Patterns",
+            "3.10 An Unsolved Mystery — the Collatz Conjecture!",
+            "3.11 Simple Estimation",
+            "3.12 Games and Winning Strategies"
+          ]
+        },
+        {
+          "name": "Chapter 4: Data Handling and Presentation",
+          "topics": [
+            "4.1 Collecting and Organising Data",
+            "4.2 Pictographs",
+            "4.3 Bar Graphs",
+            "4.4 Drawing a Bar Graph",
+            "4.5 Artistic and Aesthetic Considerations"
+          ]
+        },
+        {
+          "name": "Chapter 5: Prime Time",
+          "topics": [
+            "5.1 Common Multiples and Common Factors",
+            "5.2 Prime Numbers",
+            "5.3 Co-prime Numbers for Safekeeping Treasures",
+            "5.4 Prime Factorisation",
+            "5.5 Divisibility Tests",
+            "5.6 Fun with Numbers"
+          ]
+        },
+        {
+          "name": "Chapter 6: Perimeter and Area",
+          "topics": [
+            "6.1 Perimeter",
+            "6.2 Area",
+            "6.3 Area of a Triangle"
+          ]
+        },
+        {
+          "name": "Chapter 7: Fractions",
+          "topics": [
+            "7.1 Fractional Units and Equal Shares",
+            "7.2 Fractional Units as Parts of a Whole",
+            "7.3 Measuring Using Fractional Units",
+            "7.4 Marking Fraction Lengths on the Number Line",
+            "7.5 Mixed Fractions",
+            "7.6 Equivalent Fractions",
+            "7.7 Comparing Fractions",
+            "7.8 Addition and Subtraction of Fractions",
+            "7.9 A Pinch of History"
+          ]
+        },
+        {
+          "name": "Chapter 8: Playing with Constructions",
+          "topics": [
+            "8.1 Artwork",
+            "8.2 Squares and Rectangles",
+            "8.3 Constructing Squares and Rectangles",
+            "8.4 An Exploration in Rectangles",
+            "8.5 Exploring Diagonals of Rectangles and Squares",
+            "8.6 Points Equidistant from Two Given Points"
+          ]
+        },
+        {
+          "name": "Chapter 9: Symmetry",
+          "topics": [
+            "9.1 Line of Symmetry",
+            "9.2 Rotational Symmetry"
+          ]
+        },
+        {
+          "name": "Chapter 10: The Other Side of Zero",
+          "topics": [
+            "10.1 Bela's Building of Fun",
+            "10.2 The Token Model",
+            "10.3 Integers in Other Places",
+            "10.4 Explorations with Integers",
+            "10.5 A Pinch of History"
+          ]
+        }
+      ]
+    },
+    "Science": {
+      "Curiosity": [
+        {
+          "name": "Chapter 1: The Wonderful World of Science",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Diversity in the Living World",
+          "topics": [
+            "2.1 Diversity in Plants and Animals Around Us",
+            "2.2 How to Group Plants and Animals?",
+            "2.2.1 How to Group Plants?",
+            "2.2.2 How to Group Animals?",
+            "2.3 Plants and Animals in Different Surroundings"
+          ]
+        },
+        {
+          "name": "Chapter 3: Mindful Eating: A Path to a Healthy Body",
+          "topics": [
+            "3.1 What Do We Eat?",
+            "3.1.1 Food in Different Regions",
+            "3.1.2 How Have Cooking Practices Changed Over Time?",
+            "3.2 What Are the Components of Food?",
+            "3.3 How to Test Different Components of Food?",
+            "3.3.1 Test for Starch",
+            "3.3.2 Test for Fats",
+            "3.3.3 Test for Proteins",
+            "3.4 Balanced Diet",
+            "3.5 Millets: Nutrition-rich Cereals",
+            "3.6 Food Miles: From Farm to Our Plate"
+          ]
+        },
+        {
+          "name": "Chapter 4: Exploring Magnets",
+          "topics": [
+            "4.1 Magnetic and Non-magnetic Materials",
+            "4.2 Poles of a Magnet",
+            "4.3 Finding Directions",
+            "4.4 Attraction and Repulsion between Magnets",
+            "4.5 Fun with Magnets"
+          ]
+        },
+        {
+          "name": "Chapter 5: Measurement of Length and Motion",
+          "topics": [
+            "5.1 How Do We Measure?",
+            "5.2 Standard Units",
+            "5.3 Correct Way of Measuring Length",
+            "5.4 Measuring the Length of a Curved Line",
+            "5.5 Describing Position",
+            "5.6 Moving Things",
+            "5.7 Types of Motion"
+          ]
+        },
+        {
+          "name": "Chapter 6: Materials Around Us",
+          "topics": [
+            "6.1 Observing Objects Around Us",
+            "6.2 How to Group Materials?",
+            "6.3 What Are the Different Properties of Materials?",
+            "6.3.1 Observe and Identify Appearance of Materials",
+            "6.3.2 Which Materials Are Hard?",
+            "6.3.3 Explore Materials Through Which One Can See or Cannot See",
+            "6.3.4 What Is Soluble in Water; What Is Not?",
+            "6.3.5 How Heavy or Light?",
+            "6.3.6 Space and Volume",
+            "6.4 What Is Matter?"
+          ]
+        },
+        {
+          "name": "Chapter 7: Temperature and Its Measurement",
+          "topics": [
+            "7.1 Hot or Cold?",
+            "7.2 Temperature",
+            "7.3 Measuring Temperature",
+            "7.3.1 Clinical Thermometer",
+            "7.3.2 Laboratory Thermometer",
+            "7.3.3 Air Temperature"
+          ]
+        },
+        {
+          "name": "Chapter 8: A Journey Through States of Water",
+          "topics": [
+            "8.1 Investigating Water's Disappearing Act",
+            "8.2 Another Mystery",
+            "8.3 What Are the Different States of Water?",
+            "8.4 How Can We Change the States of Water?",
+            "8.5 How Can Water Be Evaporated Faster or Slower?",
+            "8.6 Cooling Effect",
+            "8.7 How Do Clouds Give Us Rain?"
+          ]
+        },
+        {
+          "name": "Chapter 9: Methods of Separation in Everyday Life",
+          "topics": [
+            "Activity 9.1",
+            "Activity 9.2",
+            "Activity 9.3",
+            "Activity 9.4",
+            "Activity 9.5",
+            "Activity 9.6"
+          ]
+        },
+        {
+          "name": "Chapter 10: Living Creatures: Exploring Their Characteristics",
+          "topics": [
+            "10.1 What Sets the Living Apart from the Non-living?",
+            "10.2 Essential Conditions for Germination of a Seed",
+            "10.3 Growth and Movement in Plants",
+            "10.4 Life Cycle of a Plant",
+            "10.5 Life Cycle of Animals",
+            "10.5.1 Life Cycle of a Mosquito",
+            "10.5.2 Life Cycle of a Frog"
+          ]
+        },
+        {
+          "name": "Chapter 11: Nature's Treasures",
+          "topics": [
+            "11.1 Air",
+            "11.2 Water",
+            "11.3 Energy from the Sun",
+            "11.4 Forests",
+            "11.5 Soil, Rocks and Minerals",
+            "11.6 Fossil Fuels",
+            "11.7 Natural Resources: Renewable and Non-renewable",
+            "11.8 Resources We Use"
+          ]
+        },
+        {
+          "name": "Chapter 12: Beyond Earth",
+          "topics": [
+            "12.1 Stars and Constellations",
+            "12.2 Night Sky Watching",
+            "12.3 Our Solar System",
+            "12.4 The Milky Way Galaxy"
+          ]
+        }
+      ]
+    },
+    "Social Science": {
+      "Exploring Society: India and Beyond": [
+        {
+          "name": "Chapter 1: Locating Places on the Earth",
+          "topics": [
+            "A Map and Its Components",
+            "Mapping the Earth",
+            "Understanding Coordinates",
+            "Latitudes",
+            "Longitudes",
+            "Understanding Time Zones"
+          ]
+        },
+        {
+          "name": "Chapter 2: Oceans and Continents",
+          "topics": [
+            "The Distribution of Water and Land on the Earth",
+            "Oceans",
+            "Oceans and Disasters",
+            "Continents",
+            "Islands",
+            "Oceans and Life"
+          ]
+        },
+        {
+          "name": "Chapter 3: Landforms and Life",
+          "topics": [
+            "Introduction",
+            "Mountains",
+            "Mountain Environment",
+            "Life in the Mountains",
+            "Plateaus",
+            "Plains",
+            "Life in the Plains"
+          ]
+        },
+        {
+          "name": "Chapter 4: Timeline and Sources of History",
+          "topics": [
+            "How Do We Learn About the Past?",
+            "How Is Time Measured in History?",
+            "What Are the Sources of History?",
+            "The Beginnings of Human History",
+            "The First Crops"
+          ]
+        },
+        {
+          "name": "Chapter 5: India, That Is Bharat",
+          "topics": [
+            "How Indians Named India",
+            "How Foreigners Named India"
+          ]
+        },
+        {
+          "name": "Chapter 6: The Beginnings of Indian Civilisation",
+          "topics": [
+            "What Is a Civilisation?",
+            "From Village to City",
+            "Town Planning",
+            "Water Management",
+            "What Did the Harappans Eat?",
+            "A Brisk Trade",
+            "The End or a New Beginning?"
+          ]
+        },
+        {
+          "name": "Chapter 7: India's Cultural Roots",
+          "topics": [
+            "The Vedas and Vedic Culture",
+            "What Are the Vedas?",
+            "Vedic Society",
+            "Vedic Schools of Thought",
+            "Buddhism",
+            "Jainism",
+            "A Jain Story",
+            "Folk and Tribal Roots"
+          ]
+        },
+        {
+          "name": "Chapter 8: Unity in Diversity, or Many in the One",
+          "topics": [
+            "A Rich Diversity",
+            "Food for All",
+            "Textiles and Clothing",
+            "Festivals Galore",
+            "An Epic Spread"
+          ]
+        },
+        {
+          "name": "Chapter 9: Family and Community",
+          "topics": [
+            "Family",
+            "Roles and Responsibilities",
+            "Community"
+          ]
+        },
+        {
+          "name": "Chapter 10: Grassroots Democracy — Part 1: Governance",
+          "topics": [
+            "Introduction",
+            "Three Organs of Government",
+            "Three Levels of Government",
+            "Dr. A.P.J. Abdul Kalam",
+            "Democracy"
+          ]
+        },
+        {
+          "name": "Chapter 11: Grassroots Democracy — Part 2: Local Government in Rural Areas",
+          "topics": [
+            "Panchayati Raj System",
+            "Gram Panchayat",
+            "Exemplary Sarpanchs",
+            "Child-Friendly Panchayat Initiative",
+            "Panchayat Samiti and Zila Parishad"
+          ]
+        },
+        {
+          "name": "Chapter 12: Grassroots Democracy — Part 3: Local Government in Urban Areas",
+          "topics": [
+            "Introduction",
+            "Urban Local Bodies"
+          ]
+        },
+        {
+          "name": "Chapter 13: The Value of Work",
+          "topics": [
+            "Economic Activities",
+            "Types of Economic Activities",
+            "The Importance of Non-Economic Activities",
+            "Sevā: Selfless Service",
+            "The Strength of Community Participation"
+          ]
+        },
+        {
+          "name": "Chapter 14: Economic Activities Around Us",
+          "topics": [
+            "Introduction",
+            "The Classification of Economic Activities into Economic Sectors",
+            "Primary Activities",
+            "Secondary Activities",
+            "Tertiary Activities",
+            "Interdependence Among Sectors",
+            "Dairy Cooperative: From Farm to Plate"
+          ]
+        }
+      ]
+    }
+  }
+};
 
   function readSettings() {
     try {
@@ -249,10 +731,36 @@
     if (!visible) input.value = '';
   }
 
+  function getBookOptions() {
+    const classKey = planClass?.value;
+    const subjectKey = planSubject?.value;
+    const books = SYLLABUS_DATA?.[classKey]?.[subjectKey];
+    return books && typeof books === 'object' ? Object.keys(books) : [];
+  }
+
+  function updateBookPartOptions() {
+    if (!planBookPart) return;
+    const options = getBookOptions();
+    planBookPart.innerHTML = '';
+    if (options.length) {
+      options.forEach((label) => planBookPart.add(new Option(label, label)));
+      planBookPart.disabled = false;
+      planBookPart.value = options[0];
+    } else if (planClass?.value && planSubject?.value) {
+      const label = planSubject.value === 'English Language' ? 'English Language — Manual Entry' : 'Manual Entry';
+      planBookPart.add(new Option(label, label));
+      planBookPart.disabled = false;
+      planBookPart.value = label;
+    } else {
+      planBookPart.add(new Option('Select class and subject first', ''));
+      planBookPart.disabled = true;
+    }
+  }
+
   function getSyllabusChapters() {
     const classKey = planClass?.value;
     const subjectKey = planSubject?.value;
-    const partLabel = planBookPart?.selectedOptions?.[0]?.textContent || 'Single Book';
+    const partLabel = planBookPart?.value || planBookPart?.selectedOptions?.[0]?.textContent || '';
     return SYLLABUS_DATA?.[classKey]?.[subjectKey]?.[partLabel] || [];
   }
 
@@ -331,6 +839,7 @@
     lessonForm.reset();
     if (classNumber) planClass.value = String(classNumber);
     updateDate();
+    updateBookPartOptions();
     updateChapterOptions();
     updateLessonTypeField();
   }
@@ -369,7 +878,8 @@
       '📚 EZEE VISION CHAMPUA — CLASS UPDATE',
       `Date: ${planDate.value}`,
       `Class: ${`Class ${classNumber}`}`,
-      `Subject: ${subject}${part && part !== 'Single Book' ? ` (${part})` : ''}`,
+      `Subject: ${subject}`,
+      `Book / Unit: ${part}`,
       `Chapter: ${chapter}`,
       `Topic: ${topic}`,
       `Lesson Type: ${type}`,
@@ -478,8 +988,8 @@
   });
 
   classCards.forEach((card) => card.addEventListener('click', () => openLessonPlan(card.dataset.class)));
-  planClass?.addEventListener('change', updateChapterOptions);
-  planSubject?.addEventListener('change', updateChapterOptions);
+  planClass?.addEventListener('change', () => { updateBookPartOptions(); updateChapterOptions(); });
+  planSubject?.addEventListener('change', () => { updateBookPartOptions(); updateChapterOptions(); });
   planBookPart?.addEventListener('change', updateChapterOptions);
   planChapter?.addEventListener('change', () => {
     const manual = planChapter.value === '__manual__';
@@ -492,6 +1002,7 @@
   lessonForm?.addEventListener('reset', () => {
     window.setTimeout(() => {
       updateDate();
+      updateBookPartOptions();
       updateChapterOptions();
       updateLessonTypeField();
     }, 0);

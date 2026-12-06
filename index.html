@@ -111,13 +111,13 @@
   <dialog class="lesson-dialog" id="classDialog">
     <div class="lesson-dialog-header"><div><p class="dialog-kicker">EZEE VISION CHAMPUA · TEACHER WORKSPACE</p><h2>Prepare Lesson Plan</h2><p class="dialog-subtitle">Complete every required field before creating the class-group message.</p></div><button class="close-button" data-close="classDialog" aria-label="Close lesson plan" type="button">×</button></div>
     <form id="lessonPlanForm" class="lesson-form">
-      <div class="form-section-heading"><span>01</span><div><strong>Class Details</strong><small>Choose class, subject and chapter</small></div></div>
+      <div class="form-section-heading"><span>01</span><div><strong>Class Details</strong><small>Choose class, subject, book/unit and chapter</small></div></div>
       <div class="form-grid">
         <label class="field"><span>Class <b>*</b></span><select id="planClass" name="class" required><option value="">Select class</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
         <label class="field"><span>Date <b>*</b></span><input id="planDate" name="date" type="text" readonly required></label>
         <label class="field"><span>Subject <b>*</b></span><select id="planSubject" name="subject" required><option value="">Select subject</option><option>Mathematics</option><option>Science</option><option>English Language</option><option>English Literature</option><option>Social Science</option></select></label>
-        <label class="field"><span>Book / Part <b>*</b></span><select id="planBookPart" name="bookPart" required><option value="single">Single Book</option><option value="part1">Part 1</option><option value="part2">Part 2</option></select></label>
-        <label class="field field-full"><span>Chapter <b>*</b></span><select id="planChapter" name="chapter" required disabled><option value="">Select class and subject first</option></select><small id="chapterHint" class="field-hint">Chapter list will appear after class and subject are selected. Until then, manual entry is available.</small></label>
+        <label class="field"><span>Book / Unit / Part <b>*</b></span><select id="planBookPart" name="bookPart" required disabled><option value="">Select class and subject first</option></select></label>
+        <label class="field field-full"><span>Chapter <b>*</b></span><select id="planChapter" name="chapter" required disabled><option value="">Select class and subject first</option></select><small id="chapterHint" class="field-hint">Select a class and subject to load the matching book, chapters and topics. English Language supports manual chapter and topic entry.</small></label>
         <label class="field field-full" id="manualChapterWrap" hidden><span>Enter Chapter Name <b>*</b></span><input id="manualChapter" type="text" placeholder="Write the chapter name" disabled></label>
       </div>
 
