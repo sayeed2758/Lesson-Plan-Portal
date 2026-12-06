@@ -506,6 +506,1098 @@
         }
       ]
     }
+  },
+  "7": {
+    "English Literature": {
+      "Poorvi — Unit 1: Learning Together": [
+        {
+          "name": "Unit 1: Learning Together",
+          "topics": [
+            "The Day the River Spoke",
+            "Try Again",
+            "Three Days to See"
+          ]
+        }
+      ],
+      "Poorvi — Unit 2: Wit and Humour": [
+        {
+          "name": "Unit 2: Wit and Humour",
+          "topics": [
+            "Animals, Birds, and Dr. Dolittle",
+            "A Funny Man",
+            "Say the Right Thing"
+          ]
+        }
+      ],
+      "Poorvi — Unit 3: Dreams and Discoveries": [
+        {
+          "name": "Unit 3: Dreams and Discoveries",
+          "topics": [
+            "My Brother’s Great Invention",
+            "Paper Boats",
+            "North, South, East, West"
+          ]
+        }
+      ],
+      "Poorvi — Unit 4: Travel and Adventure": [
+        {
+          "name": "Unit 4: Travel and Adventure",
+          "topics": [
+            "The Tunnel",
+            "Travel",
+            "Conquering the Summit"
+          ]
+        }
+      ],
+      "Poorvi — Unit 5: Bravehearts": [
+        {
+          "name": "Unit 5: Bravehearts",
+          "topics": [
+            "A Homage to Our Brave Soldiers",
+            "My Dear Soldiers",
+            "Rani Abbakka"
+          ]
+        }
+      ]
+    },
+    "Mathematics": {
+      "Ganita Prakash — Part I": [
+        {
+          "name": "Chapter 1: Large Numbers Around Us",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Arithmetic Expressions",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: A Peek Beyond the Point",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Expressions Using Letter-Numbers",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Parallel and Intersecting Lines",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Number Play",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: A Tale of Three Intersecting Lines",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Working with Fractions",
+          "topics": []
+        }
+      ],
+      "Ganita Prakash — Part II": [
+        {
+          "name": "Chapter 9: Geometric Twins",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: Operations with Integers",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: Finding Common Ground",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Another Peek Beyond the Point",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Connecting the Dots...",
+          "topics": []
+        },
+        {
+          "name": "Chapter 14: Constructions and Tilings",
+          "topics": []
+        },
+        {
+          "name": "Chapter 15: Finding the Unknown",
+          "topics": []
+        }
+      ]
+    },
+    "Science": {
+      "Curiosity": [
+        {
+          "name": "Chapter 1: The Ever-Evolving World of Science",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Exploring Substances: Acidic, Basic, and Neutral",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Electricity: Circuits and Their Components",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: The World of Metals and Non-metals",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Changes Around Us: Physical and Chemical",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Adolescence: A Stage of Growth and Change",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Heat Transfer in Nature",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Measurement of Time and Motion",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: Life Processes in Animals",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: Life Processes in Plants",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: Light: Shadows and Reflections",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Earth, Moon, and the Sun",
+          "topics": []
+        }
+      ]
+    },
+    "Social Science": {
+      "Exploring Society: India and Beyond — Part I": [
+        {
+          "name": "Chapter 1: Geographical Diversity of India",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Understanding the Weather",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Climates of India",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: New Beginnings: Cities and States",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: The Rise of Empires",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: The Age of Reorganisation",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: The Gupta Era: An Age of Tireless Creativity",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: How the Land Becomes Sacred",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: From the Rulers to the Ruled: Types of Governments",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: The Constitution of India — An Introduction",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: From Barter to Money",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Understanding Markets",
+          "topics": []
+        }
+      ],
+      "Exploring Society: India and Beyond — Part II": [
+        {
+          "name": "Chapter 13: The Story of Indian Farming",
+          "topics": []
+        },
+        {
+          "name": "Chapter 14: India and Her Neighbours",
+          "topics": []
+        },
+        {
+          "name": "Chapter 15: Empires and Kingdoms: 6th to 10th Centuries",
+          "topics": []
+        },
+        {
+          "name": "Chapter 16: Turning Tides: 11th and 12th Centuries",
+          "topics": []
+        },
+        {
+          "name": "Chapter 17: India, a Home to Many",
+          "topics": []
+        },
+        {
+          "name": "Chapter 18: The State, the Government, and You",
+          "topics": []
+        },
+        {
+          "name": "Chapter 19: Infrastructure: Engine of India’s Development",
+          "topics": []
+        },
+        {
+          "name": "Chapter 20: Banks and the Magic of Finance",
+          "topics": []
+        }
+      ]
+    }
+  },
+  "8": {
+    "English Literature": {
+      "Poorvi — Unit 1: Wit and Wisdom": [
+        {
+          "name": "Unit 1: Wit and Wisdom",
+          "topics": [
+            "The Wit that Won Hearts",
+            "A Concrete Example",
+            "Wisdom Paves the Way"
+          ]
+        }
+      ],
+      "Poorvi — Unit 2: Values and Dispositions": [
+        {
+          "name": "Unit 2: Values and Dispositions",
+          "topics": [
+            "A Tale of Valour: Major Somnath Sharma and the Battle of Badgam",
+            "Somebody’s Mother",
+            "Verghese Kurien — I Too Had a Dream"
+          ]
+        }
+      ],
+      "Poorvi — Unit 3: Mystery and Magic": [
+        {
+          "name": "Unit 3: Mystery and Magic",
+          "topics": [
+            "The Case of the Fifth Word",
+            "The Magic Brush of Dreams",
+            "Spectacular Wonders"
+          ]
+        }
+      ],
+      "Poorvi — Unit 4: Environment": [
+        {
+          "name": "Unit 4: Environment",
+          "topics": [
+            "The Cherry Tree",
+            "Harvest Hymn",
+            "Waiting for the Rain"
+          ]
+        }
+      ],
+      "Poorvi — Unit 5: Science and Curiosity": [
+        {
+          "name": "Unit 5: Science and Curiosity",
+          "topics": [
+            "Feathered Friend",
+            "Magnifying Glass",
+            "Bibha Chowdhuri: The Beam of Light that Lit the Path for Women in Indian Science"
+          ]
+        }
+      ]
+    },
+    "Mathematics": {
+      "Ganita Prakash — Part I": [
+        {
+          "name": "Chapter 1: A Square and a Cube",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Power Play",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: A Story of Numbers",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Quadrilaterals",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Number Play",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: We Distribute, Yet Things Multiply",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Proportional Reasoning — 1",
+          "topics": []
+        }
+      ],
+      "Ganita Prakash — Part II": [
+        {
+          "name": "Chapter 8: Fractions in Disguise",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: The Baudhāyana-Pythagoras Theorem",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: Proportional Reasoning — 2",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: Exploring Some Geometric Themes",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Tales by Dots and Lines",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Algebra Play",
+          "topics": []
+        },
+        {
+          "name": "Chapter 14: Area",
+          "topics": []
+        }
+      ]
+    },
+    "Science": {
+      "Curiosity": [
+        {
+          "name": "Chapter 1: Exploring the Investigative World of Science",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: The Invisible Living World: Beyond Our Naked Eye",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Health: The Ultimate Treasure",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Electricity: Magnetic and Heating Effects",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Exploring Forces",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Pressure, Winds, Storms, and Cyclones",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Particulate Nature of Matter",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Nature of Matter: Elements, Compounds, and Mixtures",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: The Amazing World of Solutes, Solvents, and Solutions",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: Light: Mirrors and Lenses",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: Keeping Time with the Skies",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: How Nature Works in Harmony",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Our Home: Earth, a Unique Life-Sustaining Planet",
+          "topics": []
+        }
+      ]
+    },
+    "Social Science": {
+      "Exploring Society: India and Beyond — Part I": [
+        {
+          "name": "Chapter 1: Natural Resources and Their Use",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Reshaping India’s Political Map",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: The Rise of the Marathas",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: The Colonial Era in India",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Universal Franchise and India’s Electoral System",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: The Parliamentary System: Legislature and Executive",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Factors of Production",
+          "topics": []
+        }
+      ],
+      "Exploring Society: India and Beyond — Part II": [
+        {
+          "name": "Chapter 8: World Geography: Some Glimpses",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: India’s Long Road to Independence",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: A Journey Through Indian Architecture",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: The Role of the Judiciary in Our Society",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Citizenship: Rights and Duties",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Dynamics of Population",
+          "topics": []
+        },
+        {
+          "name": "Chapter 14: India’s Urban Landscape",
+          "topics": []
+        },
+        {
+          "name": "Chapter 15: Cultural Currents: 13th to 17th Centuries",
+          "topics": []
+        }
+      ]
+    }
+  },
+  "9": {
+    "English Literature": {
+      "Kaveri — Unit 1": [
+        {
+          "name": "Unit 1: Reading and Reflection",
+          "topics": [
+            "How I Taught My Grandmother to Read",
+            "Bharat Our Land"
+          ]
+        }
+      ],
+      "Kaveri — Unit 2": [
+        {
+          "name": "Unit 2: Work and Vocation",
+          "topics": [
+            "The Pot Maker",
+            "Gifts of Grace: Honouring Our Vocations"
+          ]
+        }
+      ],
+      "Kaveri — Unit 3": [
+        {
+          "name": "Unit 3: Change and Growth",
+          "topics": [
+            "Winds of Change",
+            "Canvas of Soil"
+          ]
+        }
+      ],
+      "Kaveri — Unit 4": [
+        {
+          "name": "Unit 4: Memory and Relationships",
+          "topics": [
+            "Vitamin-M",
+            "I Cannot Remember My Mother"
+          ]
+        }
+      ],
+      "Kaveri — Unit 5": [
+        {
+          "name": "Unit 5: Possibilities and Achievement",
+          "topics": [
+            "The World of Limitless Possibilities",
+            "Nine Gold Medals"
+          ]
+        }
+      ],
+      "Kaveri — Unit 6": [
+        {
+          "name": "Unit 6: Music and Harmony",
+          "topics": [
+            "Twin Melodies",
+            "A Friend Found in Music"
+          ]
+        }
+      ],
+      "Kaveri — Unit 7": [
+        {
+          "name": "Unit 7: Language and Expression",
+          "topics": [
+            "Carrier of Words",
+            "Words"
+          ]
+        }
+      ],
+      "Kaveri — Unit 8": [
+        {
+          "name": "Unit 8: Aspirations",
+          "topics": [
+            "Follow That Dream",
+            "Believe in Yourself"
+          ]
+        }
+      ]
+    },
+    "Mathematics": {
+      "Ganita Manjari — Part I": [
+        {
+          "name": "Chapter 1: Orienting Yourself: The Use of Coordinates",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Introduction to Linear Polynomials",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: The World of Numbers",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Exploring Algebraic Identities",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: I’m Up and Down, and Round and Round",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Measuring Space: Perimeter and Area",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: The Mathematics of Maybe: Introduction to Probability",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Predicting What Comes Next: Exploring Sequences and Progressions",
+          "topics": []
+        }
+      ],
+      "Ganita Manjari — Part II": [
+        {
+          "name": "Chapter 9: Propositions and Their Converses",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: How Quantities Combine: Understanding Data",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: The World of Algorithms",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Quadrilaterals",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Two Variables, One Line",
+          "topics": []
+        },
+        {
+          "name": "Chapter 14: Math of Space: Surface Area and Volume",
+          "topics": []
+        }
+      ]
+    },
+    "Science": {
+      "Exploration": [
+        {
+          "name": "Chapter 1: Exploration: Entering the World of Secondary Science",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Cell: The Building Block of Life",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Tissues in Action",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Describing Motion Around Us",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Exploring Mixtures and Their Separation",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: How Forces Affect Motion",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Work, Energy, and Simple Machines",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Journey Inside the Atom",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: Atomic Foundations of Matter",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: Sound Waves: Characteristics and Applications",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: Reproduction: How Life Continues",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Patterns in Life: Diversity and Classification",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Earth as a System: Energy, Matter, and Life",
+          "topics": []
+        }
+      ]
+    },
+    "Social Science": {
+      "Understanding Society: India and Beyond — Part I": [
+        {
+          "name": "Chapter 1: Understanding Social Science",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Shaping of the Earth’s Surface",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Atmosphere and Climate",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Early Humans and Beginning of Civilisation",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: State and Society up to 1000 CE",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Democracy",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Elections",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Building Blocks in Economics: The Problem of Choice",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: The Price Puzzle: What Drives the Market",
+          "topics": []
+        }
+      ],
+      "Understanding Society: India and Beyond — Part II": [
+        {
+          "name": "Chapter 10: Oceans and Life",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: Life on Earth",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Resistance and Resilience (1000–1700 CE)",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Governance and Public Policy",
+          "topics": []
+        },
+        {
+          "name": "Chapter 14: Managing Your Personal Finances",
+          "topics": []
+        },
+        {
+          "name": "Chapter 15: From Ideas to Startups",
+          "topics": []
+        }
+      ]
+    }
+  },
+  "10": {
+    "English Literature": {
+      "First Flight — Prose": [
+        {
+          "name": "Chapter 1: A Letter to God",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Nelson Mandela: Long Walk to Freedom",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Two Stories about Flying",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: From the Diary of Anne Frank",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Glimpses of India",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Mijbil the Otter",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Madam Rides the Bus",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: The Sermon at Benares",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: The Proposal",
+          "topics": []
+        }
+      ],
+      "First Flight — Poems": [
+        {
+          "name": "Poem: Dust of Snow",
+          "topics": []
+        },
+        {
+          "name": "Poem: Fire and Ice",
+          "topics": []
+        },
+        {
+          "name": "Poem: A Tiger in the Zoo",
+          "topics": []
+        },
+        {
+          "name": "Poem: How to Tell Wild Animals",
+          "topics": []
+        },
+        {
+          "name": "Poem: The Ball Poem",
+          "topics": []
+        },
+        {
+          "name": "Poem: Amanda!",
+          "topics": []
+        },
+        {
+          "name": "Poem: The Trees",
+          "topics": []
+        },
+        {
+          "name": "Poem: Fog",
+          "topics": []
+        },
+        {
+          "name": "Poem: The Tale of Custard the Dragon",
+          "topics": []
+        },
+        {
+          "name": "Poem: For Anne Gregory",
+          "topics": []
+        }
+      ],
+      "Footprints Without Feet": [
+        {
+          "name": "Chapter 1: A Triumph of Surgery",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: The Thief’s Story",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: The Midnight Visitor",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: A Question of Trust",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Footprints Without Feet",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: The Making of a Scientist",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: The Necklace",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Bholi",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: The Book That Saved the Earth",
+          "topics": []
+        }
+      ]
+    },
+    "Mathematics": {
+      "Mathematics": [
+        {
+          "name": "Chapter 1: Real Numbers",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Polynomials",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Pair of Linear Equations in Two Variables",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Quadratic Equations",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Arithmetic Progressions",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Triangles",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Coordinate Geometry",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Introduction to Trigonometry",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: Some Applications of Trigonometry",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: Circles",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: Areas Related to Circles",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Surface Areas and Volumes",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Statistics",
+          "topics": []
+        },
+        {
+          "name": "Chapter 14: Probability",
+          "topics": []
+        }
+      ]
+    },
+    "Science": {
+      "Science": [
+        {
+          "name": "Chapter 1: Chemical Reactions and Equations",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Acids, Bases and Salts",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Metals and Non-metals",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Carbon and Its Compounds",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Life Processes",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Control and Coordination",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: How Do Organisms Reproduce?",
+          "topics": []
+        },
+        {
+          "name": "Chapter 8: Heredity",
+          "topics": []
+        },
+        {
+          "name": "Chapter 9: Light — Reflection and Refraction",
+          "topics": []
+        },
+        {
+          "name": "Chapter 10: The Human Eye and the Colourful World",
+          "topics": []
+        },
+        {
+          "name": "Chapter 11: Electricity",
+          "topics": []
+        },
+        {
+          "name": "Chapter 12: Magnetic Effects of Electric Current",
+          "topics": []
+        },
+        {
+          "name": "Chapter 13: Our Environment",
+          "topics": []
+        }
+      ]
+    },
+    "Social Science": {
+      "India and the Contemporary World — II (History)": [
+        {
+          "name": "Chapter 1: The Rise of Nationalism in Europe",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Nationalism in India",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: The Making of a Global World",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: The Age of Industrialisation",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Print Culture and the Modern World",
+          "topics": []
+        }
+      ],
+      "Contemporary India — II (Geography)": [
+        {
+          "name": "Chapter 1: Resources and Development",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Forest and Wildlife Resources",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Water Resources",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Agriculture",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Minerals and Energy Resources",
+          "topics": []
+        },
+        {
+          "name": "Chapter 6: Manufacturing Industries",
+          "topics": []
+        },
+        {
+          "name": "Chapter 7: Lifelines of National Economy",
+          "topics": []
+        }
+      ],
+      "Democratic Politics — II (Political Science)": [
+        {
+          "name": "Chapter 1: Power-sharing",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Federalism",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Gender, Religion and Caste",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Political Parties",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Outcomes of Democracy",
+          "topics": []
+        }
+      ],
+      "Understanding Economic Development (Economics)": [
+        {
+          "name": "Chapter 1: Development",
+          "topics": []
+        },
+        {
+          "name": "Chapter 2: Sectors of the Indian Economy",
+          "topics": []
+        },
+        {
+          "name": "Chapter 3: Money and Credit",
+          "topics": []
+        },
+        {
+          "name": "Chapter 4: Globalisation and the Indian Economy",
+          "topics": []
+        },
+        {
+          "name": "Chapter 5: Consumer Rights",
+          "topics": []
+        }
+      ]
+    }
   }
 };
 
