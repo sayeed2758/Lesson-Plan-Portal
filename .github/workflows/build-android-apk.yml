@@ -125,7 +125,6 @@ jobs:
                   <item name="android:windowSplashScreenBackground">#F4F1E5</item>
                   <item name="android:windowSplashScreenAnimatedIcon">@drawable/ev_splash_logo</item>
                   <item name="android:windowSplashScreenAnimationDuration">700</item>
-                  <item name="android:postSplashScreenTheme">@style/AppTheme</item>
               </style>
           </resources>
           STYLES31
