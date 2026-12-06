@@ -9,3 +9,18 @@ export const firebaseConfig = {
   messagingSenderId: "169783406429",
   appId: "1:169783406429:web:f7ae0ae27dafcac83502b4"
 };
+
+// Load the class-period, multi-topic, CSV and A4 diary tools only after
+// the existing portal scripts and Firebase cloud module have initialized.
+if (typeof window !== 'undefined') {
+  const loadLessonTools = () => {
+    import('./lesson-tools.js').catch((error) => {
+      console.error('EZEE VISION lesson tools could not load:', error);
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadLessonTools, { once: true });
+  } else {
+    loadLessonTools();
+  }
+}
