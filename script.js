@@ -3850,18 +3850,18 @@
     const homework = $('#homeworkDescription').value.trim();
 
     return [
-      '📘 *EZEE VISION CHAMPUA*',
+      ' *EZEE VISION CHAMPUA*',
       '*Daily Class Update*',
       '',
-      `📅 *Date:* ${planDate.value}`,
-      `📖 *Subject:* ${subject}`,
+      ` *Date:* ${planDate.value}`,
+      ` *Subject:* ${subject}`,
       chapterLine,
-      `🎯 *Topic:* ${topic}`,
+      ` *Topic:* ${topic}`,
       '',
-      '✅ *Classwork:*',
+      ' *Classwork:*',
       classwork,
       '',
-      '📝 *Homework:*',
+      ' *Homework:*',
       homework,
       '',
       'Please complete the homework on time.'
