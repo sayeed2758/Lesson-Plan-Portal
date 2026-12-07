@@ -3829,6 +3829,7 @@
   }
 
   function makeLessonMessage() {
+    const period = $('#planPeriod')?.value?.trim() || '';
     const subject = planSubject.value.trim();
     const chapter = planChapter.value === '__manual__' ? manualChapter.value.trim() : (() => {
       const chapters = getSyllabusChapters();
@@ -4034,10 +4035,18 @@
       showToast('Please select the classwork completion status.');
       return;
     }
+    const periodField = $('#planPeriod');
+    const period = periodField?.value?.trim() || '';
+    if (!period) {
+      showToast('Please select Period 1 or Period 2.');
+      periodField?.focus();
+      return;
+    }
     const message = makeLessonMessage();
     const record = {
       classNumber: planClass.value,
       dateLabel: planDate.value,
+      period,
       subject: planSubject.value,
       bookPart: getSelectedText(planBookPart),
       chapter: planChapter.value === '__manual__' ? manualChapter.value.trim() : getSelectedText(planChapter),
