@@ -608,7 +608,7 @@ import { firebaseConfig } from './firebase-config.js';
         return `<section class="day-section" data-date="${escapeHtml(key)}"><h2 class="day-heading"><span>${escapeHtml(group.title)}</span><small>${group.records.length} lesson${group.records.length === 1 ? '' : 's'}</small></h2>${entries}</section>`;
       }).join('');
 
-      const logoUrl = new URL('./assets/ev-logo.png', window.location.href).href;
+      const logoUrl = new URL('./assets/ev-logo.webp', window.location.href).href;
       const filterParts = [];
       if ($('#historySearch')?.value.trim()) filterParts.push(`Search: ${$('#historySearch').value.trim()}`);
       if ($('#historyClassFilter')?.value) filterParts.push(`Class ${$('#historyClassFilter').value}`);
@@ -692,18 +692,13 @@ import { firebaseConfig } from './firebase-config.js';
     if (user) {
       await loadAllRecords();
       if (analyticsButton) analyticsButton.disabled = false;
-      // A second sync catches a lesson saved while the auth state was resolving.
-      setTimeout(() => loadAllRecords(), 1200);
     } else {
       allRecords = [];
       renderAllHistory();
       window.dispatchEvent(new CustomEvent('ezee:records-updated', { detail: { count: 0 } }));
     }
   });
-  window.addEventListener('ezee:lesson-created', () => {
-    setTimeout(() => { if (auth.currentUser) loadAllRecords(); }, 1200);
-  });
-  ['#historyButton', '#teacherHistory'].forEach((selector) => {
-    $(selector)?.addEventListener('click', () => setTimeout(() => loadAllRecords(), 1200));
+  window.addEventListener('ezee:lesson-saved', () => {
+    if (auth.currentUser) loadAllRecords();
   });
 })();

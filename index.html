@@ -9,17 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="design-system.css">
-  <link rel="stylesheet" href="phase15-interactions.css">
-  <link rel="stylesheet" href="phase16-lesson-form.css">
-  <link rel="stylesheet" href="phase17-motion.css">
-  <link rel="stylesheet" href="phase18-digital-diary.css">
-  <link rel="stylesheet" href="phase19-analytics.css">
-  <link rel="stylesheet" href="phase20-accessibility.css">
-  <link rel="stylesheet" href="phase21-app-navigation.css">
-  <link rel="stylesheet" href="phase22-account-profile.css">
-  <link rel="stylesheet" href="phase23-screen-flow.css">
+  <link rel="stylesheet" href="app.css">
 </head>
 <body data-theme="sage">
   <a class="ev-skip-link" href="#home">Skip to main content</a>
@@ -44,7 +34,7 @@
         </button>
 
         <a class="header-brand" href="#home" aria-label="EZEE VISION CHAMPUA home">
-          <img src="assets/ev-logo.png" alt="" width="40" height="40">
+          <img src="assets/ev-logo.webp" alt="" width="40" height="40">
           <span class="header-brand-copy">
             <strong>EZEE VISION</strong>
             <small>CHAMPUA · TEACHER SPACE</small>
@@ -123,7 +113,7 @@
           <span class="motion-particle particle-one"></span><span class="motion-particle particle-two"></span><span class="motion-particle particle-three"></span><span class="motion-particle particle-four"></span>
         </div>
         <div class="logo-aura" aria-hidden="true"></div>
-        <img class="brand-logo" src="assets/ev-logo.png" alt="EZEE VISION emblem">
+        <img class="brand-logo" src="assets/ev-logo.webp" alt="EZEE VISION emblem">
         <p class="eyebrow">TEACHER WORKSPACE</p>
         <h1>Welcome to<br><span>EZEE VISION CHAMPUA</span></h1>
         <div class="hero-divider"><span></span><svg viewBox="0 0 24 24"><path d="m12 2 2.6 6.1L21 11l-6.4 2.8L12 20l-2.6-6.2L3 11l6.4-2.9L12 2Z"/></svg><span></span></div>
@@ -257,7 +247,7 @@
   <dialog class="ev-app-screen-panel account-dialog" id="accountDialog" data-auth-theme="emerald" aria-labelledby="authTitle" aria-describedby="authSubtitle">
     <div class="auth-topbar">
       <div class="auth-brand-lockup">
-        <span class="auth-brand-emblem"><img src="assets/ev-logo.png" alt="" width="38" height="38"></span>
+        <span class="auth-brand-emblem"><img src="assets/ev-logo.webp" alt="" width="38" height="38"></span>
         <span class="auth-brand-copy"><strong>EZEE VISION CHAMPUA</strong><small>TEACHER WORKSPACE · SECURE ACCESS</small></span>
       </div>
       <div class="auth-top-actions">
@@ -391,11 +381,8 @@
     <div class="ev-app-panel-nav-host" aria-label="App navigation"></div>
   </dialog>
 
-  <script src="script.js"></script>
-  <script src="phase17-motion.js"></script>
-  <script src="phase19-analytics.js"></script>
-  <script src="phase20-accessibility.js"></script>
-  <script src="phase21-app-navigation.js"></script>
+  <script src="app.js"></script>
   <script type="module" src="firebase-cloud.js"></script>
+  <script type="module" src="lesson-tools.js"></script>
 </body>
 </html>
