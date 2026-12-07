@@ -99,3 +99,13 @@ JavaScript syntax, HTML duplicate IDs, accessibility reference targets, local as
 - Digital Teaching Diary and Account open as full-screen app panels with the same bottom navigation available inside the panel.
 - Home retains the public welcome, class search and class chooser; the Teacher Portal content is no longer appended to the Home scroll.
 - Uses the existing Firebase account, lesson-history and analytics flows; no new database collection is introduced.
+
+
+## Phase 22 — Teacher Account Profile & Security
+
+- The Digital Teaching Diary remains a dedicated bottom-navigation destination; it is not embedded as a Home page section or shortcut.
+- Signed-in teachers can edit and save their display name in Firebase Authentication.
+- The account screen shows the login email, account creation date, email verification status, and a shortened teacher ID.
+- Password changes require current-password reauthentication and a matching new password (minimum 8 characters).
+- A Firebase password reset email can be requested from the account screen.
+- Existing passwords are never retrieved, displayed, or stored by the portal.

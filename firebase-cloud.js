@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, reauthenticateWithCredential, EmailAuthProvider, updatePassword, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
@@ -14,6 +14,15 @@ const authModeToggle = $('#authModeToggle');
 const authModeHint = $('#authModeHint');
 const signInButton = $('#teacherSignIn');
 const signOutButton = $('#teacherSignOut');
+const profilePanel = $('#teacherProfilePanel');
+const profileForm = $('#teacherProfileForm');
+const teacherDisplayName = $('#teacherDisplayName');
+const saveProfileButton = $('#saveTeacherProfile');
+const profileStatus = $('#accountProfileStatus');
+const passwordForm = $('#accountPasswordForm');
+const passwordSubmit = $('#accountPasswordSubmit');
+const passwordResetButton = $('#accountPasswordReset');
+const passwordStatus = $('#accountPasswordStatus');
 const historyButton = $('#teacherHistory');
 const historyList = $('#historyList');
 const historySearch = $('#historySearch');
@@ -78,8 +87,31 @@ function setCloudStatus(user) {
   if (authSubmit) authSubmit.textContent = createMode ? 'Create Account' : 'Sign In';
   if (authForm) authForm.hidden = !!user;
   if (authModeToggle) authModeToggle.hidden = !!user;
+  if (profilePanel) profilePanel.hidden = !user;
+  if (!user) { passwordForm?.reset(); if (profileStatus) profileStatus.textContent = ''; if (passwordStatus) passwordStatus.textContent = ''; }
   if (authModeHint && user) authModeHint.textContent = `Signed in as ${user.email || 'teacher'}. Your records are private to this account.`;
   if (authEmail && user) authEmail.value = user.email || '';
+  if (user) {
+    const displayName = String(user.displayName || '').trim();
+    const email = user.email || 'Email unavailable';
+    const fallbackName = displayName || 'Teacher';
+    const initials = fallbackName.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'EV';
+    const byId = (id) => document.getElementById(id);
+    if (teacherDisplayName) teacherDisplayName.value = displayName;
+    if (byId('accountHeaderName')) byId('accountHeaderName').textContent = fallbackName;
+    if (byId('accountAvatarInitials')) byId('accountAvatarInitials').textContent = initials;
+    if (byId('accountHeaderEmail')) byId('accountHeaderEmail').textContent = email;
+    if (byId('accountRegisteredEmail')) byId('accountRegisteredEmail').textContent = email;
+    if (byId('accountCreatedAt')) byId('accountCreatedAt').textContent = formatAccountDate(user.metadata?.creationTime);
+    if (byId('accountEmailStatus')) byId('accountEmailStatus').textContent = user.emailVerified ? 'Verified' : 'Not verified';
+    if (byId('accountTeacherId')) byId('accountTeacherId').textContent = user.uid ? `EV-${user.uid.slice(-8).toUpperCase()}` : '—';
+  }
+}
+function formatAccountDate(value) {
+  if (!value) return 'Not available';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Not available';
+  return new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
 }
 function firebaseReady() {
   return Boolean(firebaseConfig?.apiKey && !firebaseConfig.apiKey.startsWith('PASTE_') && firebaseConfig?.projectId && !firebaseConfig.projectId.startsWith('YOUR_'));
@@ -92,6 +124,9 @@ function errorMessage(error) {
     'auth/invalid-email': 'Please enter a valid email address.',
     'auth/network-request-failed': 'Network error. Check your internet connection.',
     'auth/too-many-requests': 'Too many attempts. Try again later.',
+    'auth/wrong-password': 'Current password is incorrect.',
+    'auth/requires-recent-login': 'Please verify your current password again, then retry.',
+    'auth/user-disabled': 'This teacher account has been disabled.',
     'permission-denied': 'Firebase rules blocked this action. Check the Firestore rules setup.'
   };
   return messages[error?.code] || error?.message || 'Something went wrong. Please try again.';
@@ -204,6 +239,72 @@ authForm?.addEventListener('submit', async (event) => {
     setButtonBusy(authSubmit, false);
   }
 });
+profileForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!currentUser || !auth) { toast('Please sign in to edit teacher information.'); return; }
+  if (!profileForm.reportValidity()) return;
+  const name = teacherDisplayName?.value.trim() || '';
+  if (name.length < 2) { toast('Enter your full name (at least 2 characters).'); return; }
+  setButtonBusy(saveProfileButton, true, 'Saving…');
+  if (profileStatus) profileStatus.textContent = '';
+  try {
+    await updateProfile(currentUser, { displayName: name });
+    currentUser = auth.currentUser || currentUser;
+    setCloudStatus(currentUser);
+    if (profileStatus) profileStatus.textContent = 'Teacher information saved successfully.';
+    toast('Teacher name updated.');
+  } catch (error) {
+    if (profileStatus) profileStatus.textContent = errorMessage(error);
+    toast(`Could not save teacher name: ${errorMessage(error)}`);
+  } finally {
+    setButtonBusy(saveProfileButton, false);
+  }
+});
+
+passwordForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!currentUser || !auth) { toast('Please sign in to change your password.'); return; }
+  if (!passwordForm.reportValidity()) return;
+  const currentPassword = $('#accountCurrentPassword')?.value || '';
+  const newPassword = $('#accountNewPassword')?.value || '';
+  const confirmPassword = $('#accountConfirmPassword')?.value || '';
+  if (newPassword.length < 8) { toast('Choose a new password with at least 8 characters.'); return; }
+  if (newPassword !== confirmPassword) { toast('New password and confirmation do not match.'); return; }
+  if (newPassword === currentPassword) { toast('Choose a password different from your current password.'); return; }
+  if (!currentUser.email) { toast('This account does not have an email address for password verification.'); return; }
+  setButtonBusy(passwordSubmit, true, 'Updating…');
+  if (passwordStatus) passwordStatus.textContent = '';
+  try {
+    const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
+    await reauthenticateWithCredential(currentUser, credential);
+    await updatePassword(currentUser, newPassword);
+    passwordForm.reset();
+    if (passwordStatus) passwordStatus.textContent = 'Password changed successfully. Your password remains hidden.';
+    toast('Password updated successfully.');
+  } catch (error) {
+    if (passwordStatus) passwordStatus.textContent = errorMessage(error);
+    toast(`Password was not changed: ${errorMessage(error)}`);
+  } finally {
+    setButtonBusy(passwordSubmit, false);
+  }
+});
+
+passwordResetButton?.addEventListener('click', async () => {
+  if (!auth || !currentUser?.email) { toast('Sign in with your teacher email to request a password reset.'); return; }
+  setButtonBusy(passwordResetButton, true, 'Sending reset link…');
+  if (passwordStatus) passwordStatus.textContent = '';
+  try {
+    await sendPasswordResetEmail(auth, currentUser.email);
+    if (passwordStatus) passwordStatus.textContent = `A secure password reset link was sent to ${currentUser.email}.`;
+    toast('Password reset email sent.');
+  } catch (error) {
+    if (passwordStatus) passwordStatus.textContent = errorMessage(error);
+    toast(`Could not send reset email: ${errorMessage(error)}`);
+  } finally {
+    setButtonBusy(passwordResetButton, false);
+  }
+});
+
 signOutButton?.addEventListener('click', async () => {
   if (!auth) return;
   setButtonBusy(signOutButton, true, 'Signing out…');

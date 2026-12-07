@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="phase19-analytics.css">
   <link rel="stylesheet" href="phase20-accessibility.css">
   <link rel="stylesheet" href="phase21-app-navigation.css">
+  <link rel="stylesheet" href="phase22-account-profile.css">
 </head>
 <body data-theme="sage">
   <a class="ev-skip-link" href="#home">Skip to main content</a>
@@ -297,6 +298,45 @@
         <p id="authModeHint" class="auth-mode-hint">Sign in with your existing teacher account. Only trusted teachers should create accounts.</p>
         <div class="account-actions"><button class="primary-action" id="authSubmit" type="submit">Sign In</button><button class="secondary-action" id="authModeToggle" type="button">Create Account</button></div>
       </form>
+
+      <section class="account-profile-panel" id="teacherProfilePanel" aria-labelledby="accountProfileTitle" hidden>
+        <div class="account-profile-hero">
+          <div class="account-profile-avatar" id="accountAvatarInitials" aria-hidden="true">EV</div>
+          <div class="account-profile-heading">
+            <p class="account-profile-kicker">SIGNED-IN TEACHER</p>
+            <h3 id="accountHeaderName">Teacher</h3>
+            <p id="accountHeaderEmail">Your email address</p>
+            <span class="account-active-badge"><i></i> Account active</span>
+          </div>
+        </div>
+
+        <form id="teacherProfileForm" class="account-profile-form">
+          <div class="account-section-heading"><div><p>PERSONAL INFORMATION</p><h3 id="accountProfileTitle">Teacher Profile</h3></div><span class="account-section-icon" aria-hidden="true">✎</span></div>
+          <label class="field"><span>Teacher Full Name <b>*</b></span><input id="teacherDisplayName" name="displayName" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Enter your name"></label>
+          <div class="account-readonly-row"><span>Email Address</span><strong id="accountRegisteredEmail">—</strong><small>This login email cannot be edited here.</small></div>
+          <div class="account-detail-grid">
+            <article><span>Member since</span><strong id="accountCreatedAt">—</strong></article>
+            <article><span>Email status</span><strong id="accountEmailStatus">—</strong></article>
+            <article class="account-detail-wide"><span>Teacher ID</span><strong id="accountTeacherId">—</strong></article>
+          </div>
+          <button class="primary-action account-save-profile" id="saveTeacherProfile" type="submit">Save Teacher Information</button>
+          <p class="account-inline-status" id="accountProfileStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="account-security-card" aria-labelledby="accountSecurityTitle">
+          <div class="account-section-heading"><div><p>LOGIN PROTECTION</p><h3 id="accountSecurityTitle">Password &amp; Security</h3></div><span class="account-section-icon account-lock-icon" aria-hidden="true">⌑</span></div>
+          <p class="account-security-note">Your saved password is never displayed or stored in this app. To change it, verify your current password and choose a new one. You can also send a secure reset link to your login email.</p>
+          <form id="accountPasswordForm" class="account-password-form">
+            <label class="field"><span>Current Password <b>*</b></span><input id="accountCurrentPassword" type="password" name="currentPassword" autocomplete="current-password" minlength="6" required placeholder="Enter current password"></label>
+            <label class="field"><span>New Password <b>*</b></span><input id="accountNewPassword" type="password" name="newPassword" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></label>
+            <label class="field"><span>Confirm New Password <b>*</b></span><input id="accountConfirmPassword" type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required placeholder="Re-enter new password"></label>
+            <button class="primary-action account-save-profile" id="accountPasswordSubmit" type="submit">Update Password</button>
+          </form>
+          <button class="account-reset-link" id="accountPasswordReset" type="button">Forgot current password? Send reset link</button>
+          <p class="account-inline-status" id="accountPasswordStatus" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
       <button class="secondary-action signout-action" id="teacherSignOut" type="button" hidden>Sign Out</button>
       <div class="auth-footline"><span>✦</span> A focused space for better teaching <span>✦</span></div>
     </div>
