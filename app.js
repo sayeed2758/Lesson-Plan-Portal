@@ -3992,6 +3992,63 @@
   applyAuthPalette(savedAuthPalette);
   authPaletteButtons.forEach((button) => button.addEventListener('click', () => applyAuthPalette(button.dataset.authPaletteChoice)));
 
+  // Fail visibly instead of leaving the Account form inert if the Firebase
+  // module or its network imports are unavailable in a WebView.
+  const teacherAuthForm = $('#teacherAuthForm');
+  const teacherAuthStatus = $('#authStatus');
+  const teacherAuthSubmit = $('#authSubmit');
+  const teacherAuthModeToggle = $('#authModeToggle');
+  const teacherAuthModeHint = $('#authModeHint');
+  function setTeacherAuthMode(mode) {
+    const create = mode === 'create';
+    if (teacherAuthForm) teacherAuthForm.dataset.authMode = create ? 'create' : 'signin';
+    if (teacherAuthSubmit) teacherAuthSubmit.textContent = create ? 'Create Account' : 'Sign In';
+    if (teacherAuthModeToggle) teacherAuthModeToggle.textContent = create ? 'Back to Sign In' : 'Create Account';
+    if (teacherAuthModeHint) teacherAuthModeHint.textContent = create
+      ? 'Create an account only for a trusted teacher who is authorised to use this portal.'
+      : 'Sign in with your existing teacher account. Only trusted teachers should create accounts.';
+    const password = $('#teacherPassword');
+    if (password) password.value = '';
+    if (teacherAuthStatus) { teacherAuthStatus.hidden = true; teacherAuthStatus.textContent = ''; }
+  }
+  if (teacherAuthForm && !teacherAuthForm.dataset.authMode) teacherAuthForm.dataset.authMode = 'signin';
+  teacherAuthModeToggle?.addEventListener('click', () => {
+    setTeacherAuthMode(teacherAuthForm?.dataset.authMode === 'create' ? 'signin' : 'create');
+  });
+  teacherAuthForm?.addEventListener('submit', (event) => {
+    if (window.EVCloud?.ready) return;
+    event.preventDefault();
+    if (teacherAuthStatus) {
+      teacherAuthStatus.textContent = 'Teacher sign-in service is not ready. Check your internet connection and Firebase setup, then refresh the portal.';
+      teacherAuthStatus.dataset.state = 'error';
+      teacherAuthStatus.hidden = false;
+      teacherAuthStatus.setAttribute('role', 'alert');
+    }
+  }, true);
+  // A failed module/CDN request should be visible inside the Account screen,
+  // rather than leaving the user with buttons that appear to do nothing.
+  window.addEventListener('error', (event) => {
+    const source = String(event.filename || event.target?.src || '');
+    if (!/firebase|gstatic/i.test(source)) return;
+    if (teacherAuthStatus) {
+      teacherAuthStatus.textContent = 'Firebase could not load. Check your internet connection, then refresh the portal.';
+      teacherAuthStatus.dataset.state = 'error';
+      teacherAuthStatus.hidden = false;
+      teacherAuthStatus.setAttribute('role', 'alert');
+    }
+  }, true);
+  window.addEventListener('unhandledrejection', (event) => {
+    const reason = event.reason;
+    const detail = `${reason?.stack || ''} ${reason?.message || reason || ''}`;
+    if (!/firebase|gstatic|identitytoolkit/i.test(detail)) return;
+    if (teacherAuthStatus) {
+      teacherAuthStatus.textContent = 'Firebase authentication could not start. Check your internet connection and Firebase Email/Password settings, then refresh the portal.';
+      teacherAuthStatus.dataset.state = 'error';
+      teacherAuthStatus.hidden = false;
+      teacherAuthStatus.setAttribute('role', 'alert');
+    }
+  });
+
   // Initial settings and panels.
   applyTheme(activeTheme);
   renderSoundPacks();
@@ -4112,6 +4169,12 @@
     setManualField(manualChapterWrap, manualChapter, manual);
     updateTopicOptions(manual ? '__manual__' : planChapter.value.replace('chapter_', ''));
   });
+  // Use the native label + checkbox/radio activation model. An earlier
+  // delegated click handler called preventDefault() after the browser's
+  // pre-activation had already toggled the control, then toggled it again.
+  // On Android WebView that cancelled the final state, making topics and
+  // classwork status appear unclickable. Change events are the single source
+  // of truth for the dependent UI.
   topicPicker?.addEventListener('change', (event) => {
     if (event.target.matches('input[name="topicChoice"]')) syncTopicPicker();
   });
@@ -4153,46 +4216,110 @@
     }, 0);
   });
 
-  lessonForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    updateDate();
-    if (!lessonForm.reportValidity()) return;
-    if (!selectedClassworkStatus()) {
-      showToast('Please select the classwork completion status.');
-      return;
+  function clearLessonFormFeedback() {
+    const summary = $('#lessonFormStatus');
+    if (summary) { summary.hidden = true; summary.textContent = ''; }
+    $$('.lesson-validation-error', lessonForm).forEach((node) => node.remove());
+    $$('[aria-invalid="true"]', lessonForm).forEach((node) => node.removeAttribute('aria-invalid'));
+    $('.topic-field', lessonForm)?.classList.remove('has-validation-error');
+    $('.status-field', lessonForm)?.classList.remove('has-validation-error');
+  }
+
+  function getFirstLessonFormIssue() {
+    const required = [
+      [planClass, 'Choose the class.'],
+      [planPeriod, 'Choose Period 1 or Period 2.'],
+      [planSubject, 'Choose the subject.'],
+      [planBookPart, 'Choose the book or unit.'],
+      [planChapter, 'Choose a chapter.'] ,
+      [lessonType, 'Choose the lesson type.']
+    ];
+    for (const [control, message] of required) {
+      if (control && !control.disabled && !String(control.value || '').trim()) return { control, message };
     }
-    const period = planPeriod?.value?.trim() || '';
-    if (!period) {
-      showToast('Please select Period 1 or Period 2.');
-      planPeriod?.focus();
-      return;
+    if (planChapter?.value === '__manual__' && manualChapter && !manualChapter.disabled && !manualChapter.value.trim()) {
+      return { control: manualChapter, message: 'Enter the chapter name.' };
+    }
+    if (lessonType?.value === 'other' && otherLessonType && !otherLessonType.disabled && !otherLessonType.value.trim()) {
+      return { control: otherLessonType, message: 'Enter the lesson type.' };
     }
     const topics = getSelectedTopicNames();
     if (!topics.length) {
-      showToast('Please select at least one topic covered in this period.');
-      const firstTopicChoice = topicPicker?.querySelector('input[name="topicChoice"]');
-      if (firstTopicChoice) firstTopicChoice.focus();
-      else manualTopic?.focus();
-      return;
+      const firstChoice = topicPicker?.querySelector('input[name="topicChoice"]');
+      return { control: firstChoice || (manualTopic && !manualTopic.disabled ? manualTopic : topicPicker), message: 'Select at least one topic covered in this period.' };
     }
-    const message = makeLessonMessage();
-    const record = {
-      classNumber: planClass.value,
-      dateLabel: planDate.value,
-      period,
-      subject: planSubject.value,
-      bookPart: getSelectedText(planBookPart),
-      chapter: planChapter.value === '__manual__' ? manualChapter.value.trim() : getSelectedText(planChapter),
-      topics,
-      topic: topics.join(', '),
-      lessonType: lessonType.value === 'other' ? otherLessonType.value.trim() : lessonType.value,
-      classworkStatus: selectedClassworkStatus(),
-      classwork: $('#classworkDescription').value.trim(),
-      homework: $('#homeworkDescription').value.trim(),
-      message
-    };
-    window.dispatchEvent(new CustomEvent('ezee:lesson-created', { detail: record }));
-    showMessagePreview(message);
+    if (!selectedClassworkStatus()) {
+      return { control: $('input[name="classworkStatus"]', lessonForm), message: 'Select Completed or Partially Completed for classwork status.' };
+    }
+    if (!classworkDescription?.value.trim() || classworkDescription.value.trim().length < 3) {
+      return { control: classworkDescription, message: 'Describe the classwork in at least 3 characters.' };
+    }
+    if (!homeworkDescription?.value.trim() || homeworkDescription.value.trim().length < 3) {
+      return { control: homeworkDescription, message: 'Describe the homework in at least 3 characters.' };
+    }
+    return null;
+  }
+
+  function showLessonFormIssue(issue) {
+    clearLessonFormFeedback();
+    const summary = $('#lessonFormStatus');
+    if (summary) { summary.textContent = issue.message; summary.hidden = false; }
+    const control = issue.control;
+    const owner = control?.matches?.('input[name="topicChoice"]') ? $('.topic-field', lessonForm)
+      : control?.matches?.('input[name="classworkStatus"]') ? $('.status-field', lessonForm)
+      : control?.closest?.('.field');
+    if (owner) {
+      owner.classList.add('has-validation-error');
+      const note = document.createElement('small');
+      note.className = 'lesson-validation-error';
+      note.textContent = issue.message;
+      owner.append(note);
+      owner.setAttribute('aria-invalid', 'true');
+    }
+    if (control?.setAttribute) control.setAttribute('aria-invalid', 'true');
+    const scrollTarget = owner || control;
+    scrollTarget?.scrollIntoView?.({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    if (control?.focus) window.setTimeout(() => control.focus({ preventScroll: true }), 120);
+    showToast(issue.message);
+  }
+
+  lessonForm?.addEventListener('input', clearLessonFormFeedback);
+  lessonForm?.addEventListener('change', clearLessonFormFeedback);
+  lessonForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    updateDate();
+    const issue = getFirstLessonFormIssue();
+    if (issue) { showLessonFormIssue(issue); return; }
+    clearLessonFormFeedback();
+    try {
+      const period = planPeriod?.value?.trim() || '';
+      const topics = getSelectedTopicNames();
+      const message = makeLessonMessage();
+      if (!message || !message.trim()) throw new Error('The class update message could not be generated. Check the lesson details and try again.');
+      const record = {
+        classNumber: planClass.value,
+        dateLabel: planDate.value,
+        period,
+        subject: planSubject.value,
+        bookPart: getSelectedText(planBookPart),
+        chapter: planChapter.value === '__manual__' ? manualChapter.value.trim() : getSelectedText(planChapter),
+        topics,
+        topic: topics.join(', '),
+        lessonType: lessonType.value === 'other' ? otherLessonType.value.trim() : lessonType.value,
+        classworkStatus: selectedClassworkStatus(),
+        classwork: $('#classworkDescription').value.trim(),
+        homework: $('#homeworkDescription').value.trim(),
+        message
+      };
+      window.dispatchEvent(new CustomEvent('ezee:lesson-created', { detail: record }));
+      showMessagePreview(message);
+    } catch (error) {
+      const message = error?.message || 'The lesson update could not be prepared. Please review the form and try again.';
+      const summary = $('#lessonFormStatus');
+      if (summary) { summary.textContent = message; summary.hidden = false; }
+      showToast(message);
+      console.error('Lesson review failed:', error);
+    }
   });
 
   copyMessageButton?.addEventListener('click', () => copyText(latestMessage));
@@ -4908,7 +5035,7 @@
     ensureHelperDescriptions();
     bindFormValidation($('#lessonPlanForm'));
     bindFormValidation($('#teacherAuthForm'));
-    bindCustomTopicValidation();
+    // Lesson topic and required-field validation is handled by the unified submit flow above.
     bindMobileMenuFocus();
     enhanceDynamicStatus();
   }

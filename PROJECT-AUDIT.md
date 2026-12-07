@@ -1,53 +1,67 @@
-# Project audit — EZEE VISION CHAMPUA 1.3.0
+# Project audit — EZEE VISION CHAMPUA 1.3.1
 
-Audit date: 7 December 2026
-Source reviewed: the latest uploaded `Lesson-Plan-Portal-main (1).zip`.
+Audit date: 7 December 2026  
+Source reviewed: latest user-uploaded `Lesson-Plan-Portal-main (1).zip`.
 
-## Material issues found and corrected
+## Source structure confirmed
 
-1. **Broken consolidated asset references.** The uploaded `index.html` referenced `app.css` and `app.js`, but neither file existed in the archive. At the same time, the old `style.css`, `design-system.css`, phase stylesheets and phase scripts were still present. This left the repository in an incomplete mixed state. The package now includes both consolidated files and the HTML points to those files.
-2. **Fragmented phase assets.** Eleven CSS files and five browser-only JavaScript files were spread across multiple phases. Their contents are now merged into `app.css` and `app.js` in their previous cascade/dependency order. The old phase copies are removed from this package to prevent duplicate/stale assets being uploaded again.
-3. **Firebase configuration had initialization side effects in an earlier layer.** `firebase-config.js` is now only a configuration export. Firebase initialization belongs to the service modules, not the config file.
-4. **History data ownership was split.** `lesson-tools.js` is now the only module that queries, stores and renders the signed-in teacher's history. `firebase-cloud.js` handles auth/profile/new lesson writes and asks the history module to refresh after a successful save. This avoids the duplicate full-history query path and competing record arrays.
-5. **Redundant auth status reset.** A duplicate `setAuthStatus('')` call in the auth-mode toggle was removed.
-6. **Android Back behavior did not understand app screens.** The native Back handler now calls `EVApp.handleAndroidBack()` first, so it can close a full-screen panel or return from Teacher Portal to Home before using WebView navigation history.
-7. **SSL errors could show the offline page for a subresource.** SSL errors are still always rejected; the offline overlay now appears only when the main portal document URL itself has the error.
-8. **Android version drift.** The Gradle source version, APK artifact label and Android README disagreed. They now consistently use version `1.3.0` / version code `4`; a brittle CI `sed` mutation was removed.
-9. **Large logo download.** The 1254×1254 transparent logo PNG (1,535,814 bytes) is converted to a visually equivalent high-quality WebP (278,350 bytes), and all page, analytics and print references use the WebP. This reduces the logo payload by about 82%.
+The latest uploaded archive is already consolidated. It contains `index.html`, `app.css`, `app.js`, the three Firebase/service modules, `firestore.rules`, assets, Android WebView wrapper and GitHub Actions workflow. There are no phase-specific CSS/JS files in this archive; do not add old phase ZIPs over this package.
 
-## Confirmed structure
+- `index.html` loads the unified `app.css` and `app.js`, plus the Firebase cloud and lesson-tools modules.
+- `app.css` contains the single consolidated style cascade.
+- `app.js` contains the single browser interaction/navigation bundle.
+- `firebase-config.js` exports the browser Firebase configuration only.
+- `firebase-cloud.js` owns authentication, account profile/password actions and new lesson writes.
+- `lesson-tools.js` owns teacher lesson-history records, CSV tools and Digital Teaching Diary printing.
 
-- Home is a separate main view ending after the Class 6–10 chooser.
-- Teacher Portal is a separate main view containing the secure workspace and Lesson History / Teaching Analytics entry points.
-- Digital Teaching Diary is a separate full-screen dialog destination with its own persistent bottom navigation host.
-- Account is a separate full-screen screen destination with profile and Firebase password-change/reset flows.
-- The Diary panel in this source has no close-X button; app navigation is the screen switcher.
-- Firebase configuration/auth/history modules remain separate by design; they are not phase patch files.
+## Confirmed interaction defect and correction in 1.3.1
 
-## Consolidated file ownership
+### Topic checkboxes and Classwork Status radio controls
 
-- `app.css`: all website styles, including the phase 15–23 refinement layers.
-- `app.js`: core UI logic plus motion, analytics, accessibility and bottom-navigation logic.
-- `firebase-config.js`: browser Firebase config export only.
-- `firebase-cloud.js`: auth, profile/password operations and lesson document creation.
-- `lesson-tools.js`: sole owner of lesson history, CSV import/export, A4 diary printing and record snapshots for analytics.
+The previous click handlers intercepted native checkbox/radio clicks, called `preventDefault()` and manually changed `input.checked`. Native controls perform their own pre-activation during click dispatch; cancelling that activation can restore the previous value. The manual toggle therefore competed with the browser state transition and could leave the control unchecked in Android WebView.
 
-## Old files removed from the consolidated project
+Correction: removed both custom delegated click handlers. Real checkbox/radio inputs inside their labels now use native activation. Topic summary is refreshed from the native `change` event.
 
-CSS: `style.css`, `design-system.css`, `phase15-interactions.css`, `phase16-lesson-form.css`, `phase17-motion.css`, `phase18-digital-diary.css`, `phase19-analytics.css`, `phase20-accessibility.css`, `phase21-app-navigation.css`, `phase22-account-profile.css`, `phase23-screen-flow.css`.
+### Review Class Update
 
-JavaScript: `script.js`, `phase17-motion.js`, `phase19-analytics.js`, `phase20-accessibility.js`, `phase21-app-navigation.js`. Logo asset: `assets/ev-logo.png` (replaced by `assets/ev-logo.webp`).
+The lesson form uses `novalidate` so native browser validation does not silently prevent the app's own submit handler. One unified validation path checks class, period, subject, book/unit, chapter, lesson type, topics, classwork status and descriptions. The first missing item is shown inline and scrolled into view. Message construction/preview is wrapped in a visible error handler so exceptions do not leave an apparently frozen form.
 
-Do not delete `firebase-config.js`, `firebase-cloud.js` or `lesson-tools.js`; those remain required application service modules.
+### Sign In and Create Account
 
-## Automated checks completed
+- Auth mode is read from the current form `data-auth-mode` value at submit time.
+- Firebase auth requests have a 20-second timeout and restore the submit button after success/failure.
+- Common credential, account-exists, invalid-email, weak-password, disabled-provider, unauthorised-domain, network and too-many-request errors have readable Account-screen messages.
+- Firebase module/CDN load or unhandled import failures are surfaced in the Account screen.
 
-- Node syntax check for `app.js` and all three Firebase ES modules.
-- CSS parser check on the full merged `app.css`.
-- HTML parse, duplicate ID scan and local link/script/image reference scan.
-- Android manifest XML parse and Gradle/workflow version consistency review.
-- Workflow YAML parse and ZIP integrity validation.
+Live login still requires a reachable Firebase project, Email/Password provider enabled, correct configuration and the deployed domain in Firebase authorised domains.
 
-## Checks not claimed
+## Home / Diary separation
 
-A live Firebase sign-in / Firestore test was not performed against the user's real project. An actual GitHub Actions Android APK build was not run locally because this runtime has no Android SDK or Gradle installation. A live Android-device and Vercel visual test is still required after upload. Use a dedicated test teacher account for destructive import/delete tests.
+The `#home` main view in the uploaded source contains the welcome hero, class search and Class 6–10 cards only. It does not contain the Digital Teaching Diary panel/card. The Diary remains a separate `historyDialog` destination opened through the persistent bottom navigation.
+
+## Android version alignment
+
+The 1.3.1 package aligns native Android version metadata and artifact name:
+- Gradle `versionName`: `1.3.1`
+- Gradle `versionCode`: `5`
+- MainActivity user-agent version: `1.3.1`
+- GitHub Actions artifact: `ezee-vision-champua-debug-apk-v1-3-1`
+
+## Validation performed
+
+- Node syntax checks for `app.js`, `firebase-cloud.js` and `lesson-tools.js`.
+- CSS parser check for the complete `app.css`.
+- HTML parser check: 147 unique IDs, no duplicates.
+- All local script, stylesheet and image references resolve.
+- Static assertions verify the Home view has no Diary content, native checkbox/radio handlers are not overridden, form submit validation and auth diagnostics are present.
+- Android manifest XML parse and GitHub workflow YAML parse.
+- Android Gradle version, MainActivity user-agent and workflow artifact label consistency.
+- ZIP integrity check.
+
+## Not performed in this environment
+
+- Live Firebase sign-in/create-account or Firestore write/read test with a real account.
+- Actual Android WebView touch test on a physical phone.
+- GitHub Actions APK build.
+
+Those require the live Firebase backend, target-device interaction and a GitHub Actions runner. Use a dedicated test teacher account before testing account creation, CSV import/delete or other destructive operations.

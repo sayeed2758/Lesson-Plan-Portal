@@ -33,11 +33,12 @@ const historyButton = $('#teacherHistory');
 const statusTitle = $('#cloudStatusTitle');
 const statusText = $('#cloudStatusText');
 const statusDot = $('#cloudStatusDot');
+window.EVAuthModuleLoaded = true;
 
 let auth = null;
 let db = null;
 let currentUser = null;
-let createMode = false;
+let createMode = authForm?.dataset.authMode === 'create';
 let pendingLesson = null;
 const buttonBusyStates = new WeakMap();
 
@@ -96,6 +97,7 @@ function setCloudStatus(user) {
   }
   if (historyButton) historyButton.disabled = !user;
   if (signOutButton) signOutButton.hidden = !user;
+  createMode = authForm?.dataset.authMode === 'create';
   if (authSubmit) authSubmit.textContent = createMode ? 'Create Account' : 'Sign In';
   if (authForm) authForm.hidden = !!user;
   if (authModeToggle) authModeToggle.hidden = !!user;
@@ -149,9 +151,13 @@ function errorMessage(error) {
     'auth/user-not-found': 'No teacher account was found for this email. Check the email or create an authorised account.',
     'auth/email-already-in-use': 'This email already has an account. Please sign in instead.',
     'auth/weak-password': 'Use a stronger password with at least 6 characters.',
+    'auth/password-does-not-meet-requirements': 'Your password does not meet the Firebase password policy. Choose a stronger password and try again.',
     'auth/invalid-email': 'Please enter a valid teacher email address.',
     'auth/missing-password': 'Enter your password to continue.',
     'auth/operation-not-allowed': 'Email/password sign-in is disabled in Firebase Authentication. Enable the Email/Password provider in Firebase Console.',
+    'auth/configuration-not-found': 'Firebase Authentication is not configured for this project. Enable Email/Password in Firebase Console and check the project settings.',
+    'auth/operation-not-supported-in-this-environment': 'This sign-in operation is not supported in the current browser or Android WebView. Update the app and allow secure HTTPS access.',
+    'auth/unsupported-first-factor': 'This account uses a sign-in method that is not supported by the current teacher portal. Contact the portal administrator.',
     'auth/network-request-failed': 'Network error. Check your internet connection and try again.',
     'auth/too-many-requests': 'Too many attempts. Please wait a little before trying again.',
     'auth/user-disabled': 'This teacher account has been disabled. Contact the portal administrator.',
@@ -159,6 +165,7 @@ function errorMessage(error) {
     'auth/app-not-authorized': 'This website is not authorised in Firebase. Check the authorised domains in Firebase Console.',
     'auth/unauthorized-domain': 'This website domain is not allowed in Firebase Authentication. Add it to the authorised domains in Firebase Console.',
     'auth/internal-error': 'Firebase returned an internal sign-in error. Check the project setup and try again.',
+    'ev/request-timeout': 'Firebase did not respond within 20 seconds. Check your internet connection and try again.',
     'auth/requires-recent-login': 'Please verify your current password again, then retry.',
     'permission-denied': 'Firebase rules blocked this action. Check the Firestore rules setup.'
   };
@@ -222,6 +229,7 @@ function openTeacherAccount() {
   }
   setAuthStatus('');
   createMode = false;
+  if (authForm) authForm.dataset.authMode = 'signin';
   if (authModeHint) authModeHint.textContent = currentUser
     ? `Signed in as ${currentUser.email || 'teacher'}. Your records are private to this account.`
     : 'Sign in with your existing teacher account. Only trusted teachers should create accounts.';
@@ -256,32 +264,34 @@ historyButton?.addEventListener('click', async () => {
   if (authStatus?.dataset.state === 'error') setAuthStatus('');
 }));
 
-authModeToggle?.addEventListener('click', () => {
-  setAuthStatus('');
-  createMode = !createMode;
-  if (authSubmit) authSubmit.textContent = createMode ? 'Create Account' : 'Sign In';
-  authModeToggle.textContent = createMode ? 'Back to Sign In' : 'Create Account';
-  if (authModeHint) authModeHint.textContent = createMode
-    ? 'Create an account only for a trusted teacher who is authorised to use this portal.'
-    : 'Sign in to your existing teacher account.';
-  if (authPassword) authPassword.value = '';
-});
+function withTimeout(promise, milliseconds = 20000) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = window.setTimeout(() => reject(Object.assign(new Error('Firebase request timed out. Check your connection and try again.'), { code: 'ev/request-timeout' })), milliseconds);
+    })
+  ]).finally(() => window.clearTimeout(timer));
+}
 
 authForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!auth) { setAuthStatus('Firebase is not ready. Check firebase-config.js and reload the portal.', 'error'); return; }
-  if (!authForm.reportValidity()) return;
   const email = authEmail.value.trim();
   const password = authPassword.value;
+  if (!email) { setAuthStatus('Enter your teacher email address.', 'error'); authEmail.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setAuthStatus('Enter a valid email address, for example name@example.com.', 'error'); authEmail.focus(); return; }
+  if (!password || password.length < 6) { setAuthStatus('Enter a password with at least 6 characters.', 'error'); authPassword.focus(); return; }
+  createMode = authForm.dataset.authMode === 'create';
   setAuthStatus('');
   setButtonBusy(authSubmit, true, createMode ? 'Creating account…' : 'Signing in…');
   try {
     if (createMode) {
-      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      const credential = await withTimeout(createUserWithEmailAndPassword(auth, email, password), 20000);
       try { await updateProfile(credential.user, { displayName: email.split('@')[0] }); } catch (profileError) { console.warn('Initial profile name could not be saved:', profileError); }
       setAuthStatus('Teacher account created successfully. Your profile is ready below.', 'success');
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
+      await withTimeout(signInWithEmailAndPassword(auth, email, password), 20000);
       setAuthStatus('Sign-in successful. Your teacher profile is now available below.', 'success');
     }
     authPassword.value = '';
