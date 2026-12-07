@@ -90,3 +90,12 @@ JavaScript syntax, CSS parsing, HTML IDs, local references and ZIP integrity are
 
 ### Testing note
 JavaScript syntax, HTML duplicate IDs, accessibility reference targets, local asset references, CSS parsing and ZIP integrity are checked during packaging. Full screen-reader, keyboard-only and Android WebView verification should still be completed on the deployed build.
+
+
+## Phase 21 – App-style bottom navigation
+
+- Four persistent bottom tabs: Home, Teacher Portal, Digital Teaching Diary and Account.
+- Teacher Portal is a separate screen containing the secure cloud workspace, Lesson History and Teaching Analytics shortcuts.
+- Digital Teaching Diary and Account open as full-screen app panels with the same bottom navigation available inside the panel.
+- Home retains the public welcome, class search and class chooser; the Teacher Portal content is no longer appended to the Home scroll.
+- Uses the existing Firebase account, lesson-history and analytics flows; no new database collection is introduced.

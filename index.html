@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="phase18-digital-diary.css">
   <link rel="stylesheet" href="phase19-analytics.css">
   <link rel="stylesheet" href="phase20-accessibility.css">
+  <link rel="stylesheet" href="phase21-app-navigation.css">
 </head>
 <body data-theme="sage">
   <a class="ev-skip-link" href="#home">Skip to main content</a>
@@ -149,6 +150,15 @@
 
       <section class="portal-note" id="about" data-motion-reveal><div class="note-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></div><div><h2>Your lessons, organised in one place</h2><p>Select a class, fill in the classwork and homework details, then create a ready-to-share message for the class group.</p></div></section>
 
+
+    </main>
+
+    <main class="ev-app-screen-view ev-teacher-portal-view" id="teacherPortalScreen" tabindex="-1" hidden>
+      <section class="ev-app-view-intro" aria-labelledby="teacherPortalScreenTitle">
+        <p class="section-kicker">YOUR PRIVATE TEACHING SPACE</p>
+        <h1 id="teacherPortalScreenTitle">Teacher Portal</h1>
+        <p>Access your lesson history, teaching analytics and secure cloud workspace from one place.</p>
+      </section>
       <section class="teacher-workspace-section" id="teacherWorkspace" data-motion-reveal>
         <div class="section-heading-row"><div class="section-title-wrap"><span class="section-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><p class="section-kicker">SECURE TEACHER AREA</p><h2>Teacher Portal</h2></div></div><span class="active-count"><i></i> Cloud Workspace</span></div>
         <div class="cloud-account">
@@ -166,6 +176,21 @@
     <footer class="site-footer" data-motion-reveal><span class="footer-brand">EZEE VISION CHAMPUA</span><span>LESSON PLAN PORTAL</span><span>© <span id="currentYear"></span></span></footer>
   </div>
 
+
+  <nav class="ev-app-bottom-nav ev-app-bottom-nav--global" id="appBottomNav" aria-label="App navigation">
+    <button class="ev-app-tab is-active" type="button" data-app-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
+    </button>
+    <button class="ev-app-tab" type="button" data-app-tab="teacher">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0M18.5 4.5l1.5-1.5M5.5 4.5 4 3"/></svg><span>Teacher Portal</span>
+    </button>
+    <button class="ev-app-tab" type="button" data-app-tab="diary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path d="M7 7h9M7 11h9M7 15h6M3 18a3 3 0 0 1 3-3h14"/></svg><span>Digital Diary</span>
+    </button>
+    <button class="ev-app-tab" type="button" data-app-tab="account">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Account</span>
+    </button>
+  </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <dialog class="settings-dialog sound-dialog" id="soundDialog" aria-labelledby="soundDialogTitle" aria-describedby="soundDialogDesc">
@@ -235,7 +260,7 @@
     <p class="message-footnote">WhatsApp will open with the message prepared. Select the correct class group and send it yourself.</p>
   </dialog>
 
-  <dialog class="account-dialog" id="accountDialog" data-auth-theme="emerald" aria-labelledby="authTitle" aria-describedby="authSubtitle">
+  <dialog class="ev-app-screen-panel account-dialog" id="accountDialog" data-auth-theme="emerald" aria-labelledby="authTitle" aria-describedby="authSubtitle">
     <div class="auth-topbar">
       <div class="auth-brand-lockup">
         <span class="auth-brand-emblem"><img src="assets/ev-logo.png" alt="" width="38" height="38"></span>
@@ -275,9 +300,11 @@
       <button class="secondary-action signout-action" id="teacherSignOut" type="button" hidden>Sign Out</button>
       <div class="auth-footline"><span>✦</span> A focused space for better teaching <span>✦</span></div>
     </div>
+  
+    <div class="ev-app-panel-nav-host" aria-label="App navigation"></div>
   </dialog>
 
-  <dialog class="ev-analytics-dialog" id="analyticsDialog" aria-labelledby="analyticsTitle" aria-describedby="analyticsSubtitle">
+  <dialog class="ev-app-screen-panel ev-analytics-dialog" id="analyticsDialog" aria-labelledby="analyticsTitle" aria-describedby="analyticsSubtitle">
     <div class="lesson-dialog-header ev-analytics-header">
       <div>
         <p class="dialog-kicker">PRIVATE TEACHER INSIGHTS</p>
@@ -300,9 +327,11 @@
       <div class="ev-analytics-loading">Loading your teaching analytics…</div>
     </div>
     <p class="ev-analytics-footnote">Analytics are calculated from lesson records saved to your signed-in teacher account. Older records without a period are shown as “Not recorded”.</p>
+  
+    <div class="ev-app-panel-nav-host" aria-label="App navigation"></div>
   </dialog>
 
-  <dialog class="history-dialog" id="historyDialog" aria-labelledby="historyTitle" aria-describedby="historySubtitle">
+  <dialog class="ev-app-screen-panel history-dialog" id="historyDialog" aria-labelledby="historyTitle" aria-describedby="historySubtitle">
     <div class="lesson-dialog-header">
       <div><p class="dialog-kicker">YOUR PRIVATE CLOUD RECORDS</p><h2 id="historyTitle">Digital Teaching Diary</h2><p class="dialog-subtitle" id="historySubtitle">Your lesson records, organised for quick review and A4 printing.</p></div>
       <button class="close-button" data-close="historyDialog" aria-label="Close teaching diary" type="button">×</button>
@@ -326,12 +355,15 @@
       <button class="primary-action" id="historyExportCsv" type="button">↓ Export CSV</button>
     </div>
     <div class="history-list ev-diary-record-list" id="historyList"><div class="history-empty">Sign in to load your saved teaching diary.</div></div>
+  
+    <div class="ev-app-panel-nav-host" aria-label="App navigation"></div>
   </dialog>
 
   <script src="script.js"></script>
   <script src="phase17-motion.js"></script>
   <script src="phase19-analytics.js"></script>
   <script src="phase20-accessibility.js"></script>
+  <script src="phase21-app-navigation.js"></script>
   <script type="module" src="firebase-cloud.js"></script>
 </body>
 </html>

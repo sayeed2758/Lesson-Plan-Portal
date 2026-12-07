@@ -310,7 +310,10 @@
       $('#teacherSignIn')?.click();
       return;
     }
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      window.EVApp?.beforePanelOpen('teacher');
+      dialog.showModal();
+    }
     render();
   }
 
@@ -367,9 +370,6 @@
 
   openButton.addEventListener('click', showDialog);
   [rangeControl, classControl, subjectControl, periodControl].forEach((control) => control?.addEventListener('change', render));
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
   refreshButton?.addEventListener('click', async () => {
     const api = teacherApi();
     if (!api?.loadAllRecords) { toast('Analytics data service is not ready. Reload the portal.'); return; }

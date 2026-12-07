@@ -60,7 +60,12 @@ function toast(message) {
   clearTimeout(window.__evCloudToast);
   window.__evCloudToast = setTimeout(() => node.classList.remove('show'), 3600);
 }
-function open(dialog) { if (dialog && !dialog.open) dialog.showModal(); }
+function open(dialog) {
+  if (!dialog || dialog.open) return;
+  const panelTab = dialog.id === 'accountDialog' ? 'account' : dialog.id === 'historyDialog' ? 'diary' : '';
+  if (panelTab) window.EVApp?.beforePanelOpen(panelTab);
+  dialog.showModal();
+}
 function close(dialog) { if (dialog?.open) dialog.close(); }
 function setCloudStatus(user) {
   currentUser = user || null;
@@ -157,7 +162,8 @@ function openTeacherAccount() {
 signInButton?.addEventListener('click', openTeacherAccount);
 document.querySelectorAll('[data-open-teacher]').forEach((button) => button.addEventListener('click', () => {
   window.EVNavigation?.close();
-  openTeacherAccount();
+  if (window.EVApp?.navigate) window.EVApp.navigate('teacher');
+  else openTeacherAccount();
 }));
 
 historyButton?.addEventListener('click', async () => {
