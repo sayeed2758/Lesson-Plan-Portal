@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setTextZoom(100);
-        settings.setUserAgentString(settings.getUserAgentString() + " EZEEVisionAndroid/1.1");
+        settings.setUserAgentString(settings.getUserAgentString() + " EZEEVisionAndroid/1.3.0");
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) settings.setSafeBrowsingEnabled(true);
 
         CookieManager cookieManager = CookieManager.getInstance();
@@ -146,8 +146,16 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+                // Never bypass certificate checks. Only show the portal offline
+                // screen when the main portal document itself has the SSL error;
+                // a blocked third-party subresource must not hide a loaded app.
                 handler.cancel();
-                showOffline();
+                String failedUrl = error == null ? null : error.getUrl();
+                String pageUrl = view == null ? null : view.getUrl();
+                if (failedUrl != null && pageUrl != null && failedUrl.equals(pageUrl)) {
+                    String failedHost = Uri.parse(failedUrl).getHost();
+                    if (failedHost != null && failedHost.equalsIgnoreCase(PORTAL_HOST)) showOffline();
+                }
             }
         });
 
@@ -334,8 +342,21 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+        final WebView activeWebView = webView;
+        if (activeWebView == null) {
+            super.onBackPressed();
+            return;
+        }
+        // Let the web app close its active full-screen section first. Only move
+        // through browser history (or exit) when the app has nothing to close.
+        activeWebView.evaluateJavascript(
+                "(function(){try{return !!(window.EVApp && window.EVApp.handleAndroidBack && window.EVApp.handleAndroidBack()===true);}catch(e){return false;}})();",
+                result -> {
+                    if (isFinishing() || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && isDestroyed())) return;
+                    if ("true".equals(result)) return;
+                    if (activeWebView.canGoBack()) activeWebView.goBack();
+                    else finish();
+                });
     }
 
     @Override
