@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="phase20-accessibility.css">
   <link rel="stylesheet" href="phase21-app-navigation.css">
   <link rel="stylesheet" href="phase22-account-profile.css">
+  <link rel="stylesheet" href="phase23-screen-flow.css">
 </head>
 <body data-theme="sage">
   <a class="ev-skip-link" href="#home">Skip to main content</a>
@@ -103,11 +104,7 @@
           <span class="mobile-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
           <span class="mobile-menu-copy"><strong>Teacher Portal</strong><small>Sign in and access your teaching records</small></span><span class="mobile-menu-arrow" aria-hidden="true">›</span>
         </button>
-        <a class="mobile-menu-link" href="#about">
-          <span class="mobile-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></span>
-          <span class="mobile-menu-copy"><strong>About the Portal</strong><small>How the teacher workspace works</small></span><span class="mobile-menu-arrow" aria-hidden="true">›</span>
-        </a>
-        <div class="mobile-menu-footer"><span class="mobile-menu-footer-dot"></span> Your teaching space, organised</div>
+<div class="mobile-menu-footer"><span class="mobile-menu-footer-dot"></span> Your teaching space, organised</div>
       </nav>
     </header>
     <button class="mobile-menu-scrim" id="mobileMenuScrim" type="button" aria-label="Close navigation" hidden></button>
@@ -148,11 +145,7 @@
         </div>
         <p class="no-results" id="noResults" hidden>No matching class found.</p>
       </section>
-
-      <section class="portal-note" id="about" data-motion-reveal><div class="note-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></div><div><h2>Your lessons, organised in one place</h2><p>Select a class, fill in the classwork and homework details, then create a ready-to-share message for the class group.</p></div></section>
-
-
-    </main>
+</main>
 
     <main class="ev-app-screen-view ev-teacher-portal-view" id="teacherPortalScreen" tabindex="-1" hidden>
       <section class="ev-app-view-intro" aria-labelledby="teacherPortalScreenTitle">
@@ -276,7 +269,6 @@
           <button class="auth-color-dot" type="button" data-auth-palette-choice="emerald" aria-label="Emerald theme" aria-pressed="true" title="Emerald"></button>
           <button class="auth-color-dot" type="button" data-auth-palette-choice="violet" aria-label="Violet theme" aria-pressed="false" title="Violet"></button>
         </div>
-        <button class="auth-close" data-close="accountDialog" aria-label="Close teacher account" type="button">×</button>
       </div>
     </div>
     <div class="auth-main">
@@ -292,6 +284,7 @@
           <p class="auth-subtitle" id="authSubtitle">Sign in to sync lesson plans and open your private dashboard.</p>
         </div>
       </div>
+      <p id="authStatus" class="auth-inline-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
       <form id="teacherAuthForm" class="account-form">
         <label class="field"><span>Teacher Email <b>*</b></span><input id="teacherEmail" type="email" name="email" autocomplete="username" required autofocus placeholder="Enter your teacher email"></label>
         <label class="field"><span>Password <b>*</b></span><input id="teacherPassword" type="password" name="password" autocomplete="current-password" minlength="6" required placeholder="Minimum 6 characters"></label>
@@ -374,7 +367,6 @@
   <dialog class="ev-app-screen-panel history-dialog" id="historyDialog" aria-labelledby="historyTitle" aria-describedby="historySubtitle">
     <div class="lesson-dialog-header">
       <div><p class="dialog-kicker">YOUR PRIVATE CLOUD RECORDS</p><h2 id="historyTitle">Digital Teaching Diary</h2><p class="dialog-subtitle" id="historySubtitle">Your lesson records, organised for quick review and A4 printing.</p></div>
-      <button class="close-button" data-close="historyDialog" aria-label="Close teaching diary" type="button">×</button>
     </div>
     <div class="history-summary-row"><span class="history-count" id="historyCount" role="status" aria-live="polite" aria-atomic="true">0 lessons</span><span class="history-count ev-diary-private-label">PRIVATE TEACHER DIARY</span></div>
     <section class="ev-diary-overview" id="evDiaryOverview" aria-label="Filtered diary summary" aria-live="polite">

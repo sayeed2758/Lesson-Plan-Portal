@@ -12,6 +12,7 @@ const authPassword = $('#teacherPassword');
 const authSubmit = $('#authSubmit');
 const authModeToggle = $('#authModeToggle');
 const authModeHint = $('#authModeHint');
+const authStatus = $('#authStatus');
 const signInButton = $('#teacherSignIn');
 const signOutButton = $('#teacherSignOut');
 const profilePanel = $('#teacherProfilePanel');
@@ -69,6 +70,13 @@ function toast(message) {
   clearTimeout(window.__evCloudToast);
   window.__evCloudToast = setTimeout(() => node.classList.remove('show'), 3600);
 }
+function setAuthStatus(message = '', state = 'info') {
+  if (!authStatus) return;
+  authStatus.textContent = message;
+  authStatus.dataset.state = state;
+  authStatus.setAttribute('role', state === 'error' ? 'alert' : 'status');
+  authStatus.hidden = !message;
+}
 function open(dialog) {
   if (!dialog || dialog.open) return;
   const panelTab = dialog.id === 'accountDialog' ? 'account' : dialog.id === 'historyDialog' ? 'diary' : '';
@@ -118,18 +126,26 @@ function firebaseReady() {
 }
 function errorMessage(error) {
   const messages = {
-    'auth/invalid-credential': 'Email or password is incorrect.',
-    'auth/email-already-in-use': 'This email already has an account. Please sign in.',
-    'auth/weak-password': 'Use a password with at least 6 characters.',
-    'auth/invalid-email': 'Please enter a valid email address.',
-    'auth/network-request-failed': 'Network error. Check your internet connection.',
-    'auth/too-many-requests': 'Too many attempts. Try again later.',
-    'auth/wrong-password': 'Current password is incorrect.',
+    'auth/invalid-credential': 'Email or password is incorrect. Check both fields and try again.',
+    'auth/invalid-login-credentials': 'Email or password is incorrect. Check both fields and try again.',
+    'auth/wrong-password': 'Password is incorrect. Check it and try again.',
+    'auth/user-not-found': 'No teacher account was found for this email. Check the email or create an authorised account.',
+    'auth/email-already-in-use': 'This email already has an account. Please sign in instead.',
+    'auth/weak-password': 'Use a stronger password with at least 6 characters.',
+    'auth/invalid-email': 'Please enter a valid teacher email address.',
+    'auth/missing-password': 'Enter your password to continue.',
+    'auth/operation-not-allowed': 'Email/password sign-in is disabled in Firebase Authentication. Enable the Email/Password provider in Firebase Console.',
+    'auth/network-request-failed': 'Network error. Check your internet connection and try again.',
+    'auth/too-many-requests': 'Too many attempts. Please wait a little before trying again.',
+    'auth/user-disabled': 'This teacher account has been disabled. Contact the portal administrator.',
+    'auth/invalid-api-key': 'Firebase API key is invalid. Check firebase-config.js.',
+    'auth/app-not-authorized': 'This website is not authorised in Firebase. Check the authorised domains in Firebase Console.',
+    'auth/unauthorized-domain': 'This website domain is not allowed in Firebase Authentication. Add it to the authorised domains in Firebase Console.',
+    'auth/internal-error': 'Firebase returned an internal sign-in error. Check the project setup and try again.',
     'auth/requires-recent-login': 'Please verify your current password again, then retry.',
-    'auth/user-disabled': 'This teacher account has been disabled.',
     'permission-denied': 'Firebase rules blocked this action. Check the Firestore rules setup.'
   };
-  return messages[error?.code] || error?.message || 'Something went wrong. Please try again.';
+  return messages[error?.code] || (error?.code ? `The request failed (${error.code}). Check your connection and Firebase Authentication settings.` : error?.message || 'Something went wrong. Please try again.');
 }
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -147,6 +163,7 @@ function setInitialCloudState() {
   if (historyButton) historyButton.disabled = true;
   if (!firebaseReady()) {
     if (statusText) statusText.textContent = 'Firebase setup pending. Check firebase-config.js.';
+    setAuthStatus('Firebase setup is incomplete. Check firebase-config.js before signing in.', 'error');
     window.EVCloud = { configured: false, get user() { return currentUser; } };
     return;
   }
@@ -181,8 +198,10 @@ function openTeacherAccount() {
   if (!auth) {
     open(accountDialog);
     if (authModeHint) authModeHint.textContent = 'Firebase is not connected yet. Check the project configuration and reload this page.';
+    setAuthStatus('Firebase is not ready. Check firebase-config.js and the Firebase Authentication setup.', 'error');
     return;
   }
+  setAuthStatus('');
   createMode = false;
   if (authModeHint) authModeHint.textContent = currentUser
     ? `Signed in as ${currentUser.email || 'teacher'}. Your records are private to this account.`
@@ -202,11 +221,15 @@ document.querySelectorAll('[data-open-teacher]').forEach((button) => button.addE
 }));
 
 historyButton?.addEventListener('click', async () => {
-  if (!currentUser) { toast('Please sign in as a teacher to view lesson history.'); open(accountDialog); return; }
+  if (!currentUser) { setAuthStatus('Please sign in with your teacher email and password to open private lesson records.', 'error'); open(accountDialog); return; }
   open(historyDialog);
   await loadHistory();
 });
+[authEmail, authPassword].forEach((input) => input?.addEventListener('input', () => {
+  if (authStatus?.dataset.state === 'error') setAuthStatus('');
+}));
 authModeToggle?.addEventListener('click', () => {
+  setAuthStatus('');
   createMode = !createMode;
   if (authSubmit) authSubmit.textContent = createMode ? 'Create Account' : 'Sign In';
   authModeToggle.textContent = createMode ? 'Back to Sign In' : 'Create Account';
@@ -226,15 +249,16 @@ authForm?.addEventListener('submit', async (event) => {
     if (createMode) {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       try { await updateProfile(credential.user, { displayName: email.split('@')[0] }); } catch (profileError) { /* Account creation remains valid if profile naming fails. */ }
-      toast('Teacher account created and signed in.');
+      setAuthStatus('Teacher account created successfully. Your profile is ready below.', 'success');
     } else {
       await signInWithEmailAndPassword(auth, email, password);
-      toast('Teacher signed in successfully.');
+      setAuthStatus('Sign-in successful. Your teacher profile is now available below.', 'success');
     }
-    close(accountDialog);
     authPassword.value = '';
   } catch (error) {
-    toast(errorMessage(error));
+    const message = errorMessage(error);
+    setAuthStatus(message, 'error');
+    toast(message);
   } finally {
     setButtonBusy(authSubmit, false);
   }
@@ -310,9 +334,9 @@ signOutButton?.addEventListener('click', async () => {
   setButtonBusy(signOutButton, true, 'Signing out…');
   try {
     await signOut(auth);
-    close(accountDialog);
     records = [];
     updateDashboardMetrics();
+    setAuthStatus('You have been signed out. Sign in again to access your private teaching records.', 'success');
     toast('Signed out successfully.');
   } catch (error) { toast(errorMessage(error)); }
   finally { setButtonBusy(signOutButton, false); }

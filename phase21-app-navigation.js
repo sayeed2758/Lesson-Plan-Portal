@@ -146,6 +146,14 @@
   });
 
   panelDialogs.forEach((dialog) => {
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closePanelDialogs();
+      setView(activeView);
+    });
+  });
+
+  panelDialogs.forEach((dialog) => {
     dialog.addEventListener('close', () => {
       if (programmaticClose.has(dialog)) {
         programmaticClose.delete(dialog);

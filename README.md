@@ -109,3 +109,31 @@ JavaScript syntax, HTML duplicate IDs, accessibility reference targets, local as
 - Password changes require current-password reauthentication and a matching new password (minimum 8 characters).
 - A Firebase password reset email can be requested from the account screen.
 - Existing passwords are never retrieved, displayed, or stored by the portal.
+
+
+## Phase 23 — Screen-flow and account sign-in correction
+
+### Included
+- Home ends after the Class 6–10 class chooser; the old explanatory “Your lessons, organised in one place” card and its dead About link are removed.
+- Teacher Portal remains a dedicated screen for the secure teacher workspace, Lesson History entry point and Teaching Analytics entry point.
+- Digital Teaching Diary remains a separate bottom-tab destination; its top-right close X is removed because the persistent bottom navigation is the screen switcher.
+- Account remains a fixed full-height app screen: brand bar and bottom navigation stay in place while only the account content area scrolls.
+- Sign-in and account-creation success no longer dismiss the Account screen; the teacher profile appears in the same tab after Firebase auth state updates.
+- Sign-in errors are displayed inline inside Account rather than relying only on the global toast (which can be hidden behind a native dialog).
+- Friendly messages cover invalid credentials, missing users, duplicate email, disabled Email/Password provider, network failure, rate limiting, disabled accounts, invalid API key and unauthorised domain.
+- Sign-out returns to the sign-in form within the Account tab.
+- Android/Escape back from an app panel returns to the underlying Home or Teacher Portal screen.
+
+### Preserved
+- Existing Firebase Authentication, Firestore lesson records, teacher-scoped queries, lesson form, CSV import/export, A4 Diary print and Teaching Analytics calculations.
+- Existing four-tab navigation labels, themes, approved cream/gold identity and class-card design.
+
+### Changed files
+- `index.html` — Home tail-card removal, Account inline auth status, remove Diary/Account close X controls and load the screen-flow stylesheet.
+- `firebase-cloud.js` — visible auth errors, expanded Firebase error translation, keep Account open after sign-in/sign-out.
+- `phase21-app-navigation.js` — app-panel back handling.
+- `phase23-screen-flow.css` — fixed Account/Diary screen shell, internal scrolling, bottom-tab positioning and auth feedback styling.
+- `README.md`, `VERSION.txt` — release notes.
+
+### Testing note
+Static validation covers JavaScript syntax, HTML duplicate IDs, local stylesheet/script references, CSS parsing and ZIP integrity. Actual Firebase sign-in, auth provider configuration, Android Back behaviour and device-height scrolling must be verified in the deployed app.
