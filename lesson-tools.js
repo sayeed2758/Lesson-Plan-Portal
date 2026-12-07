@@ -30,6 +30,7 @@ import { firebaseConfig } from './firebase-config.js';
   const db = getFirestore(app);
   let currentUser = auth.currentUser || null;
   let allRecords = [];
+  const analyticsButton = $('#teacherAnalytics');
   let pendingTopics = [];
 
   // -----------------------------------------------------------------------
@@ -322,6 +323,7 @@ import { firebaseConfig } from './firebase-config.js';
       allRecords = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
       allRecords.sort((a, b) => String(b.createdAtClient || '').localeCompare(String(a.createdAtClient || '')));
       renderAllHistory();
+      window.dispatchEvent(new CustomEvent('ezee:records-updated', { detail: { count: allRecords.length } }));
       if (showMessage) toast(`Loaded all ${allRecords.length} lesson records.`);
       return allRecords;
     } catch (error) {
@@ -676,15 +678,26 @@ import { firebaseConfig } from './firebase-config.js';
   addPeriodField();
   setupMultiTopic();
   addHistoryControls();
-  onAuthStateChanged(auth, (user) => {
+  window.EVLessonTools = {
+    loadAllRecords, exportCsv, printDiary,
+    renderHistory: renderAllHistory,
+    refreshFromCloud: () => loadAllRecords(false),
+    getRecords: () => allRecords.map((record) => ({ ...record })),
+    getTeacher: () => auth.currentUser || null
+  };
+
+  onAuthStateChanged(auth, async (user) => {
     currentUser = user || null;
+    if (analyticsButton) analyticsButton.disabled = true;
     if (user) {
-      loadAllRecords();
+      await loadAllRecords();
+      if (analyticsButton) analyticsButton.disabled = false;
       // A second sync catches a lesson saved while the auth state was resolving.
       setTimeout(() => loadAllRecords(), 1200);
     } else {
       allRecords = [];
       renderAllHistory();
+      window.dispatchEvent(new CustomEvent('ezee:records-updated', { detail: { count: 0 } }));
     }
   });
   window.addEventListener('ezee:lesson-created', () => {
@@ -693,5 +706,4 @@ import { firebaseConfig } from './firebase-config.js';
   ['#historyButton', '#teacherHistory'].forEach((selector) => {
     $(selector)?.addEventListener('click', () => setTimeout(() => loadAllRecords(), 1200));
   });
-  window.EVLessonTools = { loadAllRecords, exportCsv, printDiary, renderHistory: renderAllHistory, refreshFromCloud: () => loadAllRecords(false) };
 })();

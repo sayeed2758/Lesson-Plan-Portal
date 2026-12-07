@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="phase16-lesson-form.css">
   <link rel="stylesheet" href="phase17-motion.css">
   <link rel="stylesheet" href="phase18-digital-diary.css">
+  <link rel="stylesheet" href="phase19-analytics.css">
 </head>
 <body data-theme="sage">
   <div class="scene-backdrop" aria-hidden="true">
@@ -150,7 +151,7 @@
         <div class="section-heading-row"><div class="section-title-wrap"><span class="section-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><p class="section-kicker">SECURE TEACHER AREA</p><h2>Teacher Portal</h2></div></div><span class="active-count"><i></i> Cloud Workspace</span></div>
         <div class="cloud-account">
           <div class="cloud-account-copy"><span class="cloud-status-dot" id="cloudStatusDot"></span><div><strong id="cloudStatusTitle">Teacher Cloud Workspace</strong><small id="cloudStatusText">Sign in to save lessons and view your history across devices.</small></div></div>
-          <div class="cloud-account-actions"><button class="primary-action" id="teacherSignIn" type="button">Teacher Sign In</button><button class="secondary-action" id="teacherHistory" type="button" disabled>Lesson History</button></div>
+          <div class="cloud-account-actions"><button class="primary-action" id="teacherSignIn" type="button">Teacher Sign In</button><button class="secondary-action" id="teacherHistory" type="button" disabled>Lesson History</button><button class="secondary-action ev-analytics-launch" id="teacherAnalytics" type="button" disabled>Teaching Analytics</button></div>
         </div>
         <div class="dashboard-stats" aria-label="Teacher dashboard statistics">
           <article class="dashboard-stat"><span class="dashboard-stat-icon">📚</span><div><small>Total Lessons</small><strong id="metricLessonCount">—</strong></div></article>
@@ -274,6 +275,31 @@
     </div>
   </dialog>
 
+  <dialog class="ev-analytics-dialog" id="analyticsDialog" aria-labelledby="analyticsTitle">
+    <div class="lesson-dialog-header ev-analytics-header">
+      <div>
+        <p class="dialog-kicker">PRIVATE TEACHER INSIGHTS</p>
+        <h2 id="analyticsTitle">Teaching Analytics</h2>
+        <p class="dialog-subtitle" id="analyticsSubtitle">Understand your teaching activity from saved lesson records.</p>
+      </div>
+      <button class="close-button" data-close="analyticsDialog" aria-label="Close teaching analytics" type="button">×</button>
+    </div>
+    <div class="ev-analytics-toolbar">
+      <label><span>Time range</span><select id="analyticsRange"><option value="7d">Last 7 days</option><option value="30d" selected>Last 30 days</option><option value="month">This month</option><option value="all">All time</option></select></label>
+      <label><span>Class</span><select id="analyticsClassFilter"><option value="">All classes</option></select></label>
+      <label><span>Subject</span><select id="analyticsSubjectFilter"><option value="">All subjects</option></select></label>
+      <label><span>Period</span><select id="analyticsPeriodFilter"><option value="">All periods</option><option value="Period 1">Period 1</option><option value="Period 2">Period 2</option><option value="__unknown__">Not recorded</option></select></label>
+    </div>
+    <div class="ev-analytics-actions">
+      <span class="ev-analytics-scope" id="analyticsScope">Your personal teaching records</span>
+      <div><button class="secondary-action" id="analyticsRefresh" type="button">↻ Refresh</button><button class="primary-action" id="analyticsPrint" type="button">Print Report</button></div>
+    </div>
+    <div class="ev-analytics-scroll" id="analyticsContent" aria-live="polite">
+      <div class="ev-analytics-loading">Loading your teaching analytics…</div>
+    </div>
+    <p class="ev-analytics-footnote">Analytics are calculated from lesson records saved to your signed-in teacher account. Older records without a period are shown as “Not recorded”.</p>
+  </dialog>
+
   <dialog class="history-dialog" id="historyDialog" aria-labelledby="historyTitle">
     <div class="lesson-dialog-header">
       <div><p class="dialog-kicker">YOUR PRIVATE CLOUD RECORDS</p><h2 id="historyTitle">Digital Teaching Diary</h2><p class="dialog-subtitle" id="historySubtitle">Your lesson records, organised for quick review and A4 printing.</p></div>
@@ -302,6 +328,7 @@
 
   <script src="script.js"></script>
   <script src="phase17-motion.js"></script>
+  <script src="phase19-analytics.js"></script>
   <script type="module" src="firebase-cloud.js"></script>
 </body>
 </html>

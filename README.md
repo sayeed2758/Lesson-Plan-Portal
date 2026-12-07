@@ -29,3 +29,33 @@ The generic `.field input` rule was also applying to checkbox inputs inside `.to
 
 ### Testing note
 JavaScript syntax, HTML structure, CSS parsing, ZIP integrity and key project references are checked during packaging. Actual Firebase account behavior, Android print preview and visual rendering must be verified in the deployed app. Use a test teacher account for destructive actions such as delete/import tests.
+
+
+## Phase 19 – Teaching Analytics Dashboard
+
+### Included
+- Private teacher analytics dashboard powered by the signed-in teacher's saved lesson records
+- Date-range controls: last 7 days, last 30 days, this month and all time
+- Filters for class, subject and period, including a separate “Not recorded” period option for legacy entries
+- Summary KPIs: lesson entries, teaching days, classes covered and average lessons per teaching day
+- Activity trend chart, class-wise coverage, subject distribution and period breakdown
+- Data-derived teaching insights for most taught class, top subject and most active weekday
+- Branded A4 analytics report using the existing Android print bridge or browser print dialog
+- Read-only analytics: does not create, edit or delete lesson records and does not use a new Firestore collection
+- Analytics access is enabled only after teacher sign-in; the data source remains the teacher-scoped lesson-history query
+
+### Changed files
+- `index.html` – analytics access button, dashboard dialog, stylesheet and script references
+- `phase19-analytics.css` – responsive charts, KPI cards, filters and print-report dialog styling
+- `phase19-analytics.js` – filters, metrics, trend calculations, chart rendering and A4 report generation
+- `lesson-tools.js` – exposes a read-only copy of the signed-in teacher's loaded records and notifies the analytics view after refresh
+- `README.md`, `VERSION.txt` – release notes
+
+### Data interpretation
+- Only lesson records already returned by the signed-in teacher's `teacherUid` query are analysed.
+- Legacy entries without a period are counted under “Not recorded”.
+- Entries with no usable date remain in all-time lesson totals but are not counted as teaching days or in date-based charts.
+- No performance score, syllabus completion percentage or student outcome is invented from lesson-entry counts.
+
+### Testing note
+JavaScript syntax, CSS parsing, HTML IDs, local references and ZIP integrity are checked during packaging. Firebase authorization and Android/browser print preview must still be verified in the deployed app with a signed-in test teacher account.
