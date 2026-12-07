@@ -59,3 +59,34 @@ JavaScript syntax, HTML structure, CSS parsing, ZIP integrity and key project re
 
 ### Testing note
 JavaScript syntax, CSS parsing, HTML IDs, local references and ZIP integrity are checked during packaging. Firebase authorization and Android/browser print preview must still be verified in the deployed app with a signed-in test teacher account.
+
+
+## Phase 20 – Micro UX & Accessibility Polish
+
+### Included
+- Keyboard skip link to the main content landmark
+- Accessible names and descriptions for all native modal dialogs
+- Clear initial focus targets for settings, lesson form, account, history and analytics dialogs
+- Automatic `aria-describedby` connections for lesson/account helper text
+- Inline accessible error messages for native field validation and missing topic selection
+- Topic group announces its selected count; status messages use polite live regions
+- Mobile navigation moves focus into the open menu and returns focus to its trigger on close
+- More comfortable 44px touch targets for diary/analytics controls and status choices
+- Strong, consistent keyboard focus indicators and forced-colours support
+- Small-screen filter reflow and improved helper-text readability in analytics
+- Reduced-motion support across the accessibility layer
+
+### Preserved
+- Existing homepage, header, themes, class cards and approved lesson-form layout
+- Lesson creation, multi-topic selection, classwork/homework message generation
+- Firebase authentication and teacher-scoped lesson records
+- Digital Teaching Diary, CSV workflows, A4 print and Phase 19 analytics calculations
+
+### Changed files
+- `index.html` – skip link, dialog labels/descriptions, initial-focus targets and accessibility script/style references
+- `phase20-accessibility.css` – new accessibility and responsive micro-UX layer
+- `phase20-accessibility.js` – inline validation feedback, helper descriptions and mobile-menu focus handling
+- `README.md`, `VERSION.txt` – release notes
+
+### Testing note
+JavaScript syntax, HTML duplicate IDs, accessibility reference targets, local asset references, CSS parsing and ZIP integrity are checked during packaging. Full screen-reader, keyboard-only and Android WebView verification should still be completed on the deployed build.

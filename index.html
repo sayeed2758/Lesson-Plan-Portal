@@ -16,8 +16,10 @@
   <link rel="stylesheet" href="phase17-motion.css">
   <link rel="stylesheet" href="phase18-digital-diary.css">
   <link rel="stylesheet" href="phase19-analytics.css">
+  <link rel="stylesheet" href="phase20-accessibility.css">
 </head>
 <body data-theme="sage">
+  <a class="ev-skip-link" href="#home">Skip to main content</a>
   <div class="scene-backdrop" aria-hidden="true">
     <span class="motion-shape shape-one"></span><span class="motion-shape shape-two"></span>
     <span class="motion-shape shape-three"></span><span class="motion-shape shape-four"></span>
@@ -108,7 +110,7 @@
     </header>
     <button class="mobile-menu-scrim" id="mobileMenuScrim" type="button" aria-label="Close navigation" hidden></button>
 
-    <main id="home">
+    <main id="home" tabindex="-1">
       <section class="hero-section" data-motion-reveal>
         <div class="hero-orbit" aria-hidden="true"></div>
         <div class="motion-graphics-stage" aria-hidden="true">
@@ -166,29 +168,29 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <dialog class="settings-dialog sound-dialog" id="soundDialog">
-    <div class="dialog-header"><div><p class="dialog-kicker">PERSONALISE YOUR EXPERIENCE</p><h2>Sound Effects &amp; Packs</h2><p class="dialog-subtitle">12 audio profiles · Choose your favourite tap sound</p></div><button class="close-button" data-close="soundDialog" aria-label="Close sound settings" type="button">×</button></div>
-    <div class="sound-controls"><button class="sound-switch" id="soundToggle" type="button"><span class="speaker-icon">◖))</span><span id="soundState">Sound OFF</span></button><label class="volume-control"><span>Volume</span><input id="volumeSlider" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></label></div>
+  <dialog class="settings-dialog sound-dialog" id="soundDialog" aria-labelledby="soundDialogTitle" aria-describedby="soundDialogDesc">
+    <div class="dialog-header"><div><p class="dialog-kicker">PERSONALISE YOUR EXPERIENCE</p><h2 id="soundDialogTitle">Sound Effects &amp; Packs</h2><p class="dialog-subtitle" id="soundDialogDesc">12 audio profiles · Choose your favourite tap sound</p></div><button class="close-button" data-close="soundDialog" aria-label="Close sound settings" type="button">×</button></div>
+    <div class="sound-controls"><button class="sound-switch" id="soundToggle" type="button" autofocus><span class="speaker-icon">◖))</span><span id="soundState">Sound OFF</span></button><label class="volume-control"><span>Volume</span><input id="volumeSlider" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></label></div>
     <div class="sound-list" id="soundList"></div><div class="dialog-footer"><p>Active pack: <strong id="activePackName">Modern Glass</strong></p><button class="primary-action" data-close="soundDialog" type="button">Done</button></div>
   </dialog>
 
-  <dialog class="settings-dialog theme-dialog" id="themeDialog">
-    <div class="dialog-header"><div><p class="dialog-kicker">MAKE IT YOURS</p><h2>Choose Your Theme</h2><p class="dialog-subtitle">Four animated worlds for your teaching space</p></div><button class="close-button" data-close="themeDialog" aria-label="Close theme settings" type="button">×</button></div>
-    <div class="theme-grid" id="themeGrid">
+  <dialog class="settings-dialog theme-dialog" id="themeDialog" aria-labelledby="themeDialogTitle" aria-describedby="themeDialogDesc">
+    <div class="dialog-header"><div><p class="dialog-kicker">MAKE IT YOURS</p><h2 id="themeDialogTitle">Choose Your Theme</h2><p class="dialog-subtitle" id="themeDialogDesc">Four animated worlds for your teaching space</p></div><button class="close-button" data-close="themeDialog" aria-label="Close theme settings" type="button">×</button></div>
+    <div class="theme-grid" id="themeGrid" role="group" aria-label="Available colour themes">
       <button class="theme-card" data-theme-choice="purple" type="button"><span class="theme-preview preview-purple"><i></i><i></i><i></i><b>✦</b></span><span class="theme-card-copy"><strong>1. Purple White</strong><small>Royal Violet · Moving light waves</small></span><span class="theme-check">✓</span></button>
-      <button class="theme-card selected" data-theme-choice="sage" type="button"><span class="theme-preview preview-sage"><i></i><i></i><i></i><b>❧</b></span><span class="theme-card-copy"><strong>2. Sage Botanical</strong><small>Olive &amp; Cream · Flying leaves</small></span><span class="theme-check">✓</span></button>
+      <button class="theme-card selected" data-theme-choice="sage" type="button" autofocus><span class="theme-preview preview-sage"><i></i><i></i><i></i><b>❧</b></span><span class="theme-card-copy"><strong>2. Sage Botanical</strong><small>Olive &amp; Cream · Flying leaves</small></span><span class="theme-check">✓</span></button>
       <button class="theme-card" data-theme-choice="gold" type="button"><span class="theme-preview preview-gold"><i></i><i></i><i></i><b>✦</b></span><span class="theme-card-copy"><strong>3. Royal Gold</strong><small>Champagne &amp; Gold · Rays and shine</small></span><span class="theme-check">✓</span></button>
       <button class="theme-card" data-theme-choice="dark" type="button"><span class="theme-preview preview-dark"><i></i><i></i><i></i><b>✧</b></span><span class="theme-card-copy"><strong>4. Dark Violet</strong><small>Obsidian Night · Neon motion</small></span><span class="theme-check">✓</span></button>
     </div>
     <div class="dialog-footer theme-footer"><p>Selected: <strong id="activeThemeName">Sage Botanical</strong></p><button class="primary-action" data-close="themeDialog" type="button">Done</button></div>
   </dialog>
 
-  <dialog class="lesson-dialog" id="classDialog">
-    <div class="lesson-dialog-header"><div><p class="dialog-kicker">EZEE VISION CHAMPUA · TEACHER WORKSPACE</p><h2>Prepare Lesson Plan</h2><p class="dialog-subtitle">Complete every required field before creating the class-group message.</p></div><button class="close-button" data-close="classDialog" aria-label="Close lesson plan" type="button">×</button></div>
+  <dialog class="lesson-dialog" id="classDialog" aria-labelledby="classDialogTitle" aria-describedby="classDialogDesc">
+    <div class="lesson-dialog-header"><div><p class="dialog-kicker">EZEE VISION CHAMPUA · TEACHER WORKSPACE</p><h2 id="classDialogTitle">Prepare Lesson Plan</h2><p class="dialog-subtitle" id="classDialogDesc">Complete every required field before creating the class-group message.</p></div><button class="close-button" data-close="classDialog" aria-label="Close lesson plan" type="button">×</button></div>
     <form id="lessonPlanForm" class="lesson-form">
       <div class="form-section-heading"><span>01</span><div><strong>Class Details</strong><small>Choose class, subject, book/unit and chapter</small></div></div>
       <div class="form-grid">
-        <label class="field"><span>Class <b>*</b></span><select id="planClass" name="class" required><option value="">Select class</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
+        <label class="field"><span>Class <b>*</b></span><select id="planClass" name="class" required autofocus><option value="">Select class</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
         <label class="field"><span>Date <b>*</b></span><input id="planDate" name="date" type="text" readonly required></label>
         <label class="field"><span>Period <b>*</b></span><select id="planPeriod" name="period" required><option value="">Select period</option><option value="Period 1">Period 1</option><option value="Period 2">Period 2</option></select><small class="field-hint">Choose the class period for today's record.</small></label>
         <label class="field"><span>Subject <b>*</b></span><select id="planSubject" name="subject" required><option value="">Select subject</option><option>Mathematics</option><option>Science</option><option>English Language</option><option>English Literature</option><option>Social Science</option></select></label>
@@ -201,7 +203,7 @@
       <div class="form-grid">
         <label class="field"><span>Lesson Type <b>*</b></span><select id="lessonType" name="lessonType" required><option value="">Select lesson type</option><option>New Topic</option><option>Revision</option><option>Previous Topic Continued</option><option>Doubt Clearing</option><option>Practice / Written Work</option><option>Test / Assessment</option><option value="other">Other</option></select></label>
         <label class="field" id="otherLessonTypeWrap" hidden><span>Specify Lesson Type <b>*</b></span><input id="otherLessonType" type="text" placeholder="Enter lesson type" disabled></label>
-        <div class="field field-full topic-field"><span>Topics Covered <b>*</b></span><div class="topic-picker" id="topicPicker" role="group" aria-label="Choose one or more topics"><p class="topic-picker-empty">Select a chapter to load its topics.</p></div><small id="topicHint" class="field-hint">Choose one or more topics covered in this period.</small><small class="topic-selection-summary" id="topicSelectionSummary" aria-live="polite">No topics selected</small><select id="planTopic" name="topic" class="topic-source-select" tabindex="-1" aria-hidden="true" hidden><option value="">Select chapter first</option></select></div>
+        <div class="field field-full topic-field"><span>Topics Covered <b>*</b></span><div class="topic-picker" id="topicPicker" role="group" aria-label="Choose one or more topics" aria-required="true" aria-describedby="topicHint topicSelectionSummary"><p class="topic-picker-empty">Select a chapter to load its topics.</p></div><small id="topicHint" class="field-hint">Choose one or more topics covered in this period.</small><small class="topic-selection-summary" id="topicSelectionSummary" aria-live="polite">No topics selected</small><select id="planTopic" name="topic" class="topic-source-select" tabindex="-1" aria-hidden="true" hidden><option value="">Select chapter first</option></select></div>
         <label class="field field-full" id="manualTopicWrap" hidden><span>Enter Another Topic <b>*</b></span><input id="manualTopic" type="text" placeholder="Write the additional topic taught" disabled></label>
       </div>
 
@@ -226,14 +228,14 @@
     </form>
   </dialog>
 
-  <dialog class="message-dialog" id="messageDialog">
-    <div class="lesson-dialog-header"><div><p class="dialog-kicker">READY TO SHARE</p><h2>Class Group Message</h2><p class="dialog-subtitle">Review the update, then copy or share it with your class group.</p></div><button class="close-button" data-close="messageDialog" aria-label="Close message preview" type="button">×</button></div>
+  <dialog class="message-dialog" id="messageDialog" aria-labelledby="messageDialogTitle" aria-describedby="messageDialogDesc">
+    <div class="lesson-dialog-header"><div><p class="dialog-kicker">READY TO SHARE</p><h2 id="messageDialogTitle">Class Group Message</h2><p class="dialog-subtitle" id="messageDialogDesc">Review the update, then copy or share it with your class group.</p></div><button class="close-button" data-close="messageDialog" aria-label="Close message preview" type="button">×</button></div>
     <pre class="message-output" id="messageOutput"></pre>
-    <div class="message-actions"><button class="secondary-action" id="copyMessage" type="button">▣ Copy Message</button><button class="secondary-action" id="shareMessage" type="button">↗ Share</button><a class="primary-action whatsapp-action" id="whatsappMessage" href="#" target="_blank" rel="noopener">WhatsApp ➜</a></div>
+    <div class="message-actions"><button class="secondary-action" id="copyMessage" type="button" autofocus>▣ Copy Message</button><button class="secondary-action" id="shareMessage" type="button">↗ Share</button><a class="primary-action whatsapp-action" id="whatsappMessage" href="#" target="_blank" rel="noopener">WhatsApp ➜</a></div>
     <p class="message-footnote">WhatsApp will open with the message prepared. Select the correct class group and send it yourself.</p>
   </dialog>
 
-  <dialog class="account-dialog" id="accountDialog" data-auth-theme="emerald" aria-labelledby="authTitle">
+  <dialog class="account-dialog" id="accountDialog" data-auth-theme="emerald" aria-labelledby="authTitle" aria-describedby="authSubtitle">
     <div class="auth-topbar">
       <div class="auth-brand-lockup">
         <span class="auth-brand-emblem"><img src="assets/ev-logo.png" alt="" width="38" height="38"></span>
@@ -261,11 +263,11 @@
         <div class="auth-heading-copy">
           <p class="auth-kicker">YOUR PERSONAL TEACHING SPACE</p>
           <h2 id="authTitle">Teacher Account</h2>
-          <p class="auth-subtitle">Sign in to sync lesson plans and open your private dashboard.</p>
+          <p class="auth-subtitle" id="authSubtitle">Sign in to sync lesson plans and open your private dashboard.</p>
         </div>
       </div>
       <form id="teacherAuthForm" class="account-form">
-        <label class="field"><span>Teacher Email <b>*</b></span><input id="teacherEmail" type="email" name="email" autocomplete="username" required placeholder="Enter your teacher email"></label>
+        <label class="field"><span>Teacher Email <b>*</b></span><input id="teacherEmail" type="email" name="email" autocomplete="username" required autofocus placeholder="Enter your teacher email"></label>
         <label class="field"><span>Password <b>*</b></span><input id="teacherPassword" type="password" name="password" autocomplete="current-password" minlength="6" required placeholder="Minimum 6 characters"></label>
         <p id="authModeHint" class="auth-mode-hint">Sign in with your existing teacher account. Only trusted teachers should create accounts.</p>
         <div class="account-actions"><button class="primary-action" id="authSubmit" type="submit">Sign In</button><button class="secondary-action" id="authModeToggle" type="button">Create Account</button></div>
@@ -275,7 +277,7 @@
     </div>
   </dialog>
 
-  <dialog class="ev-analytics-dialog" id="analyticsDialog" aria-labelledby="analyticsTitle">
+  <dialog class="ev-analytics-dialog" id="analyticsDialog" aria-labelledby="analyticsTitle" aria-describedby="analyticsSubtitle">
     <div class="lesson-dialog-header ev-analytics-header">
       <div>
         <p class="dialog-kicker">PRIVATE TEACHER INSIGHTS</p>
@@ -285,34 +287,34 @@
       <button class="close-button" data-close="analyticsDialog" aria-label="Close teaching analytics" type="button">×</button>
     </div>
     <div class="ev-analytics-toolbar">
-      <label><span>Time range</span><select id="analyticsRange"><option value="7d">Last 7 days</option><option value="30d" selected>Last 30 days</option><option value="month">This month</option><option value="all">All time</option></select></label>
+      <label><span>Time range</span><select id="analyticsRange" autofocus><option value="7d">Last 7 days</option><option value="30d" selected>Last 30 days</option><option value="month">This month</option><option value="all">All time</option></select></label>
       <label><span>Class</span><select id="analyticsClassFilter"><option value="">All classes</option></select></label>
       <label><span>Subject</span><select id="analyticsSubjectFilter"><option value="">All subjects</option></select></label>
       <label><span>Period</span><select id="analyticsPeriodFilter"><option value="">All periods</option><option value="Period 1">Period 1</option><option value="Period 2">Period 2</option><option value="__unknown__">Not recorded</option></select></label>
     </div>
     <div class="ev-analytics-actions">
-      <span class="ev-analytics-scope" id="analyticsScope">Your personal teaching records</span>
+      <span class="ev-analytics-scope" id="analyticsScope" role="status" aria-live="polite" aria-atomic="true">Your personal teaching records</span>
       <div><button class="secondary-action" id="analyticsRefresh" type="button">↻ Refresh</button><button class="primary-action" id="analyticsPrint" type="button">Print Report</button></div>
     </div>
-    <div class="ev-analytics-scroll" id="analyticsContent" aria-live="polite">
+    <div class="ev-analytics-scroll" id="analyticsContent" role="region" aria-label="Teaching analytics summary and charts" aria-busy="false">
       <div class="ev-analytics-loading">Loading your teaching analytics…</div>
     </div>
     <p class="ev-analytics-footnote">Analytics are calculated from lesson records saved to your signed-in teacher account. Older records without a period are shown as “Not recorded”.</p>
   </dialog>
 
-  <dialog class="history-dialog" id="historyDialog" aria-labelledby="historyTitle">
+  <dialog class="history-dialog" id="historyDialog" aria-labelledby="historyTitle" aria-describedby="historySubtitle">
     <div class="lesson-dialog-header">
       <div><p class="dialog-kicker">YOUR PRIVATE CLOUD RECORDS</p><h2 id="historyTitle">Digital Teaching Diary</h2><p class="dialog-subtitle" id="historySubtitle">Your lesson records, organised for quick review and A4 printing.</p></div>
       <button class="close-button" data-close="historyDialog" aria-label="Close teaching diary" type="button">×</button>
     </div>
-    <div class="history-summary-row"><span class="history-count" id="historyCount">0 lessons</span><span class="history-count ev-diary-private-label">PRIVATE TEACHER DIARY</span></div>
+    <div class="history-summary-row"><span class="history-count" id="historyCount" role="status" aria-live="polite" aria-atomic="true">0 lessons</span><span class="history-count ev-diary-private-label">PRIVATE TEACHER DIARY</span></div>
     <section class="ev-diary-overview" id="evDiaryOverview" aria-label="Filtered diary summary" aria-live="polite">
       <article class="ev-diary-stat"><span>Lesson entries</span><strong id="evDiaryLessonsStat">0</strong></article>
       <article class="ev-diary-stat"><span>Teaching days</span><strong id="evDiaryDaysStat">0</strong></article>
       <article class="ev-diary-stat"><span>Classes covered</span><strong id="evDiaryClassesStat">0</strong></article>
     </section>
     <div class="history-toolbar history-filters ev-diary-filters">
-      <input id="historySearch" type="search" placeholder="Search chapter, topic, classwork…" aria-label="Search teaching diary">
+      <input id="historySearch" type="search" placeholder="Search chapter, topic, classwork…" aria-label="Search teaching diary" autofocus>
       <select id="historyClassFilter" aria-label="Filter by class"><option value="">All Classes</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select>
       <select id="historySubjectFilter" aria-label="Filter by subject"><option value="">All Subjects</option><option>Mathematics</option><option>Science</option><option>English Language</option><option>English Literature</option><option>Social Science</option></select>
       <label class="ev-diary-filter-field"><span>Month</span><input id="historyMonthFilter" type="month" aria-label="Filter diary by month"></label>
@@ -329,6 +331,7 @@
   <script src="script.js"></script>
   <script src="phase17-motion.js"></script>
   <script src="phase19-analytics.js"></script>
+  <script src="phase20-accessibility.js"></script>
   <script type="module" src="firebase-cloud.js"></script>
 </body>
 </html>
