@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setTextZoom(100);
-        settings.setUserAgentString(settings.getUserAgentString() + " EZEEVisionAndroid/1.3.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " EZEEVisionAndroid/1.3.1");
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) settings.setSafeBrowsingEnabled(true);
 
         CookieManager cookieManager = CookieManager.getInstance();
