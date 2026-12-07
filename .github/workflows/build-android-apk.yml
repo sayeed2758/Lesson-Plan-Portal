@@ -168,10 +168,8 @@ jobs:
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: ezee-vision-champua-debug-apk-v1-3-1
+          name: ezee-vision-champua-debug-apk-v1-3-0
           path: EZEE-VISION-CHAMPUA.apk
           if-no-files-found: error
           retention-days: 30
-
-
           
