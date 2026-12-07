@@ -23,3 +23,13 @@ Phase 13 refines the portal's global header and navigation while preserving the 
 - `VERSION.txt` – version marker
 
 Lesson form fields, class syllabus data, Firebase configuration, saved lesson structure, themes, sound packs, Android wrapper and lesson-history logic are preserved.
+
+
+## Phase 14 – Home Dashboard Experience
+
+- Replaced the oversized welcome hero with a compact, responsive teacher dashboard.
+- Added a live date and time-of-day greeting using the device's local clock.
+- Brought the existing Firebase-backed lesson metrics into the main dashboard without changing their data source.
+- Added quick actions for new lesson plans, lesson history, and teacher account access.
+- Preserved the existing class cards, class search, lesson form, Firebase authentication, and history flows.
+- Dashboard metrics remain personal and require teacher sign-in; no sample or fabricated lesson counts are shown.
