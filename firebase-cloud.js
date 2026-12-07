@@ -135,11 +135,8 @@ function openTeacherAccount() {
 }
 signInButton?.addEventListener('click', openTeacherAccount);
 document.querySelectorAll('[data-open-teacher]').forEach((button) => button.addEventListener('click', () => {
+  window.EVNavigation?.close();
   openTeacherAccount();
-  const mobileMenu = $('#mobileMenuPanel');
-  const menuToggle = $('#menuToggle');
-  if (mobileMenu) mobileMenu.hidden = true;
-  menuToggle?.setAttribute('aria-expanded', 'false');
 }));
 
 historyButton?.addEventListener('click', async () => {

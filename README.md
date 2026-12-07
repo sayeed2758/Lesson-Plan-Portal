@@ -1,14 +1,25 @@
-# EZEE VISION CHAMPUA — Phase 10.1
+# EZEE VISION CHAMPUA – Phase 13
 
-This maintenance update fixes the large blank gap between the site header and the hero emblem. The hero orbit and logo aura are now correctly absolutely positioned and no longer reserve empty space in the layout.
+## Header & Navigation Experience
 
-It also restores subtle book, graduation-cap, pencil and atom motion motifs across the full visible page experience. Motion is kept behind the content and remains pointer-transparent. Reduced-motion preferences are respected.
+Phase 13 refines the portal's global header and navigation while preserving the existing lesson-planning and cloud-record workflows.
 
-## GitHub update
-Replace only `style.css` from this patch. `README.md` and `VERSION.txt` are included for project version tracking. No HTML, JavaScript, Firebase configuration, Firestore rules, or asset changes are required.
+### Included
+- Rebalanced desktop header with a clear brand lockup, primary navigation and grouped utility controls
+- Responsive compact mobile header designed for narrow Android screens
+- Mobile quick-navigation panel for Home, New Lesson Plan, Teacher Portal and About the Portal
+- Background scrim, close control, Escape-key support and focus return for the mobile menu
+- Accessible navigation labels, `aria-expanded`, `aria-controls` and active anchor states
+- Consistent theme-aware header, navigation and control styling across all four themes
+- Anchor scroll offset so sections are not hidden underneath the sticky header
+- Reduced-motion support for menu transitions
 
+### Files changed
+- `index.html` – refreshed header and mobile navigation markup
+- `design-system.css` – Phase 13 header, desktop navigation and mobile menu styling
+- `script.js` – accessible menu state, close behaviour and active navigation state
+- `firebase-cloud.js` – uses the shared navigation close handler before opening Teacher Portal
+- `README.md` – phase notes
+- `VERSION.txt` – version marker
 
-## Phase 11.2 – Header Refresh
-- Added an accessible refresh-page button in the header next to the sound and theme controls.
-- Refresh button reloads the current page and does not change or delete cloud records.
-- Existing Phase 11.1 Period selection, Send Now flow, multiple-topic selection, CSV import/export and diary tools are preserved.
+Lesson form fields, class syllabus data, Firebase configuration, saved lesson structure, themes, sound packs, Android wrapper and lesson-history logic are preserved.

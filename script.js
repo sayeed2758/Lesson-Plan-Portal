@@ -3367,6 +3367,8 @@
   const themeCards = $$('[data-theme-choice]');
   const menuToggle = $('#menuToggle');
   const mobileMenu = $('#mobileMenuPanel');
+  const mobileMenuScrim = $('#mobileMenuScrim');
+  const mobileMenuClose = $('#mobileMenuClose');
   const searchInput = $('#classSearch');
   const classCards = $$('.class-card');
   const noResults = $('#noResults');
@@ -3962,17 +3964,51 @@
     dialog.addEventListener('click', (event) => { if (event.target === dialog) closeDialog(dialog); });
   });
 
+  function setMobileMenu(open, restoreFocus = false) {
+    if (!menuToggle || !mobileMenu) return;
+    mobileMenu.hidden = !open;
+    if (mobileMenuScrim) mobileMenuScrim.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menuToggle.setAttribute('title', open ? 'Close navigation' : 'Open navigation');
+    menuToggle.classList.toggle('is-open', open);
+    document.body.classList.toggle('ev-menu-open', open);
+    if (open) {
+      window.requestAnimationFrame(() => mobileMenu.querySelector('a, button')?.focus({ preventScroll: true }));
+    } else if (restoreFocus) {
+      menuToggle.focus({ preventScroll: true });
+    }
+  }
+  function openMobileMenu() { setMobileMenu(true); }
+  function closeMobileMenu(restoreFocus = false) { setMobileMenu(false, restoreFocus); }
+
+  // Expose one small bridge so the Firebase teacher-login handler can close
+  // the same menu without duplicating visibility and accessibility state.
+  window.EVNavigation = Object.freeze({ open: openMobileMenu, close: closeMobileMenu });
+
   menuToggle?.addEventListener('click', () => {
     const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-    if (mobileMenu) mobileMenu.hidden = isOpen;
+    setMobileMenu(!isOpen);
   });
-  mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-    mobileMenu.hidden = true;
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    menuToggle?.setAttribute('aria-label', 'Open navigation');
-  }));
+  mobileMenuScrim?.addEventListener('click', () => closeMobileMenu(true));
+  mobileMenuClose?.addEventListener('click', () => closeMobileMenu(true));
+  mobileMenu?.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', () => closeMobileMenu()));
+  mobileMenu?.querySelector('[data-open-teacher]')?.addEventListener('click', () => closeMobileMenu());
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') closeMobileMenu(true);
+  });
+
+  function syncNavigationState(hash = window.location.hash || '#home') {
+    const links = document.querySelectorAll('.main-navigation a[href^="#"], .mobile-menu-panel a[href^="#"]');
+    links.forEach((link) => {
+      const active = link.getAttribute('href') === hash;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  syncNavigationState();
+  window.addEventListener('hashchange', () => syncNavigationState());
 
   searchInput?.addEventListener('input', () => {
     const query = searchInput.value.trim().toLowerCase().replace(/\s+/g, ' ');
