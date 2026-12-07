@@ -236,14 +236,73 @@ import { firebaseConfig } from './firebase-config.js';
     return [columns, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
   }
 
+  function parseLessonDate(record) {
+    const raw = String(record?.dateLabel || '').trim();
+    let date = null;
+    const iso = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (iso) date = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+    if (!date || Number.isNaN(date.getTime())) {
+      const named = raw.match(/(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})/);
+      if (named) date = new Date(`${named[2]} ${named[1]}, ${named[3]} 12:00:00`);
+    }
+    if (!date || Number.isNaN(date.getTime())) {
+      const parsed = raw ? new Date(raw) : null;
+      if (parsed && !Number.isNaN(parsed.getTime())) date = parsed;
+    }
+    if (!date || Number.isNaN(date.getTime())) {
+      const client = record?.createdAtClient ? new Date(record.createdAtClient) : null;
+      if (client && !Number.isNaN(client.getTime())) date = client;
+    }
+    if ((!date || Number.isNaN(date.getTime())) && record?.createdAt?.toDate) {
+      const timestampDate = record.createdAt.toDate();
+      if (!Number.isNaN(timestampDate.getTime())) date = timestampDate;
+    }
+    return date && !Number.isNaN(date.getTime()) ? date : null;
+  }
+
+  function recordDateKey(record) {
+    const date = parseLessonDate(record);
+    if (!date) return 'undated';
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
+
+  function recordDateHeading(record) {
+    const date = parseLessonDate(record);
+    if (date) return new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+    return String(record?.dateLabel || 'Date not recorded');
+  }
+
+  function updateDiaryOverview(filtered) {
+    const lessons = $('#evDiaryLessonsStat');
+    const days = $('#evDiaryDaysStat');
+    const classes = $('#evDiaryClassesStat');
+    if (lessons) lessons.textContent = String(filtered.length);
+    if (days) days.textContent = String(new Set(filtered.map(recordDateKey).filter((key) => key !== 'undated')).size);
+    if (classes) classes.textContent = String(new Set(filtered.map((item) => String(item.classNumber || '').replace(/\D/g, '')).filter(Boolean)).size);
+  }
+
   function currentFilteredRecords() {
     const term = ($('#historySearch')?.value || '').trim().toLowerCase();
     const classValue = $('#historyClassFilter')?.value || '';
     const subjectValue = $('#historySubjectFilter')?.value || '';
-    return allRecords.filter((record) => {
+    const monthValue = $('#historyMonthFilter')?.value || '';
+    const periodValue = $('#historyPeriodFilter')?.value || '';
+    const filtered = allRecords.filter((record) => {
       const topicText = Array.isArray(record.topics) ? record.topics.join(' ') : (record.topic || '');
-      const searchable = [record.classNumber, record.subject, record.chapter, topicText, record.lessonType, record.classwork, record.homework, record.period].join(' ').toLowerCase();
-      return (!term || searchable.includes(term)) && (!classValue || String(record.classNumber).replace(/\D/g, '') === classValue) && (!subjectValue || record.subject === subjectValue);
+      const searchable = [record.classNumber, record.subject, record.chapter, topicText, record.lessonType, record.classwork, record.homework, record.period, record.bookPart].join(' ').toLowerCase();
+      const date = parseLessonDate(record);
+      const monthKey = date ? `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}` : '';
+      return (!term || searchable.includes(term))
+        && (!classValue || String(record.classNumber).replace(/\D/g, '') === classValue)
+        && (!subjectValue || record.subject === subjectValue)
+        && (!monthValue || monthKey === monthValue)
+        && (!periodValue || String(record.period || '') === periodValue);
+    });
+    return filtered.sort((a, b) => {
+      const aDate = parseLessonDate(a)?.getTime() ?? 0;
+      const bDate = parseLessonDate(b)?.getTime() ?? 0;
+      if (aDate !== bDate) return bDate - aDate;
+      return String(b.createdAtClient || '').localeCompare(String(a.createdAtClient || ''));
     });
   }
 
@@ -277,30 +336,41 @@ import { firebaseConfig } from './firebase-config.js';
     if (!list) return;
     const filtered = currentFilteredRecords();
     const count = $('#historyCount');
-    if (count) count.textContent = `${filtered.length} of ${allRecords.length} lessons · Full history`;
+    if (count) count.textContent = `${filtered.length} of ${allRecords.length} lesson${allRecords.length === 1 ? '' : 's'} · Full diary`;
+    updateDiaryOverview(filtered);
     if (!filtered.length) {
-      list.innerHTML = '<div class="history-empty">No lesson records match these filters. Import a CSV or change the search.</div>';
+      list.innerHTML = '<div class="history-empty ev-diary-empty-note">No lesson records match these filters. Clear a filter or create a new lesson plan.</div>';
       return;
     }
-    list.innerHTML = filtered.map((record) => {
-      const topics = Array.isArray(record.topics) && record.topics.length ? record.topics.join(' • ') : (record.topic || '—');
-      const period = record.period ? ` · ${escapeHtml(record.period)}` : '';
-      return `<article class="history-item" data-history-id="${escapeHtml(record.id)}">
-        <div class="history-item-top"><h3>Class ${escapeHtml(record.classNumber)} · ${escapeHtml(record.subject)}</h3><time>${escapeHtml(record.dateLabel || '')}</time></div>
-        <p class="history-meta">${escapeHtml(record.chapter || 'Chapter')} · ${escapeHtml(topics)}${period} · ${escapeHtml(record.classworkStatus || '')}</p>
-        <p class="history-detail"><strong>Classwork:</strong> ${escapeHtml(record.classwork || '')}</p>
-        <p class="history-detail"><strong>Homework:</strong> ${escapeHtml(record.homework || '')}</p>
-        <div class="history-item-actions"><button class="secondary-action" type="button" data-copy-history="${escapeHtml(record.id)}">Copy Message</button><button class="secondary-action" type="button" data-delete-history="${escapeHtml(record.id)}">Delete</button></div>
-      </article>`;
+
+    const groups = new Map();
+    filtered.forEach((record) => {
+      const key = recordDateKey(record);
+      if (!groups.has(key)) groups.set(key, { title: recordDateHeading(record), records: [] });
+      groups.get(key).records.push(record);
+    });
+
+    list.innerHTML = Array.from(groups.entries()).map(([key, group]) => {
+      const entries = group.records.map((record) => {
+        const topics = Array.isArray(record.topics) && record.topics.length ? record.topics.join(' • ') : (record.topic || '—');
+        const period = record.period ? `<span class="ev-diary-period-tag">${escapeHtml(record.period)}</span>` : '';
+        return `<article class="history-item" data-history-id="${escapeHtml(record.id)}">
+          <div class="history-item-top"><h3>Class ${escapeHtml(record.classNumber)} · ${escapeHtml(record.subject)}</h3><time>${escapeHtml(record.dateLabel || '')}</time></div>
+          <p class="history-meta">${escapeHtml(record.chapter || 'Chapter')} · ${escapeHtml(topics)} ${period} · ${escapeHtml(record.classworkStatus || '')}</p>
+          <p class="history-detail"><strong>Classwork:</strong> ${escapeHtml(record.classwork || '')}</p>
+          <p class="history-detail"><strong>Homework:</strong> ${escapeHtml(record.homework || '')}</p>
+          <div class="history-item-actions"><button class="secondary-action" type="button" data-copy-history="${escapeHtml(record.id)}">Copy Message</button><button class="secondary-action" type="button" data-delete-history="${escapeHtml(record.id)}">Delete</button></div>
+        </article>`;
+      }).join('');
+      return `<section class="ev-diary-day-group" data-diary-date="${escapeHtml(key)}"><h3 class="ev-diary-day-heading"><span>${escapeHtml(group.title)}</span><small>${group.records.length} lesson${group.records.length === 1 ? '' : 's'}</small></h3>${entries}</section>`;
     }).join('');
   }
-
   function installHistoryInterceptors() {
     const refresh = $('#historyRefresh');
     refresh?.addEventListener('click', (event) => {
       event.preventDefault(); event.stopImmediatePropagation(); loadAllRecords(true);
     }, true);
-    ['historySearch', 'historyClassFilter', 'historySubjectFilter'].forEach((id) => {
+    ['historySearch', 'historyClassFilter', 'historySubjectFilter', 'historyMonthFilter', 'historyPeriodFilter'].forEach((id) => {
       const control = $(`#${id}`);
       const eventName = id === 'historySearch' ? 'input' : 'change';
       control?.addEventListener(eventName, (event) => {
@@ -308,6 +378,16 @@ import { firebaseConfig } from './firebase-config.js';
         renderAllHistory();
       }, true);
     });
+    $('#historyClearFilters')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      ['historySearch', 'historyClassFilter', 'historySubjectFilter', 'historyMonthFilter', 'historyPeriodFilter'].forEach((id) => {
+        const control = $(`#${id}`);
+        if (control) control.value = '';
+      });
+      renderAllHistory();
+      toast('Diary filters cleared.');
+    }, true);
     document.addEventListener('click', async (event) => {
       const exportButton = event.target.closest('#historyExportCsv');
       const copyButton = event.target.closest('[data-copy-history]');
@@ -478,51 +558,119 @@ import { firebaseConfig } from './firebase-config.js';
   function printDiary() {
     const user = auth.currentUser;
     if (!user) { requireUser(); return; }
-    // Open a browser tab synchronously within the tap gesture; async Firestore
-    // loading happens afterwards so Chrome does not block the print window.
+    // Open synchronously during the tap; data refresh follows without popup blocking.
     const browserPrintWindow = window.AndroidBridge?.printHtml ? null : window.open('', '_blank');
+    if (!window.AndroidBridge?.printHtml && !browserPrintWindow) {
+      toast('Allow pop-ups to open the A4 print preview.');
+      return;
+    }
     (async () => {
-      if (!allRecords.length) await loadAllRecords();
+      await loadAllRecords();
       const rows = currentFilteredRecords();
-      if (!rows.length) { toast('There are no lesson records to print.'); return; }
+      if (!rows.length) {
+        browserPrintWindow?.close();
+        toast('There are no lesson records in the current diary filters.');
+        return;
+      }
+
       const generated = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-      const cards = rows.map((record, index) => {
-        const topics = Array.isArray(record.topics) && record.topics.length ? record.topics.join(' • ') : (record.topic || '—');
-        return `<article class="entry">
-          <div class="entry-top"><div><span class="entry-no">RECORD ${String(index + 1).padStart(3, '0')}</span><h2>Class ${escapeHtml(record.classNumber)} · ${escapeHtml(record.subject)}</h2></div><div class="entry-date">${escapeHtml(record.dateLabel || '')}<strong>${escapeHtml(record.period || 'Period not recorded')}</strong></div></div>
-          <div class="entry-meta"><div><b>Book / Part</b><span>${escapeHtml(record.bookPart || '—')}</span></div><div><b>Chapter</b><span>${escapeHtml(record.chapter || '—')}</span></div><div class="wide"><b>Topic(s) covered</b><span>${escapeHtml(topics)}</span></div><div><b>Lesson type</b><span>${escapeHtml(record.lessonType || '—')}</span></div><div><b>Classwork status</b><span>${escapeHtml(record.classworkStatus || '—')}</span></div></div>
-          <section class="work"><h3>✓ Classwork</h3><p>${escapeHtml(record.classwork || '—')}</p></section>
-          <section class="work homework"><h3>✎ Homework</h3><p>${escapeHtml(record.homework || '—')}</p></section>
-          <div class="entry-foot"><span>Teacher: ${escapeHtml(record.teacherEmail || user.email || '')}</span><span>EZEE VISION CHAMPUA · Academic Diary</span></div>
-        </article>`;
+      const classes = new Set(rows.map((row) => String(row.classNumber || '')).filter(Boolean)).size;
+      const subjects = new Set(rows.map((row) => String(row.subject || '')).filter(Boolean)).size;
+      const days = new Map();
+      rows.forEach((record) => {
+        const key = recordDateKey(record);
+        if (!days.has(key)) days.set(key, { title: recordDateHeading(record), records: [] });
+        days.get(key).records.push(record);
+      });
+      const daySections = Array.from(days.entries()).map(([key, group]) => {
+        const entries = group.records.map((record, index) => {
+          const topics = Array.isArray(record.topics) && record.topics.length
+            ? record.topics.join(' · ')
+            : (record.topic || '—');
+          return `<article class="entry">
+            <div class="entry-top">
+              <div><span class="entry-no">LESSON RECORD ${String(index + 1).padStart(2, '0')}</span><h2>Class ${escapeHtml(record.classNumber)} · ${escapeHtml(record.subject)}</h2></div>
+              <div class="entry-date">${escapeHtml(record.period || 'Period not recorded')}<strong>${escapeHtml(record.classworkStatus || 'Status not recorded')}</strong></div>
+            </div>
+            <div class="entry-meta">
+              <div><b>Book / Unit / Part</b><span>${escapeHtml(record.bookPart || '—')}</span></div>
+              <div><b>Chapter</b><span>${escapeHtml(record.chapter || '—')}</span></div>
+              <div class="wide"><b>Topic(s) covered</b><span>${escapeHtml(topics)}</span></div>
+              <div><b>Lesson type</b><span>${escapeHtml(record.lessonType || '—')}</span></div>
+              <div><b>Teacher</b><span>${escapeHtml(record.teacherEmail || user.email || '—')}</span></div>
+            </div>
+            <section class="work"><h3>Classwork</h3><p>${escapeHtml(record.classwork || '—')}</p></section>
+            <section class="work homework"><h3>Homework</h3><p>${escapeHtml(record.homework || '—')}</p></section>
+          </article>`;
+        }).join('');
+        return `<section class="day-section" data-date="${escapeHtml(key)}"><h2 class="day-heading"><span>${escapeHtml(group.title)}</span><small>${group.records.length} lesson${group.records.length === 1 ? '' : 's'}</small></h2>${entries}</section>`;
       }).join('');
-      const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EZEE VISION CHAMPUA – Lesson Diary</title><style>
-        @page{size:A4 portrait;margin:12mm}
-        *{box-sizing:border-box}body{margin:0;color:#183e33;font-family:Georgia,'Times New Roman',serif;background:#fff;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-        .page-head{text-align:center;border:2px solid #1c5745;outline:1px solid #d3aa4a;outline-offset:4px;padding:12px 16px;margin:2px 4px 20px}
-        .logo{width:58px;height:58px;object-fit:contain;display:block;margin:0 auto 6px}.brand{font-size:16pt;font-weight:700;letter-spacing:2px;margin:2px}.sub{font-size:8pt;letter-spacing:2px;color:#64736b;margin:3px}.title{font-size:18pt;margin:12px 0 4px}.summary{font-size:8.5pt;color:#596b62}
-        .entry{border:1px solid #9aaea0;border-left:4px solid #1c5745;border-radius:7px;padding:10px 12px;margin:0 0 12px;break-inside:avoid;page-break-inside:avoid}
-        .entry-top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #d7dfd6;padding-bottom:7px;margin-bottom:8px}.entry-no{font-size:7pt;letter-spacing:1.6px;color:#9b7934}.entry h2{font-size:13pt;margin:3px 0}.entry-date{text-align:right;font-size:9pt;white-space:nowrap}.entry-date strong{display:block;color:#1d654e;font-size:9pt;margin-top:3px}
-        .entry-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-bottom:8px}.entry-meta div{min-width:0}.entry-meta b{display:block;text-transform:uppercase;letter-spacing:1px;font-size:7pt;color:#7a887f;margin-bottom:2px}.entry-meta span{display:block;font-size:9pt;overflow-wrap:anywhere}.entry-meta .wide{grid-column:1/-1}
-        .work{background:#f1f6ef;border-radius:5px;padding:7px 9px;margin-top:6px}.work h3{font-size:9pt;margin:0 0 3px;color:#1d654e}.work p{font-size:9pt;line-height:1.38;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.homework{background:#fbf6e9}.homework h3{color:#8b6a27}
-        .entry-foot{border-top:1px dashed #c4cec4;margin-top:8px;padding-top:5px;display:flex;justify-content:space-between;gap:8px;font-size:7pt;color:#758078}.endnote{text-align:center;color:#7a887f;font-size:8pt;margin:16px 0 4px}
-        @media screen{body{max-width:210mm;margin:18px auto;padding:12px;background:#eef1eb}.page-head,.entry{background:#fff;box-shadow:0 2px 9px #1a3c3010}}
+
+      const logoUrl = new URL('./assets/ev-logo.png', window.location.href).href;
+      const filterParts = [];
+      if ($('#historySearch')?.value.trim()) filterParts.push(`Search: ${$('#historySearch').value.trim()}`);
+      if ($('#historyClassFilter')?.value) filterParts.push(`Class ${$('#historyClassFilter').value}`);
+      if ($('#historySubjectFilter')?.value) filterParts.push($('#historySubjectFilter').value);
+      if ($('#historyMonthFilter')?.value) filterParts.push($('#historyMonthFilter').value);
+      if ($('#historyPeriodFilter')?.value) filterParts.push($('#historyPeriodFilter').value);
+      const filterLabel = filterParts.length ? filterParts.join(' · ') : 'All available records';
+      const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EZEE VISION CHAMPUA – Digital Teaching Diary</title><style>
+        @page{size:A4 portrait;margin:11mm 12mm 13mm}
+        *{box-sizing:border-box}
+        html{background:#eef1eb}
+        body{margin:0;color:#23372f;background:#fff;font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        .page-head{position:relative;text-align:center;border:1.5px solid #245b43;border-radius:9px;padding:11px 14px 10px;margin:0 0 15px;background:linear-gradient(140deg,#f3f7ef,#fffdf5)}
+        .logo{display:block;width:48px;height:48px;object-fit:contain;margin:0 auto 5px}
+        .brand{color:#174833;font-size:14pt;font-weight:800;letter-spacing:1.5px}
+        .sub{color:#718075;font-size:7pt;letter-spacing:1.5px;margin-top:2px}
+        .title{color:#23372f;font-size:17pt;font-weight:800;letter-spacing:.5px;margin:9px 0 3px}
+        .summary{color:#5d6d63;font-size:8pt}
+        .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0 0;text-align:left}
+        .stat{border:1px solid #dce5d9;border-radius:6px;padding:6px 8px;background:#fff}
+        .stat b{display:block;color:#6c7d70;font-size:6.5pt;text-transform:uppercase;letter-spacing:.8px}
+        .stat strong{display:block;color:#245b43;font-size:12pt;margin-top:1px}
+        .scope{margin:7px 0 0;color:#69766d;font-size:7pt}
+        .day-section{margin:13px 0 12px}
+        .day-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 9px;margin:0 0 8px;border-left:3px solid #b88a2b;background:#f2f6ef;color:#245b43;font-size:10pt;break-after:avoid}
+        .day-heading small{color:#708074;font-size:7pt;font-weight:600}
+        .entry{border:1px solid #cbd7ca;border-radius:7px;padding:9px 10px;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid}
+        .entry-top{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e1e8df;padding-bottom:6px;margin-bottom:7px}
+        .entry-no{color:#9a762d;font-size:6.3pt;letter-spacing:1px;font-weight:800}
+        .entry h2{color:#1e4f3c;font-size:11pt;margin:2px 0 0}
+        .entry-date{text-align:right;color:#285c45;font-size:8pt;font-weight:700;white-space:nowrap}
+        .entry-date strong{display:block;color:#768278;font-size:7pt;margin-top:2px}
+        .entry-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-bottom:7px}
+        .entry-meta div{min-width:0}.entry-meta b{display:block;color:#7b887d;font-size:6.3pt;text-transform:uppercase;letter-spacing:.7px;margin-bottom:1px}
+        .entry-meta span{display:block;color:#34483d;font-size:8pt;overflow-wrap:anywhere}.entry-meta .wide{grid-column:1/-1}
+        .work{background:#f0f5ed;border-radius:5px;padding:6px 8px;margin-top:5px}
+        .work h3{font-size:8pt;color:#245b43;margin:0 0 3px}.work p{font-size:8pt;line-height:1.38;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+        .homework{background:#fbf6e8}.homework h3{color:#8b6824}
+        .endnote{text-align:center;color:#859087;font-size:6.8pt;margin:14px 0 0;padding-top:6px;border-top:1px solid #e1e8df}
+        @media screen{body{max-width:210mm;margin:18px auto;padding:12px;box-shadow:0 3px 18px rgba(20,40,25,.08)}.page-head,.entry{background:#fff}}
+        @media print{html,body{background:#fff}.page-head{margin-top:0}.endnote{break-inside:avoid}}
       </style></head><body>
-        <header class="page-head"><img class="logo" src="https://lessonplanportal.vercel.app/assets/ev-logo.png" alt="EV Logo"><div class="brand">EZEE VISION CHAMPUA</div><div class="sub">TEACHER WORKSPACE · ACADEMIC RECORDS</div><div class="title">DAILY TEACHING DIARY</div><div class="summary">Teacher: ${escapeHtml(user.email || '')} · ${rows.length} lesson record(s) · Generated: ${escapeHtml(generated)}</div></header>
-        ${cards}<footer class="endnote">This diary is generated automatically from the teacher's private lesson records.</footer>
+        <header class="page-head"><img class="logo" src="${escapeHtml(logoUrl)}" alt="EZEE VISION logo" onerror="this.style.display='none'"><div class="brand">EZEE VISION CHAMPUA</div><div class="sub">TEACHER WORKSPACE · PRIVATE ACADEMIC RECORDS</div><div class="title">DIGITAL TEACHING DIARY</div><div class="summary">Teacher: ${escapeHtml(user.email || '')} · Generated: ${escapeHtml(generated)}</div>
+          <div class="stats"><div class="stat"><b>Lesson entries</b><strong>${rows.length}</strong></div><div class="stat"><b>Teaching days</b><strong>${new Set(rows.map(recordDateKey).filter((key) => key !== 'undated')).size}</strong></div><div class="stat"><b>Classes covered</b><strong>${classes}</strong></div></div>
+          <p class="scope">Subjects: ${subjects} · Filter: ${escapeHtml(filterLabel)}</p>
+        </header>
+        ${daySections}<footer class="endnote">EZEE VISION CHAMPUA · Daily Teaching Diary · For the signed-in teacher's private academic records</footer>
       </body></html>`;
 
       if (window.AndroidBridge?.printHtml) {
-        window.AndroidBridge.printHtml('EZEE VISION CHAMPUA – Daily Teaching Diary', html);
-        toast('Opening Android A4 print preview. Choose Save as PDF or a printer.');
+        window.AndroidBridge.printHtml('EZEE VISION CHAMPUA – Digital Teaching Diary', html);
+        toast('Opening the A4 diary print preview. Choose Save as PDF or a printer.');
       } else {
-        if (!browserPrintWindow) { toast('Allow pop-ups to open the A4 print preview.'); return; }
-        browserPrintWindow.document.open(); browserPrintWindow.document.write(html); browserPrintWindow.document.close();
+        browserPrintWindow.document.open();
+        browserPrintWindow.document.write(html);
+        browserPrintWindow.document.close();
         browserPrintWindow.onload = () => browserPrintWindow.print();
       }
-    })();
+    })().catch((error) => {
+      browserPrintWindow?.close();
+      console.error(error);
+      toast(`Diary print failed: ${error.message || 'Please try again.'}`);
+    });
   }
-
   // Keep complete history on the screen even when there are more than 300 records.
   installHistoryInterceptors();
   addPeriodField();
@@ -532,8 +680,7 @@ import { firebaseConfig } from './firebase-config.js';
     currentUser = user || null;
     if (user) {
       loadAllRecords();
-      // Existing cloud module still renders its legacy list after a 300-row query;
-      // refresh the complete list once that first render has finished.
+      // A second sync catches a lesson saved while the auth state was resolving.
       setTimeout(() => loadAllRecords(), 1200);
     } else {
       allRecords = [];
@@ -546,5 +693,5 @@ import { firebaseConfig } from './firebase-config.js';
   ['#historyButton', '#teacherHistory'].forEach((selector) => {
     $(selector)?.addEventListener('click', () => setTimeout(() => loadAllRecords(), 1200));
   });
-  window.EVLessonTools = { loadAllRecords, exportCsv, printDiary };
+  window.EVLessonTools = { loadAllRecords, exportCsv, printDiary, renderHistory: renderAllHistory, refreshFromCloud: () => loadAllRecords(false) };
 })();

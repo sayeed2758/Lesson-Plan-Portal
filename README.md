@@ -1,24 +1,31 @@
-# EZEE VISION CHAMPUA – Phase 16
+# EZEE VISION CHAMPUA – Phase 18
 
-## Lesson Form 2.0
+## Digital Teaching Diary 2.0
 
-Phase 16 improves the lesson-entry workflow inside the existing lesson dialog. The home page, Phase 13 page layout, navigation, theme palette and Phase 15 button system are preserved.
+Phase 18 builds on the uploaded teacher portal without redesigning the home page, header, navigation, theme palette or lesson-entry flow.
 
 ### Included
-- Required Period 1 / Period 2 selection, fixing the missing form control referenced by the submit handler
-- Multi-topic checklist for chapters that have syllabus topics
-- Manual additional-topic entry, and manual entry when a chapter topic list is unavailable
-- Selected topics included in the generated class-group message and saved lesson record (`topics` array plus backwards-compatible `topic` string)
-- Clear topic selection count and improved mobile touch targets
-- Character counters for classwork and homework descriptions
-- More explicit final action label: Review Class Update
-- Responsive, accessible form-only styling; page and dashboard layout unchanged
+- Fixed topic checkboxes: explicit 20px custom controls, no inherited text-input padding/min-height/shadow, smooth checked state and clear keyboard focus
+- Date-wise grouped lesson history
+- Month and Period 1 / Period 2 filters, in addition to search, class and subject
+- Clear Filters action
+- Live diary summary: lesson entries, teaching days and classes covered
+- Improved A4 Digital Teaching Diary with brand header, summary totals, date grouping, multi-topic support and Period labels
+- Print preview uses the current diary filters; Android native print bridge is retained
+- Existing CSV import/export and private teacher-specific Firestore query are retained
+- Removed the old 300-record limit so the dashboard and history can load the signed-in teacher's complete record set
+- Existing Firestore documents and single-topic legacy records remain compatible
+
+### Root cause fixed
+The generic `.field input` rule was also applying to checkbox inputs inside `.topic-option`. It added large text-field minimum height, padding and box-shadow. Phase 18 resets all of these properties and uses a compact custom checkbox.
 
 ### Changed files
-- `index.html` – period field, multi-topic picker, counters, stylesheet link and action label
-- `script.js` – multi-topic selection, validation, message generation and record payload
-- `lesson-tools.js` – prevents the legacy native multi-select enhancer from overriding the Phase 16 accessible picker while retaining CSV import/export and A4 diary tools
-- `phase16-lesson-form.css` – scoped form styling
+- `index.html` – Phase 18 stylesheet and Digital Teaching Diary filter/summary markup
+- `phase16-lesson-form.css` – compact custom topic checkbox styling
+- `phase18-digital-diary.css` – new diary-only responsive styling
+- `lesson-tools.js` – full diary filters, summary, date grouping, CSV and A4 print refinements
+- `firebase-cloud.js` – complete teacher history query and diary rendering bridge
 - `README.md`, `VERSION.txt` – release notes
 
-Firebase configuration, Firestore rules, teacher authentication, history access rules, syllabus source data, Android wrapper and existing saved-record compatibility are retained. Existing records with a single `topic` string continue to display as before.
+### Testing note
+JavaScript syntax, HTML structure, CSS parsing, ZIP integrity and key project references are checked during packaging. Actual Firebase account behavior, Android print preview and visual rendering must be verified in the deployed app. Use a test teacher account for destructive actions such as delete/import tests.

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="phase15-interactions.css">
   <link rel="stylesheet" href="phase16-lesson-form.css">
   <link rel="stylesheet" href="phase17-motion.css">
+  <link rel="stylesheet" href="phase18-digital-diary.css">
 </head>
 <body data-theme="sage">
   <div class="scene-backdrop" aria-hidden="true">
@@ -273,16 +274,30 @@
     </div>
   </dialog>
 
-  <dialog class="history-dialog" id="historyDialog">
-    <div class="lesson-dialog-header"><div><p class="dialog-kicker">YOUR PRIVATE CLOUD RECORDS</p><h2>Lesson History</h2><p class="dialog-subtitle" id="historySubtitle">Saved lessons for this teacher account.</p></div><button class="close-button" data-close="historyDialog" aria-label="Close lesson history" type="button">×</button></div>
-    <div class="history-summary-row"><span class="history-count" id="historyCount">0 lessons</span><span class="history-count">Phase 5 · Dashboard</span></div>
-    <div class="history-toolbar history-filters">
-      <input id="historySearch" type="search" placeholder="Search chapter, topic, classwork…" aria-label="Search lesson history">
+  <dialog class="history-dialog" id="historyDialog" aria-labelledby="historyTitle">
+    <div class="lesson-dialog-header">
+      <div><p class="dialog-kicker">YOUR PRIVATE CLOUD RECORDS</p><h2 id="historyTitle">Digital Teaching Diary</h2><p class="dialog-subtitle" id="historySubtitle">Your lesson records, organised for quick review and A4 printing.</p></div>
+      <button class="close-button" data-close="historyDialog" aria-label="Close teaching diary" type="button">×</button>
+    </div>
+    <div class="history-summary-row"><span class="history-count" id="historyCount">0 lessons</span><span class="history-count ev-diary-private-label">PRIVATE TEACHER DIARY</span></div>
+    <section class="ev-diary-overview" id="evDiaryOverview" aria-label="Filtered diary summary" aria-live="polite">
+      <article class="ev-diary-stat"><span>Lesson entries</span><strong id="evDiaryLessonsStat">0</strong></article>
+      <article class="ev-diary-stat"><span>Teaching days</span><strong id="evDiaryDaysStat">0</strong></article>
+      <article class="ev-diary-stat"><span>Classes covered</span><strong id="evDiaryClassesStat">0</strong></article>
+    </section>
+    <div class="history-toolbar history-filters ev-diary-filters">
+      <input id="historySearch" type="search" placeholder="Search chapter, topic, classwork…" aria-label="Search teaching diary">
       <select id="historyClassFilter" aria-label="Filter by class"><option value="">All Classes</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select>
       <select id="historySubjectFilter" aria-label="Filter by subject"><option value="">All Subjects</option><option>Mathematics</option><option>Science</option><option>English Language</option><option>English Literature</option><option>Social Science</option></select>
+      <label class="ev-diary-filter-field"><span>Month</span><input id="historyMonthFilter" type="month" aria-label="Filter diary by month"></label>
+      <label class="ev-diary-filter-field"><span>Period</span><select id="historyPeriodFilter" aria-label="Filter by period"><option value="">All Periods</option><option value="Period 1">Period 1</option><option value="Period 2">Period 2</option></select></label>
     </div>
-    <div class="history-toolbar history-actions"><button class="secondary-action" id="historyRefresh" type="button">↻ Refresh</button><button class="primary-action" id="historyExportCsv" type="button">↓ Export CSV</button></div>
-    <div class="history-list" id="historyList"><div class="history-empty">Sign in to load your saved lesson history.</div></div>
+    <div class="history-toolbar history-actions ev-diary-actions">
+      <button class="secondary-action" id="historyClearFilters" type="button">Clear Filters</button>
+      <button class="secondary-action" id="historyRefresh" type="button">↻ Refresh</button>
+      <button class="primary-action" id="historyExportCsv" type="button">↓ Export CSV</button>
+    </div>
+    <div class="history-list ev-diary-record-list" id="historyList"><div class="history-empty">Sign in to load your saved teaching diary.</div></div>
   </dialog>
 
   <script src="script.js"></script>

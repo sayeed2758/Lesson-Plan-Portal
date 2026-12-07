@@ -1,0 +1,173 @@
+/* ======================================================================
+   EZEE VISION CHAMPUA — PHASE 18
+   Digital Teaching Diary 2.0
+   Scope: private lesson-history dialog, filters, grouped records and print.
+   Homepage, navigation, lesson form layout and theme palette are untouched.
+   ====================================================================== */
+
+.history-dialog {
+  width: min(760px, calc(100% - 22px));
+  max-height: min(92dvh, 900px);
+  display: flex;
+  flex-direction: column;
+}
+.history-dialog[open] { display: flex; }
+.history-dialog .lesson-dialog-header { flex: 0 0 auto; }
+.history-dialog .history-summary-row { flex: 0 0 auto; align-items: center; }
+.ev-diary-private-label {
+  color: var(--ds-brand) !important;
+  font-size: 9px !important;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.ev-diary-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 12px 20px 2px;
+}
+.ev-diary-stat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  border: 1px solid var(--ds-border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ds-surface-soft) 54%, var(--ds-surface-raised));
+}
+.ev-diary-stat span {
+  color: var(--ds-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+.ev-diary-stat strong {
+  color: var(--ds-brand-strong);
+  font-size: 21px;
+  line-height: 1.1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.ev-diary-filters {
+  grid-template-columns: minmax(0, 1.6fr) minmax(95px, .7fr) minmax(125px, 1fr);
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 9px;
+}
+.ev-diary-filters > input,
+.ev-diary-filters > select,
+.ev-diary-filter-field input,
+.ev-diary-filter-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid var(--ds-border);
+  border-radius: 11px;
+  padding: 8px 10px;
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+  font: 500 11px var(--ds-font);
+}
+.ev-diary-filter-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--ds-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+.ev-diary-filter-field span { white-space: nowrap; }
+.ev-diary-actions {
+  flex: 0 0 auto;
+  gap: 8px;
+  padding-top: 0;
+  padding-bottom: 10px;
+}
+.ev-diary-actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  font-size: 11px;
+}
+.ev-diary-record-list {
+  flex: 1 1 auto;
+  min-height: 120px;
+  max-height: none !important;
+  overscroll-behavior: contain;
+  padding-top: 3px;
+}
+.ev-diary-day-group { margin: 8px 0 14px; }
+.ev-diary-day-heading {
+  position: sticky;
+  top: -1px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--ds-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ds-surface) 94%, transparent);
+  color: var(--ds-brand-strong);
+  font-size: 11px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+.ev-diary-day-heading small {
+  color: var(--ds-text-muted);
+  font-size: 9px;
+  font-weight: 700;
+}
+.ev-diary-record-list .history-item {
+  margin-bottom: 8px;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(25, 40, 30, .035);
+}
+.ev-diary-record-list .history-item-top { align-items: center; }
+.ev-diary-record-list .history-meta { line-height: 1.55; }
+.ev-diary-period-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 21px;
+  margin-left: 5px;
+  padding: 2px 7px;
+  border: 1px solid var(--ds-border);
+  border-radius: 20px;
+  color: var(--ds-brand-strong);
+  background: var(--ds-surface-soft);
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ev-diary-record-list .history-detail { overflow-wrap: anywhere; }
+.ev-diary-record-list .history-item-actions button { min-height: 35px; }
+.ev-diary-empty-note { margin: 0; }
+
+@media (max-width: 600px) {
+  .history-dialog { width: calc(100% - 12px); max-height: calc(100dvh - 14px); border-radius: 20px; }
+  .ev-diary-overview { gap: 6px; padding: 10px 13px 1px; }
+  .ev-diary-stat { padding: 9px 9px; border-radius: 11px; }
+  .ev-diary-stat span { font-size: 9px; }
+  .ev-diary-stat strong { font-size: 18px; }
+  .ev-diary-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 10px 13px 8px; }
+  .ev-diary-filters > input { grid-column: 1 / -1; }
+  .ev-diary-filter-field { grid-template-columns: 1fr; gap: 3px; }
+  .ev-diary-filter-field span { padding-left: 2px; }
+  .ev-diary-actions { padding: 0 13px 9px; gap: 6px; }
+  .ev-diary-actions button { flex-basis: 30%; padding-inline: 6px; font-size: 10px; }
+  .ev-diary-record-list { padding: 2px 13px 16px; }
+  .ev-diary-record-list .history-item-top { flex-direction: row; align-items: flex-start; }
+  .ev-diary-record-list .history-item time { white-space: normal; text-align: right; }
+}
+@media (max-width: 370px) {
+  .ev-diary-actions { flex-wrap: wrap; }
+  .ev-diary-actions button { flex: 1 1 44%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-diary-record-list .history-item { scroll-behavior: auto; }
+}

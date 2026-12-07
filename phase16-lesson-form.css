@@ -1,4 +1,5 @@
-/* Phase 16 — lesson form 2.0. Scoped to the lesson dialog; page layout is unchanged. */
+/* Phase 16/18 — lesson form topic picker. Explicitly reset generic .field input
+   sizing so Android WebView never stretches a checkbox into a tall input box. */
 .lesson-dialog .topic-field > span:first-child {
   display: block;
   margin-bottom: 2px;
@@ -13,30 +14,63 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 10px 12px;
+  gap: 11px;
+  min-height: 52px;
+  padding: 11px 13px;
   border: 1px solid var(--ds-border);
   border-radius: 13px;
   background: var(--ds-surface-raised);
   color: var(--ds-text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
   cursor: pointer;
-  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .18s ease;
+}
+.lesson-dialog .topic-option:active {
+  transform: scale(.996);
 }
 .lesson-dialog .topic-option:has(input:checked) {
   border-color: var(--ds-brand);
-  background: color-mix(in srgb, var(--ds-brand-soft) 80%, var(--ds-surface-raised));
-  box-shadow: 0 0 0 2px var(--ds-focus);
+  background: color-mix(in srgb, var(--ds-brand-soft) 74%, var(--ds-surface-raised));
+  color: var(--ds-brand-strong);
 }
 .lesson-dialog .topic-option input {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  margin: 0;
-  accent-color: var(--ds-brand);
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  box-sizing: border-box !important;
+  position: relative;
+  display: inline-grid !important;
+  place-items: center;
+  width: 20px !important;
+  min-width: 20px !important;
+  max-width: 20px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  flex: 0 0 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1.5px solid var(--ds-border-strong) !important;
+  border-radius: 6px !important;
+  background: var(--ds-surface-raised) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.lesson-dialog .topic-option input:checked {
+  border-color: var(--ds-brand) !important;
+  background-color: var(--ds-brand) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.2 3.1 3.1L13 4.7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 14px 14px !important;
+}
+.lesson-dialog .topic-option input:focus-visible {
+  outline: 2px solid var(--ds-focus) !important;
+  outline-offset: 3px !important;
 }
 .lesson-dialog .topic-option span {
   min-width: 0;
@@ -59,7 +93,7 @@
 }
 .lesson-dialog .topic-selection-summary {
   display: block;
-  margin-top: 2px;
+  margin-top: 3px;
   color: var(--ds-brand);
   font-size: 11px;
   font-weight: 700;
@@ -84,9 +118,8 @@
 .lesson-dialog .send-action {
   min-width: 190px;
 }
-.lesson-dialog .send-action:focus-visible,
-.lesson-dialog .topic-option:focus-within {
-  outline: 3px solid var(--ds-focus);
+.lesson-dialog .send-action:focus-visible {
+  outline: 2px solid var(--ds-focus);
   outline-offset: 2px;
 }
 @media (max-width: 560px) {
@@ -95,7 +128,7 @@
     gap: 8px;
   }
   .lesson-dialog .topic-option {
-    min-height: 46px;
+    min-height: 52px;
   }
   .lesson-dialog .field-meta {
     flex-direction: column;
@@ -106,5 +139,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lesson-dialog .topic-option { transition: none; }
+  .lesson-dialog .topic-option,
+  .lesson-dialog .topic-option input { transition: none !important; }
 }

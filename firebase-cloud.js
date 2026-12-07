@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, addDoc, getDocs, query, where, limit, serverTimestamp, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -239,12 +239,13 @@ async function loadHistory(showLoading = true) {
   if (historySubtitle) historySubtitle.textContent = `Saved by ${currentUser.email || 'this teacher'} · Private to your account`;
   if (showLoading && historyList) historyList.innerHTML = '<div class="history-empty">Loading your lesson history…</div>';
   try {
-    const ownLessons = query(collection(db, 'lessons'), where('teacherUid', '==', currentUser.uid), limit(300));
+    const ownLessons = query(collection(db, 'lessons'), where('teacherUid', '==', currentUser.uid));
     const snapshot = await getDocs(ownLessons);
     records = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
     records.sort((a, b) => String(b.createdAtClient || '').localeCompare(String(a.createdAtClient || '')));
     updateDashboardMetrics();
-    renderHistory();
+    if (window.EVLessonTools?.refreshFromCloud) await window.EVLessonTools.refreshFromCloud();
+    else renderHistory();
   } catch (error) {
     if (historyList) historyList.innerHTML = `<div class="history-empty">Could not load history: ${escapeHtml(errorMessage(error))}<br><br>Check the Firestore rules and internet connection.</div>`;
   }
