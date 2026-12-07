@@ -1,0 +1,110 @@
+/* Phase 16 — lesson form 2.0. Scoped to the lesson dialog; page layout is unchanged. */
+.lesson-dialog .topic-field > span:first-child {
+  display: block;
+  margin-bottom: 2px;
+}
+.lesson-dialog .topic-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+.lesson-dialog .topic-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: 13px;
+  background: var(--ds-surface-raised);
+  color: var(--ds-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.lesson-dialog .topic-option:has(input:checked) {
+  border-color: var(--ds-brand);
+  background: color-mix(in srgb, var(--ds-brand-soft) 80%, var(--ds-surface-raised));
+  box-shadow: 0 0 0 2px var(--ds-focus);
+}
+.lesson-dialog .topic-option input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+  accent-color: var(--ds-brand);
+}
+.lesson-dialog .topic-option span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lesson-dialog .topic-option-other {
+  border-style: dashed;
+  color: var(--ds-brand);
+}
+.lesson-dialog .topic-picker-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 13px 14px;
+  border: 1px dashed var(--ds-border-strong);
+  border-radius: 13px;
+  background: var(--ds-surface-soft);
+  color: var(--ds-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lesson-dialog .topic-selection-summary {
+  display: block;
+  margin-top: 2px;
+  color: var(--ds-brand);
+  font-size: 11px;
+  font-weight: 700;
+}
+.lesson-dialog .field-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ds-text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.lesson-dialog .field-meta span:last-child {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lesson-dialog .field-meta .is-ready {
+  color: var(--ds-success, var(--ds-brand));
+}
+.lesson-dialog .send-action {
+  min-width: 190px;
+}
+.lesson-dialog .send-action:focus-visible,
+.lesson-dialog .topic-option:focus-within {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .lesson-dialog .topic-picker {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .lesson-dialog .topic-option {
+    min-height: 46px;
+  }
+  .lesson-dialog .field-meta {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .lesson-dialog .send-action {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-dialog .topic-option { transition: none; }
+}

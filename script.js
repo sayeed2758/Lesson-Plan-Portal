@@ -3376,6 +3376,7 @@
   const lessonForm = $('#lessonPlanForm');
   const planClass = $('#planClass');
   const planDate = $('#planDate');
+  const planPeriod = $('#planPeriod');
   const planSubject = $('#planSubject');
   const planBookPart = $('#planBookPart');
   const planChapter = $('#planChapter');
@@ -3386,6 +3387,8 @@
   const otherLessonTypeWrap = $('#otherLessonTypeWrap');
   const otherLessonType = $('#otherLessonType');
   const planTopic = $('#planTopic');
+  const topicPicker = $('#topicPicker');
+  const topicSelectionSummary = $('#topicSelectionSummary');
   const topicHint = $('#topicHint');
   const manualTopicWrap = $('#manualTopicWrap');
   const manualTopic = $('#manualTopic');
@@ -3395,6 +3398,8 @@
   const whatsappMessage = $('#whatsappMessage');
   const classworkDescription = $('#classworkDescription');
   const homeworkDescription = $('#homeworkDescription');
+  const classworkCounter = $('#classworkCounter');
+  const homeworkCounter = $('#homeworkCounter');
   const starterElements = {
     classwork: { preview: $('#classworkSuggestionPreview'), count: $('#classworkSuggestionCount'), next: $('#classworkNext'), use: $('#classworkUse'), field: classworkDescription },
     homework: { preview: $('#homeworkSuggestionPreview'), count: $('#homeworkSuggestionCount'), next: $('#homeworkNext'), use: $('#homeworkUse'), field: homeworkDescription }
@@ -3604,7 +3609,9 @@
     if (chapterIndex === '') {
       planTopic.innerHTML = '<option value="">Select chapter first</option>';
       planTopic.disabled = true;
-      topicHint.textContent = 'Select a chapter to load its topic list.';
+      if (topicPicker) topicPicker.innerHTML = '<p class="topic-picker-empty">Select a chapter to load its topics.</p>';
+      if (topicSelectionSummary) topicSelectionSummary.textContent = 'No topics selected';
+      if (topicHint) topicHint.textContent = 'Select a chapter to load its topic list.';
       setManualField(manualTopicWrap, manualTopic, false);
       return;
     }
@@ -3614,20 +3621,51 @@
     const topics = Array.isArray(selectedChapter?.topics) ? selectedChapter.topics : [];
 
     planTopic.innerHTML = '';
+    if (topicPicker) topicPicker.innerHTML = '';
     if (topics.length) {
-      planTopic.add(new Option('Select topic', ''));
-      topics.forEach((topic, index) => planTopic.add(new Option(topic, `topic_${index}`)));
+      planTopic.add(new Option('Select topics', ''));
+      topics.forEach((topic, index) => {
+        planTopic.add(new Option(topic, `topic_${index}`));
+        if (topicPicker) {
+          const label = document.createElement('label');
+          label.className = 'topic-option';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.name = 'topicChoice';
+          checkbox.value = `topic_${index}`;
+          checkbox.setAttribute('aria-label', topic);
+          const text = document.createElement('span');
+          text.textContent = topic;
+          label.append(checkbox, text);
+          topicPicker.append(label);
+        }
+      });
       planTopic.add(new Option('Other — enter topic manually', '__manual__'));
+      if (topicPicker) {
+        const otherLabel = document.createElement('label');
+        otherLabel.className = 'topic-option topic-option-other';
+        const otherCheckbox = document.createElement('input');
+        otherCheckbox.type = 'checkbox';
+        otherCheckbox.name = 'topicChoice';
+        otherCheckbox.value = '__manual__';
+        otherCheckbox.setAttribute('aria-label', 'Add another topic manually');
+        const otherText = document.createElement('span');
+        otherText.textContent = '＋ Add another topic';
+        otherLabel.append(otherCheckbox, otherText);
+        topicPicker.append(otherLabel);
+      }
       planTopic.disabled = false;
-      topicHint.textContent = 'Select a topic from the selected chapter, or enter a different topic manually.';
+      if (topicHint) topicHint.textContent = 'Select every topic covered in this period. You can choose more than one.';
       setManualField(manualTopicWrap, manualTopic, false);
     } else {
-      planTopic.add(new Option('Topic list not added — enter manually', '__manual__'));
+      planTopic.add(new Option('Enter topic manually', '__manual__'));
       planTopic.value = '__manual__';
       planTopic.disabled = false;
-      topicHint.textContent = 'Your topic list has not been added yet. Enter the topic in the field below.';
+      if (topicPicker) topicPicker.innerHTML = '<p class="topic-picker-empty">A topic list is not available for this chapter. Enter the topic below.</p>';
+      if (topicHint) topicHint.textContent = 'The topic list is not available yet. Manual topic entry is enabled.';
       setManualField(manualTopicWrap, manualTopic, true);
     }
+    if (topicSelectionSummary) topicSelectionSummary.textContent = topics.length ? 'No topics selected' : 'Manual topic required';
   }
 
   function updateChapterOptions() {
@@ -3637,6 +3675,9 @@
     setManualField(manualChapterWrap, manualChapter, false);
     planTopic.innerHTML = '<option value="">Select chapter first</option>';
     planTopic.disabled = true;
+    if (topicPicker) topicPicker.innerHTML = '<p class="topic-picker-empty">Select a chapter to load its topics.</p>';
+    if (topicSelectionSummary) topicSelectionSummary.textContent = 'No topics selected';
+    if (topicHint) topicHint.textContent = 'Select a chapter to load its topic list.';
     setManualField(manualTopicWrap, manualTopic, false);
     if (!hasContext) {
       planChapter.add(new Option('Select class and subject first', ''));
@@ -3670,15 +3711,45 @@
     setManualField(otherLessonTypeWrap, otherLessonType, showOther);
   }
 
-  function getCurrentTopicForStarter() {
-    if (!planTopic?.value) return 'today’s topic';
-    if (planTopic.value === '__manual__') return manualTopic?.value.trim() || 'today’s topic';
-    if (!String(planTopic.value).startsWith('topic_')) return 'today’s topic';
+  function getSelectedTopicValues() {
+    const checked = topicPicker ? Array.from(topicPicker.querySelectorAll('input[name="topicChoice"]:checked')).map((input) => input.value) : [];
+    if (checked.length) return checked;
+    if (planTopic?.value === '__manual__' && manualTopic?.value.trim()) return ['__manual__'];
+    if (!topicPicker && planTopic?.value) return [planTopic.value];
+    return [];
+  }
+
+  function getSelectedTopicNames() {
     const chapters = getSyllabusChapters();
     const chapterIndex = Number(String(planChapter?.value || '').replace('chapter_', ''));
-    const topics = chapters[chapterIndex]?.topics || [];
-    const topicIndex = Number(String(planTopic.value).replace('topic_', ''));
-    return topics[topicIndex] || 'today’s topic';
+    const topicList = chapters[chapterIndex]?.topics || [];
+    return getSelectedTopicValues().map((value) => {
+      if (value === '__manual__') return manualTopic?.value.trim() || '';
+      if (String(value).startsWith('topic_')) {
+        const topicIndex = Number(String(value).replace('topic_', ''));
+        return topicList[topicIndex] || '';
+      }
+      return '';
+    }).filter(Boolean);
+  }
+
+  function syncTopicPicker() {
+    const values = getSelectedTopicValues();
+    const hasManual = values.includes('__manual__');
+    const autoManual = planTopic?.value === '__manual__' && !topicPicker?.querySelector('input[name="topicChoice"]');
+    setManualField(manualTopicWrap, manualTopic, hasManual || autoManual);
+    if (planTopic) planTopic.value = values.find((value) => value !== '__manual__') || (hasManual || autoManual ? '__manual__' : '');
+    const names = getSelectedTopicNames();
+    if (topicSelectionSummary) {
+      topicSelectionSummary.textContent = names.length ? `${names.length} topic${names.length === 1 ? '' : 's'} selected` : 'Select at least one topic';
+    }
+    if (topicPicker) topicPicker.classList.toggle('has-selection', names.length > 0);
+    renderQuickStarter('classwork');
+    renderQuickStarter('homework');
+  }
+
+  function getCurrentTopicForStarter() {
+    return getSelectedTopicNames().join(', ') || manualTopic?.value.trim() || 'today’s topic';
   }
 
   function getClassworkStarters() {
@@ -3831,20 +3902,15 @@
   }
 
   function makeLessonMessage() {
-    const period = $('#planPeriod')?.value?.trim() || '';
+    const period = planPeriod?.value?.trim() || '';
     const subject = planSubject.value.trim();
     const chapter = planChapter.value === '__manual__' ? manualChapter.value.trim() : (() => {
       const chapters = getSyllabusChapters();
       const index = Number(String(planChapter.value).replace('chapter_', ''));
       return chapters[index]?.name || getSelectedText(planChapter);
     })();
-    const topic = planTopic.value === '__manual__' ? manualTopic.value.trim() : (() => {
-      const chapters = getSyllabusChapters();
-      const chapterIndex = Number(String(planChapter.value).replace('chapter_', ''));
-      const topics = chapters[chapterIndex]?.topics || [];
-      const topicIndex = Number(String(planTopic.value).replace('topic_', ''));
-      return topics[topicIndex] || getSelectedText(planTopic);
-    })();
+    const topics = getSelectedTopicNames();
+    const topic = topics.join(', ');
     const chapterMatch = chapter.match(/^\s*(?:Chapter\s*)?(\d+)\s*[:.)–—-]\s*(.+)$/i);
     const chapterLine = chapterMatch
       ? ` *Chapter ${chapterMatch[1]}:* ${chapterMatch[2].trim()}`
@@ -4023,6 +4089,17 @@
   });
 
   classCards.forEach((card) => card.addEventListener('click', () => openLessonPlan(card.dataset.class)));
+  function updateCharacterCounter(field, counter) {
+    if (!field || !counter) return;
+    const count = field.value.length;
+    counter.textContent = `${count} character${count === 1 ? '' : 's'}`;
+    counter.classList.toggle('is-ready', count >= 3);
+  }
+  classworkDescription?.addEventListener('input', () => updateCharacterCounter(classworkDescription, classworkCounter));
+  homeworkDescription?.addEventListener('input', () => updateCharacterCounter(homeworkDescription, homeworkCounter));
+  updateCharacterCounter(classworkDescription, classworkCounter);
+  updateCharacterCounter(homeworkDescription, homeworkCounter);
+
   planClass?.addEventListener('change', () => { updateBookPartOptions(); updateChapterOptions(); });
   planSubject?.addEventListener('change', () => { updateBookPartOptions(); updateChapterOptions(); });
   planBookPart?.addEventListener('change', updateChapterOptions);
@@ -4031,12 +4108,17 @@
     setManualField(manualChapterWrap, manualChapter, manual);
     updateTopicOptions(manual ? '__manual__' : planChapter.value.replace('chapter_', ''));
   });
-  planTopic?.addEventListener('change', () => {
-    setManualField(manualTopicWrap, manualTopic, planTopic.value === '__manual__');
+  topicPicker?.addEventListener('change', (event) => {
+    if (event.target.matches('input[name="topicChoice"]')) syncTopicPicker();
+  });
+  manualTopic?.addEventListener('input', () => {
+    if (topicSelectionSummary && getSelectedTopicValues().includes('__manual__')) {
+      const names = getSelectedTopicNames();
+      topicSelectionSummary.textContent = names.length ? `${names.length} topic${names.length === 1 ? '' : 's'} selected` : 'Enter the additional topic';
+    }
     renderQuickStarter('classwork');
     renderQuickStarter('homework');
   });
-  manualTopic?.addEventListener('input', () => { renderQuickStarter('classwork'); renderQuickStarter('homework'); });
   lessonType?.addEventListener('change', () => {
     updateLessonTypeField();
     starterIndexes.classwork = 0;
@@ -4061,6 +4143,9 @@
       updateBookPartOptions();
       updateChapterOptions();
       updateLessonTypeField();
+      syncTopicPicker();
+      updateCharacterCounter(classworkDescription, classworkCounter);
+      updateCharacterCounter(homeworkDescription, homeworkCounter);
     }, 0);
   });
 
@@ -4072,11 +4157,18 @@
       showToast('Please select the classwork completion status.');
       return;
     }
-    const periodField = $('#planPeriod');
-    const period = periodField?.value?.trim() || '';
+    const period = planPeriod?.value?.trim() || '';
     if (!period) {
       showToast('Please select Period 1 or Period 2.');
-      periodField?.focus();
+      planPeriod?.focus();
+      return;
+    }
+    const topics = getSelectedTopicNames();
+    if (!topics.length) {
+      showToast('Please select at least one topic covered in this period.');
+      const firstTopicChoice = topicPicker?.querySelector('input[name="topicChoice"]');
+      if (firstTopicChoice) firstTopicChoice.focus();
+      else manualTopic?.focus();
       return;
     }
     const message = makeLessonMessage();
@@ -4087,7 +4179,8 @@
       subject: planSubject.value,
       bookPart: getSelectedText(planBookPart),
       chapter: planChapter.value === '__manual__' ? manualChapter.value.trim() : getSelectedText(planChapter),
-      topic: planTopic.value === '__manual__' ? manualTopic.value.trim() : getSelectedText(planTopic),
+      topics,
+      topic: topics.join(', '),
       lessonType: lessonType.value === 'other' ? otherLessonType.value.trim() : lessonType.value,
       classworkStatus: selectedClassworkStatus(),
       classwork: $('#classworkDescription').value.trim(),
@@ -4109,6 +4202,7 @@
   });
 
   resetQuickStarters();
+  syncTopicPicker();
 
   // Premium scroll reveals. Content stays visible by default; enhancement is only enabled
   // when IntersectionObserver exists and the visitor has not requested reduced motion.

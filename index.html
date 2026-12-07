@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="design-system.css">
   <link rel="stylesheet" href="phase15-interactions.css">
+  <link rel="stylesheet" href="phase16-lesson-form.css">
 </head>
 <body data-theme="sage">
   <div class="scene-backdrop" aria-hidden="true">
@@ -186,6 +187,7 @@
       <div class="form-grid">
         <label class="field"><span>Class <b>*</b></span><select id="planClass" name="class" required><option value="">Select class</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
         <label class="field"><span>Date <b>*</b></span><input id="planDate" name="date" type="text" readonly required></label>
+        <label class="field"><span>Period <b>*</b></span><select id="planPeriod" name="period" required><option value="">Select period</option><option value="Period 1">Period 1</option><option value="Period 2">Period 2</option></select><small class="field-hint">Choose the class period for today's record.</small></label>
         <label class="field"><span>Subject <b>*</b></span><select id="planSubject" name="subject" required><option value="">Select subject</option><option>Mathematics</option><option>Science</option><option>English Language</option><option>English Literature</option><option>Social Science</option></select></label>
         <label class="field"><span>Book / Unit / Part <b>*</b></span><select id="planBookPart" name="bookPart" required disabled><option value="">Select class and subject first</option></select></label>
         <label class="field field-full"><span>Chapter <b>*</b></span><select id="planChapter" name="chapter" required disabled><option value="">Select class and subject first</option></select><small id="chapterHint" class="field-hint">Select a class and subject to load the matching book, chapters and topics. English Language supports manual chapter and topic entry.</small></label>
@@ -196,13 +198,13 @@
       <div class="form-grid">
         <label class="field"><span>Lesson Type <b>*</b></span><select id="lessonType" name="lessonType" required><option value="">Select lesson type</option><option>New Topic</option><option>Revision</option><option>Previous Topic Continued</option><option>Doubt Clearing</option><option>Practice / Written Work</option><option>Test / Assessment</option><option value="other">Other</option></select></label>
         <label class="field" id="otherLessonTypeWrap" hidden><span>Specify Lesson Type <b>*</b></span><input id="otherLessonType" type="text" placeholder="Enter lesson type" disabled></label>
-        <label class="field field-full"><span>Topic <b>*</b></span><select id="planTopic" name="topic" required disabled><option value="">Select chapter first</option></select><small id="topicHint" class="field-hint">Topic options will load from the selected chapter.</small></label>
-        <label class="field field-full" id="manualTopicWrap" hidden><span>Enter Topic <b>*</b></span><input id="manualTopic" type="text" placeholder="Write the topic taught" disabled></label>
+        <div class="field field-full topic-field"><span>Topics Covered <b>*</b></span><div class="topic-picker" id="topicPicker" role="group" aria-label="Choose one or more topics"><p class="topic-picker-empty">Select a chapter to load its topics.</p></div><small id="topicHint" class="field-hint">Choose one or more topics covered in this period.</small><small class="topic-selection-summary" id="topicSelectionSummary" aria-live="polite">No topics selected</small><select id="planTopic" name="topic" class="topic-source-select" tabindex="-1" aria-hidden="true" hidden><option value="">Select chapter first</option></select></div>
+        <label class="field field-full" id="manualTopicWrap" hidden><span>Enter Another Topic <b>*</b></span><input id="manualTopic" type="text" placeholder="Write the additional topic taught" disabled></label>
       </div>
 
       <div class="form-section-heading"><span>03</span><div><strong>Classwork</strong><small>Record completion and teaching details</small></div></div>
       <fieldset class="status-field"><legend>Classwork Status <b>*</b></legend><label class="status-choice"><input type="radio" name="classworkStatus" value="Completed" required><span class="status-dot"></span><span><strong>Completed</strong><small>Today's planned work is complete</small></span></label><label class="status-choice"><input type="radio" name="classworkStatus" value="Partially Completed" required><span class="status-dot partial"></span><span><strong>Partially Completed</strong><small>Some portion will continue later</small></span></label></fieldset>
-      <label class="field field-full"><span>Classwork Description <b>*</b></span><textarea id="classworkDescription" name="classwork" rows="4" minlength="3" required placeholder="Clearly describe what was taught, explained, solved or practised in class..."></textarea></label>
+      <label class="field field-full"><span>Classwork Description <b>*</b></span><textarea id="classworkDescription" name="classwork" rows="4" minlength="3" required placeholder="Clearly describe what was taught, explained, solved or practised in class..."></textarea><small class="field-meta"><span>Keep the entry clear and useful for future reference.</span><span id="classworkCounter">0 characters</span></small></label>
       <div class="quick-starter" data-starter="classwork" aria-live="polite">
         <div class="quick-starter-heading"><span>✨ Classwork Quick Starter</span><small id="classworkSuggestionCount">1 / 5</small></div>
         <p class="quick-starter-preview" id="classworkSuggestionPreview">Today I introduced the selected topic and explained its key concepts with examples.</p>
@@ -210,14 +212,14 @@
       </div>
 
       <div class="form-section-heading"><span>04</span><div><strong>Homework</strong><small>Homework is mandatory for submission</small></div></div>
-      <label class="field field-full"><span>Homework Description <b>*</b></span><textarea id="homeworkDescription" name="homework" rows="4" minlength="3" required placeholder="Write complete homework details: exercise, questions, pages, writing task or preparation..."></textarea></label>
+      <label class="field field-full"><span>Homework Description <b>*</b></span><textarea id="homeworkDescription" name="homework" rows="4" minlength="3" required placeholder="Write complete homework details: exercise, questions, pages, writing task or preparation..."></textarea><small class="field-meta"><span>Include exercise, questions, pages or preparation work.</span><span id="homeworkCounter">0 characters</span></small></label>
       <div class="quick-starter" data-starter="homework" aria-live="polite">
         <div class="quick-starter-heading"><span>📝 Homework Quick Starter</span><small id="homeworkSuggestionCount">1 / 5</small></div>
         <p class="quick-starter-preview" id="homeworkSuggestionPreview">Today I assigned a worksheet on the selected topic for practice.</p>
         <div class="quick-starter-actions"><button class="starter-next" id="homeworkNext" type="button">Change suggestion ↻</button><button class="starter-use" id="homeworkUse" type="button">Use suggestion</button></div>
       </div>
       <p class="required-note"><b>*</b> All fields are compulsory. The plan cannot be submitted without classwork and homework details.</p>
-      <div class="form-actions"><button class="secondary-action" type="reset">Reset Form</button><button class="primary-action send-action" type="submit">Send Now <span>➜</span></button></div>
+      <div class="form-actions"><button class="secondary-action" type="reset">Reset Form</button><button class="primary-action send-action" type="submit">Review Class Update <span>➜</span></button></div>
     </form>
   </dialog>
 

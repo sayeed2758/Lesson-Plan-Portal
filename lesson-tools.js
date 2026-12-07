@@ -59,7 +59,10 @@ import { firebaseConfig } from './firebase-config.js';
   // -----------------------------------------------------------------------
   function setupMultiTopic() {
     const select = $('#planTopic');
-    if (!select) return;
+    // Phase 16 owns the accessible checkbox topic picker and includes the
+    // complete topics array in the lesson-created event. Do not re-enable the
+    // legacy native multi-select enhancer when that picker is present.
+    if (!select || $('#topicPicker')) return;
 
     const hint = $('#topicHint');
     if (hint && !$('#evMultiTopicHint')) {
