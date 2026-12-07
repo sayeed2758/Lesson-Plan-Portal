@@ -47,7 +47,11 @@ function setCloudStatus(user) {
   if (statusTitle) statusTitle.textContent = user ? (user.displayName || user.email || 'Teacher Account') : 'Teacher Cloud Workspace';
   if (statusText) statusText.textContent = user ? 'Signed in · Your lesson records sync to Firebase.' : 'Sign in to save lessons and view history across devices.';
   if (signInButton) signInButton.textContent = user ? 'My Account' : 'Teacher Sign In';
-  if (historyButton) historyButton.disabled = !user;
+  if (historyButton) {
+    historyButton.disabled = !user;
+    const historyHint = historyButton.querySelector('small');
+    if (historyHint) historyHint.textContent = user ? 'Open your saved lesson records' : 'Sign in to view saved records';
+  }
   if (signOutButton) signOutButton.hidden = !user;
   if (authSubmit) authSubmit.textContent = createMode ? 'Create Account' : 'Sign In';
   if (authForm) authForm.hidden = !!user;
