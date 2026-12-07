@@ -3929,6 +3929,7 @@
 
   $('#soundOpen')?.addEventListener('click', () => openDialog(soundDialog));
   $('#themeOpen')?.addEventListener('click', () => openDialog(themeDialog));
+  $('#pageRefresh')?.addEventListener('click', () => window.location.reload());
 
   soundToggle?.addEventListener('click', async () => {
     soundEnabled = !soundEnabled;
@@ -4096,7 +4097,7 @@
   document.addEventListener('click', (event) => {
     const control = event.target.closest('button, a');
     if (!control || !soundEnabled) return;
-    if (control.matches('[data-preview-pack], [data-select-pack], #soundToggle, #copyMessage, #shareMessage')) return;
+    if (control.matches('[data-preview-pack], [data-select-pack], #soundToggle, #copyMessage, #shareMessage, #pageRefresh')) return;
     if (control.disabled || control.getAttribute('aria-disabled') === 'true') return;
     playPack(activePack);
   }, true);
