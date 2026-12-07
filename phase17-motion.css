@@ -1,0 +1,171 @@
+/* ======================================================================
+   EZEE VISION CHAMPUA — PHASE 17
+   Motion Graphics & Animation Polish
+   Scope: motion only. Layout, theme colours, typography, content, forms,
+          buttons and application behaviour remain unchanged.
+   ====================================================================== */
+
+:root {
+  --ev-motion-duration-short: 180ms;
+  --ev-motion-duration-medium: 520ms;
+  --ev-motion-duration-long: 820ms;
+  --ev-motion-ease: cubic-bezier(.2, .72, .25, 1);
+}
+
+/* A calmer first-visit reveal: smaller travel, no blur and a short stagger. */
+.motion-enhanced [data-motion-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 13px, 0) scale(.996);
+  filter: none;
+  transition:
+    opacity 520ms ease,
+    transform 620ms var(--ev-motion-ease);
+}
+.motion-enhanced [data-motion-reveal].motion-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: none;
+}
+.motion-enhanced #classGrid.motion-visible .class-card {
+  animation: ev-card-arrive 500ms var(--ev-motion-ease) both;
+}
+.motion-enhanced #classGrid.motion-visible .class-card:nth-child(2) { animation-delay: 55ms; }
+.motion-enhanced #classGrid.motion-visible .class-card:nth-child(3) { animation-delay: 110ms; }
+.motion-enhanced #classGrid.motion-visible .class-card:nth-child(4) { animation-delay: 165ms; }
+.motion-enhanced #classGrid.motion-visible .class-card:nth-child(5) { animation-delay: 220ms; }
+@keyframes ev-card-arrive {
+  from { opacity: .45; transform: translate3d(0, 13px, 0) scale(.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* The hero emblem breathes gently instead of bobbing noticeably. */
+body .hero-section > .brand-logo {
+  animation: ev-logo-float 7.5s ease-in-out infinite !important;
+}
+body .hero-section > .logo-aura {
+  animation: ev-aura-breathe 8.5s ease-in-out infinite !important;
+}
+@keyframes ev-logo-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -3px, 0) scale(1.006); }
+}
+@keyframes ev-aura-breathe {
+  0%, 100% { opacity: .54; filter: blur(6px); }
+  50% { opacity: .78; filter: blur(4px); }
+}
+
+/* Orbital classroom symbols move slowly and remain behind all content. */
+.motion-stage-glow { animation-duration: 10s !important; }
+.ring-one { animation-duration: 26s !important; }
+.ring-two { animation-duration: 34s !important; }
+.orbit-book { animation-duration: 42s !important; }
+.orbit-cap { animation-duration: 54s !important; }
+.orbit-atom { animation-duration: 66s !important; }
+.orbit-pencil { animation-duration: 38s !important; }
+.orbit-book .motion-chip { animation-duration: 42s !important; }
+.orbit-cap .motion-chip { animation-duration: 54s !important; }
+.orbit-atom .motion-chip { animation-duration: 66s !important; }
+.orbit-pencil .motion-chip { animation-duration: 38s !important; }
+.motion-particle { animation-duration: 8.5s !important; }
+
+/* The large theme backdrops retain their visual identity, with slower drift. */
+.scene-backdrop .motion-shape.shape-one { animation-duration: 34s !important; }
+.scene-backdrop .motion-shape.shape-two { animation-duration: 40s !important; }
+.scene-backdrop .motion-shape.shape-three { animation-duration: 44s !important; }
+.scene-backdrop .motion-shape.shape-four { animation-duration: 48s !important; }
+
+/* Page-wide book, cap, pencil and atom motifs use restrained movement. */
+.learning-motifs .motif-book { animation: ev-book-drift 34s ease-in-out infinite !important; }
+.learning-motifs .motif-cap { animation: ev-cap-drift 39s ease-in-out infinite !important; }
+.learning-motifs .motif-pencil { animation: ev-pencil-drift 36s ease-in-out infinite !important; }
+.learning-motifs .motif-atom { animation: ev-atom-drift 44s ease-in-out infinite !important; }
+.learning-motifs::before { animation-duration: 82s !important; }
+.learning-motifs::after { animation-duration: 100s !important; }
+@keyframes ev-book-drift {
+  0%, 100% { transform: translate3d(-.6vw, 0, 0) rotate(-10deg); }
+  50% { transform: translate3d(1.7vw, -1.5vh, 0) rotate(-5deg); }
+}
+@keyframes ev-cap-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(7deg); }
+  50% { transform: translate3d(-1.5vw, 1.4vh, 0) rotate(3deg); }
+}
+@keyframes ev-pencil-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-15deg); }
+  50% { transform: translate3d(-1.3vw, -1.4vh, 0) rotate(-8deg); }
+}
+@keyframes ev-atom-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0) scale(.98); }
+  50% { transform: translate3d(1.3vw, -1.4vh, 0) rotate(22deg) scale(1.01); }
+}
+
+/* Small, respectful motion on dialogs and notices; no size or layout change. */
+.settings-dialog[open],
+.class-dialog[open],
+.lesson-dialog[open],
+.message-dialog[open],
+.account-dialog[open],
+.history-dialog[open] {
+  animation: ev-dialog-enter 240ms var(--ev-motion-ease) both;
+}
+@keyframes ev-dialog-enter {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(.995); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.toast.show {
+  animation: ev-toast-enter 240ms var(--ev-motion-ease) both;
+}
+@keyframes ev-toast-enter {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Pause decorative animation when the hero is away from view or the tab is hidden. */
+html.ev-motion-observer .hero-section:not(.ev-motion-in-view) .motion-graphics-stage,
+html.ev-motion-observer .hero-section:not(.ev-motion-in-view) .motion-graphics-stage *,
+html.ev-motion-observer .hero-section:not(.ev-motion-in-view) .logo-aura,
+html.ev-motion-observer .hero-section:not(.ev-motion-in-view) .brand-logo {
+  animation-play-state: paused !important;
+}
+body.ev-page-hidden .scene-backdrop *,
+body.ev-page-hidden .learning-motifs *,
+body.ev-page-hidden .learning-motifs::before,
+body.ev-page-hidden .learning-motifs::after,
+body.ev-page-hidden .hero-section * {
+  animation-play-state: paused !important;
+}
+
+/* Keep all content visible and all motion still when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .motion-enhanced [data-motion-reveal],
+  .motion-enhanced [data-motion-reveal].motion-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .motion-enhanced #classGrid.motion-visible .class-card,
+  .hero-section > .brand-logo,
+  .hero-section > .logo-aura,
+  .motion-graphics-stage *,
+  .scene-backdrop .motion-shape,
+  .learning-motifs *,
+  .learning-motifs::before,
+  .learning-motifs::after,
+  .settings-dialog[open],
+  .class-dialog[open],
+  .lesson-dialog[open],
+  .message-dialog[open],
+  .account-dialog[open],
+  .history-dialog[open],
+  .toast.show {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Avoid large animated layers doing unnecessary work on compact devices. */
+  .motion-particle { opacity: .55; }
+  .learning-motifs { opacity: .10 !important; }
+}
