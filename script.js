@@ -3854,6 +3854,7 @@
       '*Daily Class Update*',
       '',
       ` *Date:* ${planDate.value}`,
+      ` *Period:* ${period}`,
       ` *Subject:* ${subject}`,
       chapterLine,
       ` *Topic:* ${topic}`,
