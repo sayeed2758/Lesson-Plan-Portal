@@ -30,6 +30,27 @@ let currentUser = null;
 let createMode = false;
 let records = [];
 let pendingLesson = null;
+const buttonBusyStates = new WeakMap();
+
+function setButtonBusy(button, busy, loadingLabel = '') {
+  if (!button) return;
+  if (busy) {
+    if (!buttonBusyStates.has(button)) {
+      buttonBusyStates.set(button, { html: button.innerHTML, disabled: button.disabled });
+    }
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    if (loadingLabel) button.textContent = loadingLabel;
+    return;
+  }
+  const original = buttonBusyStates.get(button);
+  if (original) {
+    button.innerHTML = original.html;
+    button.disabled = original.disabled;
+    buttonBusyStates.delete(button);
+  }
+  button.removeAttribute('aria-busy');
+}
 
 function toast(message) {
   const node = $('#toast');
@@ -159,7 +180,7 @@ authForm?.addEventListener('submit', async (event) => {
   if (!authForm.reportValidity()) return;
   const email = authEmail.value.trim();
   const password = authPassword.value;
-  if (authSubmit) authSubmit.disabled = true;
+  setButtonBusy(authSubmit, true, createMode ? 'Creating account…' : 'Signing in…');
   try {
     if (createMode) {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
@@ -174,11 +195,12 @@ authForm?.addEventListener('submit', async (event) => {
   } catch (error) {
     toast(errorMessage(error));
   } finally {
-    if (authSubmit) authSubmit.disabled = false;
+    setButtonBusy(authSubmit, false);
   }
 });
 signOutButton?.addEventListener('click', async () => {
   if (!auth) return;
+  setButtonBusy(signOutButton, true, 'Signing out…');
   try {
     await signOut(auth);
     close(accountDialog);
@@ -186,6 +208,7 @@ signOutButton?.addEventListener('click', async () => {
     updateDashboardMetrics();
     toast('Signed out successfully.');
   } catch (error) { toast(errorMessage(error)); }
+  finally { setButtonBusy(signOutButton, false); }
 });
 
 async function saveLesson(lesson) {
@@ -255,7 +278,12 @@ function renderHistory() {
 historySearch?.addEventListener('input', renderHistory);
 historyClassFilter?.addEventListener('change', renderHistory);
 historySubjectFilter?.addEventListener('change', renderHistory);
-$('#historyRefresh')?.addEventListener('click', () => loadHistory());
+$('#historyRefresh')?.addEventListener('click', async (event) => {
+  const button = event.currentTarget;
+  setButtonBusy(button, true, 'Refreshing…');
+  try { await loadHistory(); }
+  finally { setButtonBusy(button, false); }
+});
 
 function csvCell(value) {
   const string = String(value ?? '');
@@ -303,12 +331,14 @@ historyList?.addEventListener('click', async (event) => {
   if (deleteButton) {
     const record = records.find((item) => item.id === deleteButton.dataset.deleteHistory);
     if (!record || !confirm('Delete this saved lesson record? This cannot be undone.')) return;
+    setButtonBusy(deleteButton, true, 'Deleting…');
     try {
       await deleteDoc(doc(db, 'lessons', record.id));
       records = records.filter((item) => item.id !== record.id);
       renderHistory(); updateDashboardMetrics();
       toast('Lesson record deleted.');
     } catch (error) { toast(errorMessage(error)); }
+    finally { setButtonBusy(deleteButton, false); }
   }
 });
 
