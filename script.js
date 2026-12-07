@@ -3927,22 +3927,6 @@
   renderSoundPacks();
   updateSoundControls();
   updateDate();
-  function updateDashboardDate() {
-    const now = new Date();
-    const greeting = $('#dashboardGreeting');
-    const date = $('#dashboardDate');
-    if (greeting) {
-      const hour = now.getHours();
-      greeting.textContent = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-    }
-    if (date) {
-      date.dateTime = now.toISOString();
-      date.textContent = new Intl.DateTimeFormat('en-IN', {
-        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
-      }).format(now);
-    }
-  }
-  updateDashboardDate();
   $('#currentYear').textContent = new Date().getFullYear();
 
   $('#soundOpen')?.addEventListener('click', () => openDialog(soundDialog));
