@@ -162,7 +162,7 @@ jobs:
           cp android-app/app/src/main/res/drawable/ev_icon_foreground.xml android-app/app/src/main/res/drawable/ev_splash_logo.xml
 
           # Bump version so the Android phone can install this build as an update.
-          sed -i "s/versionCode 1/versionCode 6/; s/versionName '1.0.0'/versionName '1.5.1'/" android-app/app/build.gradle
+          sed -i "s/versionCode 1/versionCode 7/; s/versionName '1.0.0'/versionName '1.5.2'/" android-app/app/build.gradle
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -178,9 +178,8 @@ jobs:
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: ezee-vision-champua-debug-apk-v1-5-1
+          name: ezee-vision-champua-debug-apk-v1-5-2
           path: EZEE-VISION-CHAMPUA.apk
           if-no-files-found: error
           retention-days: 30
-
           
