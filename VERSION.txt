@@ -1,2 +1,3 @@
-EZEE VISION CHAMPUA – Phase 15.1
-Topic Checkbox Selection & Standard UI Typography
+EZEE VISION CHAMPUA Lesson Plan Portal
+Version: 1.5.3
+Release: Attendance Undo and Monthly Record Deletion

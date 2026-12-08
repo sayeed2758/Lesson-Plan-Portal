@@ -66,6 +66,7 @@
     statusSummary: $('#attendanceStatusSummary'),
     saveHint: $('#attendanceSaveHint'),
     saveDay: $('#attendanceSaveDay'),
+    deleteDay: $('#attendanceDeleteDay'),
     markAllPresent: $('#attendanceMarkAllPresent'),
     printAbsentees: $('#attendancePrintAbsentees'),
     shareAbsentees: $('#attendanceShareAbsentees'),
@@ -406,6 +407,11 @@
     const lateValid = entries.filter((entry) => entry.status === 'Late').every((entry) => Number.isInteger(entry.lateMinutes) && entry.lateMinutes >= 1 && entry.lateMinutes <= 240);
     const complete = entries.length > 0 && marked.length === entries.length && lateValid;
     if (els.saveDay) els.saveDay.disabled = !complete || state.busy;
+    if (els.deleteDay) {
+      els.deleteDay.hidden = !savedForDate;
+      els.deleteDay.disabled = !savedForDate || state.busy || state.dirty;
+      els.deleteDay.textContent = state.busy ? 'Please wait…' : 'Delete Saved Attendance';
+    }
     if (els.saveHint) {
       if (!entries.length) els.saveHint.textContent = 'Add students before marking attendance.';
       else if (marked.length !== entries.length) els.saveHint.textContent = `${entries.length - marked.length} student${entries.length - marked.length === 1 ? '' : 's'} still need a status.`;
@@ -657,6 +663,49 @@
     }
   }
 
+  async function deleteAttendanceRecord(record, source = 'daily') {
+    if (!record?.id || !state.user || !state.attendanceAllowed || !window.EVCloud?.configured) {
+      notify('Sign in with an approved teacher account before deleting attendance.', true);
+      return;
+    }
+    const details = `Class ${record.classNumber} · ${record.batch} Batch · ${formatDate(record.dateKey, false)}`;
+    const title = source === 'daily' ? 'Delete Saved Attendance?' : 'Remove Monthly Attendance Entry?';
+    const message = `Permanently remove the entire saved attendance sheet for ${details}? All Present, Absent, Leave and Late entries in this one date/class/batch record will be removed for every teacher. This cannot be undone.`;
+    const approved = await askConfirmation(title, message, 'Delete Attendance');
+    if (!approved) return;
+
+    const button = source === 'daily' ? els.deleteDay : Array.from(els.monthSummary?.querySelectorAll('[data-delete-attendance-day]') || []).find((item) => item.dataset.deleteAttendanceDay === record.id);
+    if (button) { button.disabled = true; button.textContent = 'Deleting…'; }
+    try {
+      await window.EVCloud.deleteAttendanceDay(record.id, record.updatedAtClient || '');
+      state.days = state.days.filter((day) => day.id !== record.id);
+      if (state.currentRecord?.id === record.id || (state.dateKey === record.dateKey
+        && String(state.classNumber) === String(record.classNumber) && state.batch === record.batch)) {
+        state.currentRecord = null;
+        state.statuses.clear();
+        state.dirty = false;
+        loadCurrentDayIntoState();
+      }
+      renderDailyAttendance();
+      renderReports();
+      notify(`Attendance removed: ${details}. All approved teachers will see the update.`);
+    } catch (error) {
+      notify(friendlyError(error), true);
+      renderDailyAttendance();
+      renderReports();
+    }
+  }
+
+  async function deleteCurrentAttendance() {
+    const record = state.currentRecord || currentDayRecord();
+    if (!record) { notify('There is no saved attendance sheet to delete.'); return; }
+    if (state.dirty) {
+      notify('Save or discard your unsaved changes before deleting the saved attendance.', true);
+      return;
+    }
+    await deleteAttendanceRecord(record, 'daily');
+  }
+
   function formatDate(dateKey, includeWeekday = true) {
     const parts = String(dateKey || '').split('-').map(Number);
     if (parts.length !== 3 || parts.some((part) => !part)) return String(dateKey || '');
@@ -724,7 +773,7 @@
     const attendancePercent = attendanceRate(counts);
     const dayRows = days.map((day) => {
       const dayCounts = statusCounts(day.entries || []);
-      return `<tr><td>${escapeHtml(formatDate(day.dateKey, false))}</td><td>${dayCounts.Present}</td><td>${dayCounts.Absent}</td><td>${dayCounts.Leave}</td><td>${dayCounts.Late}</td></tr>`;
+      return `<tr><td>${escapeHtml(formatDate(day.dateKey, false))}</td><td>${dayCounts.Present}</td><td>${dayCounts.Absent}</td><td>${dayCounts.Leave}</td><td>${dayCounts.Late}</td><td><button type="button" class="attendance-mini-button is-danger attendance-delete-record-button" data-delete-attendance-day="${escapeHtml(day.id)}" aria-label="Delete attendance for ${escapeHtml(formatDate(day.dateKey, false))}">Delete</button></td></tr>`;
     }).join('');
     els.monthSummary.innerHTML = `
       <div class="attendance-report-stat"><span>Attendance Days</span><strong>${days.length}</strong></div>
@@ -732,8 +781,8 @@
       <div class="attendance-report-stat"><span>Absent</span><strong>${counts.Absent}</strong></div>
       <div class="attendance-report-stat"><span>Leave / Late</span><strong>${counts.Leave} / ${counts.Late}</strong></div>
       <div class="attendance-report-stat"><span>Attendance Rate</span><strong>${attendancePercent}%</strong></div>
-      <div class="attendance-month-table-wrap" style="grid-column:1/-1"><table class="attendance-month-table"><thead><tr><th>Date</th><th>Present</th><th>Absent</th><th>Leave</th><th>Late</th></tr></thead><tbody>${dayRows || '<tr><td colspan="5">No attendance days recorded for this month.</td></tr>'}</tbody></table></div>
-      <p class="attendance-report-note">Attendance rate = (Present + Late) ÷ (Present + Absent + Late). Leave days are excluded from the rate denominator.</p>`;
+      <div class="attendance-month-table-wrap" style="grid-column:1/-1"><table class="attendance-month-table"><thead><tr><th>Date</th><th>Present</th><th>Absent</th><th>Leave</th><th>Late</th><th>Action</th></tr></thead><tbody>${dayRows || '<tr><td colspan="6">No attendance days recorded for this month.</td></tr>'}</tbody></table></div>
+      <p class="attendance-report-note">Attendance rate = (Present + Late) ÷ (Present + Absent + Late). Leave days are excluded from the rate denominator. Use Delete to remove an incorrect test sheet for that date, class and batch. This removes it for all approved teachers.</p>`;
 
     const tokens = getReportStudentOptions(entries);
     const previousSelection = state.selectedReportStudent || els.reportStudent?.value || '';
@@ -1244,6 +1293,13 @@
     renderDailyAttendance();
   });
   els.saveDay?.addEventListener('click', saveDailyAttendance);
+  els.deleteDay?.addEventListener('click', deleteCurrentAttendance);
+  els.monthSummary?.addEventListener('click', (event) => {
+    const button = event.target?.closest?.('[data-delete-attendance-day]');
+    if (!button) return;
+    const record = monthlyRecords().find((day) => day.id === button.dataset.deleteAttendanceDay);
+    if (record) deleteAttendanceRecord(record, 'monthly');
+  });
   els.printAbsentees?.addEventListener('click', printAbsentees);
   els.shareAbsentees?.addEventListener('click', shareAbsenteePdf);
   els.exportMonth?.addEventListener('click', exportMonthlyCsv);

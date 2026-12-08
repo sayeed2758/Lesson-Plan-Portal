@@ -1,5 +1,5 @@
 {
-  "version": "1.5.2",
+  "version": "1.5.3",
   "unique_html_ids": 141,
   "duplicate_html_ids": [],
   "bundled_roster_students": 114,
@@ -24,8 +24,8 @@
     "actual_whatsapp_device_handoff": "pending installation and device test"
   },
   "android": {
-    "version_name": "1.5.2",
-    "version_code": 7,
+    "version_name": "1.5.3",
+    "version_code": 8,
     "manifest_xml": "passed",
     "file_provider_paths_xml": "passed",
     "github_actions_yaml": "passed",
@@ -36,7 +36,8 @@
     "firebase_cloud_js_syntax": "passed",
     "roster_js_syntax": "passed",
     "html_duplicate_ids": "passed",
-    "project_local_asset_audit": "not re-run as a release gate; no asset paths changed"
+    "project_local_asset_audit": "not re-run as a release gate; no asset paths changed",
+    "attendance_delete_handler_and_monthly_action": "passed"
   },
   "firebase": {
     "existing_teacher_accounts_and_passwords": "preserved",
@@ -46,5 +47,13 @@
     ],
     "firebase_config_and_rules": "unchanged in this release",
     "live_firebase_and_two-device_sync": "requires deployment test"
+  },
+  "attendance_deletion": {
+    "daily_delete_saved_sheet": "implemented; visible only when saved and disabled during unsaved edits",
+    "monthly_report_per_record_delete": "implemented; each date row deletes only its Firestore document ID",
+    "confirmation_required": true,
+    "concurrent_update_protection": "Firestore transaction compares updatedAtClient before deleting",
+    "firestore_rules_change_required": false,
+    "live_firebase_two_device_delete_test": "pending deployment test"
   }
 }

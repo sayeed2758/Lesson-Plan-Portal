@@ -238,6 +238,28 @@ function createCloudBridge(configured) {
         onData(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
       }, onError);
     },
+    async deleteAttendanceDay(id, expectedUpdatedAtClient = '') {
+      requireAttendanceAccess();
+      if (!id) throw new Error('Attendance record key is missing. Refresh the report and try again.');
+      const reference = doc(db, 'attendanceDays', id);
+      let deletedRecord = null;
+      await runTransaction(db, async (transaction) => {
+        const snapshot = await transaction.get(reference);
+        if (!snapshot.exists()) throw new Error('This attendance record has already been removed. Refresh the reports.');
+        const existing = snapshot.data();
+        const actualVersion = String(existing.updatedAtClient || '');
+        if (actualVersion !== String(expectedUpdatedAtClient || '')) {
+          throw new Error('Another teacher changed this attendance record. Refresh the report and review the latest record before deleting.');
+        }
+        deletedRecord = {
+          dateKey: String(existing.dateKey || ''),
+          classNumber: String(existing.classNumber || ''),
+          batch: String(existing.batch || '')
+        };
+        transaction.delete(reference);
+      });
+      return deletedRecord;
+    },
     async saveAttendanceDay(day) {
       const user = requireAttendanceAccess();
       const id = String(day.id || '').trim();

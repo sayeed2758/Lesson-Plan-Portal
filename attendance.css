@@ -298,6 +298,14 @@ body {
   background: var(--attendance-surface, #fffef9);
   color: var(--accent, #245b43);
 }
+.attendance-quiet-button.is-danger,
+.attendance-mini-button.is-danger,
+.attendance-delete-record-button {
+  border-color: #e8c3bf;
+  color: #a62f29;
+  background: #fffaf9;
+}
+.attendance-delete-record-button { min-height: 32px; padding: 6px 10px; border-radius: 9px; font: 750 10px/1.1 var(--ds-font-ui, system-ui, sans-serif); }
 .attendance-primary-button:disabled,
 .attendance-quiet-button:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
 .attendance-primary-button:not(:disabled):active,
