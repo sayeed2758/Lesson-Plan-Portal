@@ -461,10 +461,8 @@
     }
     const duplicate = state.students.find((student) => student.active !== false
       && student.id !== state.editingStudentId
-      && String(student.classNumber) === classNumber
-      && student.batch === batch
       && String(student.studentId).trim().toLowerCase() === studentId.toLowerCase());
-    if (duplicate) { setStudentFormError(`Student ID ${studentId} already exists in Class ${classNumber} · ${batch} Batch.`); return; }
+    if (duplicate) { setStudentFormError(`Student ID ${studentId} is already registered in Class ${duplicate.classNumber} · ${duplicate.batch} Batch. Student IDs must be unique across the institute.`); return; }
 
     const payload = { studentId, name, classNumber, batch };
     const wasEditing = Boolean(state.editingStudentId);
@@ -517,7 +515,7 @@
     }
     const approved = await askConfirmation(
       'Import Supplied Student List',
-      `Add ${roster.length} verified students to their classes, all in Evening Batch? Existing matching Class + Batch + Student ID records will be skipped. No attendance statuses will be created.`,
+      `Add ${roster.length} verified students to their classes, all in Evening Batch? Student ID is unique across the entire institute. Existing IDs will be kept and skipped; duplicate register records will be cleaned up. No attendance statuses will be created.`,
       'Import Students'
     );
     if (!approved) return;
@@ -529,18 +527,19 @@
     let skipped = 0;
     let failed = 0;
     try {
+      const cleanup = await window.EVCloud.deduplicateAttendanceStudents();
       const existing = await window.EVCloud.listAttendanceStudents();
-      const keyFor = (student) => `${String(student.classNumber)}|${String(student.batch)}|${String(student.studentId).trim().toLowerCase()}`;
-      const existingKeys = new Set((Array.isArray(existing) ? existing : []).map(keyFor));
+      const normalizeId = (student) => String(student.studentId || '').trim().toLowerCase();
+      const existingIds = new Set((Array.isArray(existing) ? existing : []).map(normalizeId));
       const pending = roster.filter((student) => {
-        const key = keyFor(student);
-        if (existingKeys.has(key)) { skipped += 1; return false; }
-        existingKeys.add(key);
+        const id = normalizeId(student);
+        if (existingIds.has(id)) { skipped += 1; return false; }
+        existingIds.add(id);
         return true;
       });
       if (!pending.length) {
-        if (rosterImportStatus) rosterImportStatus.textContent = `All ${roster.length} verified roster records are already present. ${pendingCount ? `${pendingCount} Class 8 IDs still need a clearer source photo.` : ''}`;
-        notify('No new students needed importing. Existing records were left unchanged.');
+        if (rosterImportStatus) rosterImportStatus.textContent = `All ${roster.length} verified roster IDs are already present. Removed duplicate register records: ${cleanup.removed}. ${pendingCount ? `${pendingCount} Class 8 IDs still need a clearer source photo.` : ''}`;
+        notify(`No new students needed importing. Existing IDs were skipped; ${cleanup.removed} duplicate register records cleaned up.`);
         return;
       }
       const chunkSize = 8;
@@ -565,10 +564,10 @@
       }
       await loadAttendanceData();
       const class8Note = pendingCount ? ` Class 8: ${pendingCount} students are held back until their cropped Student IDs can be verified.` : '';
-      const resultText = `Imported ${imported}; skipped existing ${skipped}; failed ${failed}.${class8Note}`;
+      const resultText = `Imported ${imported}; skipped existing IDs ${skipped}; removed duplicate register records ${cleanup.removed}; failed ${failed}.${class8Note}`;
       if (rosterImportStatus) rosterImportStatus.textContent = resultText;
       if (failed) notify(`Import stopped after an error. ${imported} added; ${failed} failed. Check Firebase rules/network and retry.`, true);
-      else notify(`Student list imported successfully. ${imported} added; ${skipped} already existed.${class8Note}`);
+      else notify(`Student list checked successfully. ${imported} new students added; ${skipped} existing IDs skipped; ${cleanup.removed} duplicate register records removed.${class8Note}`);
     } catch (error) {
       const message = friendlyError(error);
       if (rosterImportStatus) rosterImportStatus.textContent = `Import could not complete: ${message}`;
@@ -854,12 +853,15 @@
       .ev-print-table th,.ev-print-table td{border:1px solid #aeb8b0;padding:8px 9px;text-align:left;vertical-align:middle}
       .ev-print-table th{background:#eef3ee;color:#25382b;font-weight:800}
       .ev-print-empty{text-align:center;color:#5e695f;font-style:italic;padding:15px!important}
-      .ev-print-signatures{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;margin-top:18mm;font-size:9pt;break-inside:avoid;page-break-inside:avoid}
-      .ev-signature-block{width:46%;min-height:28mm;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
-      .ev-signature-script{display:block;min-height:11mm;margin:0 0 1mm 2mm;color:#18241d;font-family:"Segoe Script","Brush Script MT","Comic Sans MS",cursive;font-size:16pt;font-style:italic;font-weight:600;transform:rotate(-2deg)}
+      .ev-print-signatures{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;margin-top:12mm;font-size:9pt;break-inside:avoid;page-break-inside:avoid}
+      .ev-signature-block{min-height:17mm;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+      .ev-class-teacher-signature{width:38%}
+      .ev-founder-signature-block{width:22%;margin-left:auto;align-items:flex-end;text-align:right}
+      .ev-signature-script{display:block;min-height:7mm;margin:0 0 1mm 2mm;color:#18241d;font-family:"Segoe Script","Brush Script MT","Comic Sans MS",cursive;font-size:14pt;font-style:italic;font-weight:600;transform:rotate(-2deg)}
       .ev-signature-rule{display:block;width:100%;border-top:1px solid #3e4940;margin-top:1mm}
-      .ev-signature-label{display:block;margin-top:2mm;color:#303a32;font-size:8.5pt}
-      .ev-founder-signature{display:block;width:34mm;height:18mm;object-fit:contain;object-position:left bottom;margin:0 0 1mm 0}
+      .ev-signature-label{display:block;margin-top:2mm;color:#303a32;font-size:8pt;white-space:nowrap}
+      .ev-founder-signature{display:block;width:20mm;height:10mm;object-fit:contain;object-position:right bottom;margin:0 0 1mm auto}
+      .ev-auto-watermark{margin:9mm 0 0;padding-top:2mm;text-align:center;color:#a5aaa5;font-size:7pt;letter-spacing:.02em}
       .ev-print-foot{margin-top:9mm;padding-top:3mm;border-top:1px solid #e0e4e0;color:#69736b;text-align:center;font-size:8pt}
       .ev-report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6mm 0}
       .ev-report-stat{padding:9px;border:1px solid #cbd5cd;border-radius:7px;background:#f7faf7}
@@ -883,8 +885,8 @@
   function printSignatureBlock() {
     const classTeacher = CLASS_TEACHERS[String(state.classNumber)] || 'Class Teacher';
     return `<div class="ev-print-signatures">
-      <div class="ev-signature-block"><span class="ev-signature-script">${escapeHtml(classTeacher)}</span><span class="ev-signature-rule"></span><span class="ev-signature-label">Class Teacher Signature</span></div>
-      <div class="ev-signature-block"><img class="ev-founder-signature" src="${escapeHtml(assetUrl('assets/founder-signature.png'))}" alt="Founder signature"><span class="ev-signature-rule"></span><span class="ev-signature-label">Founder Signature</span></div>
+      <div class="ev-signature-block ev-class-teacher-signature"><span class="ev-signature-script">${escapeHtml(classTeacher)}</span><span class="ev-signature-rule"></span><span class="ev-signature-label">Class Teacher Signature</span></div>
+      <div class="ev-signature-block ev-founder-signature-block"><img class="ev-founder-signature" src="${escapeHtml(assetUrl('assets/founder-signature.png'))}" alt="Founder signature"><span class="ev-signature-rule"></span><span class="ev-signature-label">Founder Signature</span></div>
     </div>`;
   }
 
@@ -920,7 +922,7 @@
     const entries = getAbsenteeAndLateEntries();
     const meta = getAttendanceReportMeta();
     const rows = attendanceReportRowsHtml(entries);
-    const html = `<main class="ev-print-page">${brandPrintHeader()}<h2 class="ev-print-title">${escapeHtml(meta.heading)}</h2><table class="ev-print-table"><thead><tr><th style="width:10%">Sl. No.</th><th style="width:18%">Student ID</th><th>Name</th><th style="width:16%">Status</th><th style="width:16%">Late By</th></tr></thead><tbody>${rows}</tbody></table>${printSignatureBlock()}</main>`;
+    const html = `<main class="ev-print-page">${brandPrintHeader()}<h2 class="ev-print-title">${escapeHtml(meta.heading)}</h2><table class="ev-print-table"><thead><tr><th style="width:10%">Sl. No.</th><th style="width:18%">Student ID</th><th>Name</th><th style="width:16%">Status</th><th style="width:16%">Late By</th></tr></thead><tbody>${rows}</tbody></table>${printSignatureBlock()}<footer class="ev-auto-watermark">This is an auto generated Print Designed By Shahid Sir</footer></main>`;
     printDocument(meta.title, html);
   }
 
@@ -989,16 +991,19 @@
         });
       }
       if (pageIndex === rowChunks.length - 1) {
-        stream += pdfText(48, 121, meta.teacher, 15, 'F3', '0.09 0.12 0.10');
-        stream += '0.18 0.22 0.19 RG 0.8 w 45 108 m 255 108 l S\n';
-        stream += pdfText(48, 91, 'Class Teacher Signature', 8.5, 'F1', '0.18 0.22 0.19');
-        stream += 'q 105 0 0 75 405 92 cm /Sig Do Q\n';
-        stream += '0.18 0.22 0.19 RG 0.8 w 384 88 m 553 88 l S\n';
-        stream += pdfText(384, 72, 'Founder Signature', 8.5, 'F1', '0.18 0.22 0.19');
+        // Compact class-teacher signature area; the teacher name is styled in the italic script font.
+        stream += pdfText(50, 121, meta.teacher, 13, 'F3', '0.09 0.12 0.10');
+        stream += '0.18 0.22 0.19 RG 0.8 w 50 108 m 202 108 l S\n';
+        stream += pdfText(50, 93, 'Class Teacher Signature', 8, 'F1', '0.18 0.22 0.19');
+        // Founder mark is smaller and aligned at the far right with a short signature rule.
+        stream += 'q 55 0 0 39 498 91 cm /Sig Do Q\n';
+        stream += '0.18 0.22 0.19 RG 0.8 w 488 88 m 553 88 l S\n';
+        stream += pdfText(488, 72, 'Founder Signature', 8, 'F1', '0.18 0.22 0.19');
       }
       stream += '0.84 0.86 0.84 RG 0.5 w 42 42 m 553 42 l S\n';
-      stream += pdfText(42, 27, 'EZEE VISION CHAMPUA | Attendance Report', 7.5, 'F1', '0.39 0.43 0.40');
-      stream += pdfText(508, 27, `Page ${pageIndex + 1} of ${rowChunks.length}`, 7.5, 'F1', '0.39 0.43 0.40');
+      stream += pdfText(42, 27, 'EZEE VISION CHAMPUA | Attendance Report', 7, 'F1', '0.39 0.43 0.40');
+      stream += pdfText(508, 27, `Page ${pageIndex + 1} of ${rowChunks.length}`, 7, 'F1', '0.39 0.43 0.40');
+      stream += pdfText(150, 12, 'This is an auto generated Print Designed By Shahid Sir', 6.5, 'F1', '0.66 0.68 0.66');
       pageStreams.push(stream);
     });
 
@@ -1052,7 +1057,7 @@
       const meta = getAttendanceReportMeta();
       const blob = await buildAttendancePdf(getAbsenteeAndLateEntries(), meta);
       const fileName = `ezee-vision-attendance-class-${safeFilePart(state.classNumber)}-${safeFilePart(state.batch.toLowerCase())}-${state.dateKey}.pdf`;
-      if (window.AndroidBridge?.sharePdf) {
+      if (typeof window.AndroidBridge?.sharePdf === 'function') {
         window.AndroidBridge.sharePdf(fileName, bytesToBase64(new Uint8Array(await blob.arrayBuffer())));
         notify('PDF ready. Choose WhatsApp, then select the correct class group.');
         return;
@@ -1063,6 +1068,12 @@
         notify('Choose WhatsApp and select the correct class group.');
         return;
       }
+      const isAndroidWebView = /EZEEVisionAndroid/i.test(navigator.userAgent) || Boolean(window.AndroidBridge);
+      if (isAndroidWebView) {
+        notify('Direct PDF sharing needs the updated EZEE VISION Android app. Install APK version 1.5.2, then try again.', true);
+        return;
+      }
+      // Browser fallback only. Blob downloads are not supported by Android WebView DownloadManager.
       const url = URL.createObjectURL(blob), link = document.createElement('a');
       link.href = url; link.download = fileName; document.body.appendChild(link); link.click(); link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 30000);

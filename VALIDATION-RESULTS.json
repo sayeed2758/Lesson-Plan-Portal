@@ -1,29 +1,50 @@
 {
-  "unique_html_ids": 147,
+  "version": "1.5.2",
+  "unique_html_ids": 141,
   "duplicate_html_ids": [],
-  "missing_local_assets": [],
-  "home_has_diary_content": false,
-  "topic_checkbox_custom_click_handler": "removed",
-  "classwork_radio_custom_click_handler": "removed",
-  "native_change_listener": "present",
-  "lesson_form_inline_validation": "present",
-  "firebase_auth_error_and_timeout": "present",
-  "android_version_consistent": "1.3.1 / code 5",
-  "manifest_xml": "passed",
-  "workflow_yaml": "passed",
-  "static_assertions": "passed",
-  "version": "1.5.0",
-  "shared_attendance": {
-    "approved_teacher_emails": [
+  "bundled_roster_students": 114,
+  "bundled_roster_global_student_id_duplicates": [],
+  "student_register": {
+    "student_id_uniqueness": "institute-wide across classes and batches",
+    "import_is_idempotent": true,
+    "duplicate_register_document_cleanup": "implemented; keeps the most recently maintained record and preserves attendance-day snapshots",
+    "manual_add_and_edit_duplicate_guard": "present"
+  },
+  "attendance_report": {
+    "includes_absentees_and_late_arrivals": true,
+    "late_minutes_column": true,
+    "compact_class_teacher_signature": true,
+    "compact_right_aligned_founder_signature": true,
+    "footer_watermark": "This is an auto generated Print Designed By Shahid Sir"
+  },
+  "pdf_sharing": {
+    "native_android_file_share_bridge": "present in MainActivity.java",
+    "old_android_webview_fallback": "shows APK update message rather than attempting unsupported blob download",
+    "browser_web_share_files": "uses navigator.share when supported",
+    "actual_whatsapp_device_handoff": "pending installation and device test"
+  },
+  "android": {
+    "version_name": "1.5.2",
+    "version_code": 7,
+    "manifest_xml": "passed",
+    "file_provider_paths_xml": "passed",
+    "github_actions_yaml": "passed",
+    "gradle_apk_build": "not run in this environment"
+  },
+  "static_checks": {
+    "attendance_js_syntax": "passed",
+    "firebase_cloud_js_syntax": "passed",
+    "roster_js_syntax": "passed",
+    "html_duplicate_ids": "passed",
+    "project_local_asset_audit": "not re-run as a release gate; no asset paths changed"
+  },
+  "firebase": {
+    "existing_teacher_accounts_and_passwords": "preserved",
+    "approved_shared_attendance_emails": [
       "creativesayeedd@gmail.com",
       "aqueelenamullah@gmail.com"
     ],
-    "shared_student_and_attendance_collections": "present",
-    "firestore_realtime_listeners": "present",
-    "transaction_version_conflict_guard": "present",
-    "existing_email_password_accounts": "preserved",
-    "lesson_history_private_uid_filter": "preserved",
-    "firebase_console_rules_publish": "pending deployment",
-    "live_two_account_device_sync_test": "pending deployment"
+    "firebase_config_and_rules": "unchanged in this release",
+    "live_firebase_and_two-device_sync": "requires deployment test"
   }
 }

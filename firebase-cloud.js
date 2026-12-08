@@ -133,13 +133,43 @@ function createCloudBridge(configured) {
         onData(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
       }, onError);
     },
+    async deduplicateAttendanceStudents() {
+      requireAttendanceAccess();
+      const snapshot = await getDocs(collection(db, 'attendanceStudents'));
+      const groups = new Map();
+      snapshot.docs.forEach((item) => {
+        const value = String(item.data().studentId || '').trim().toLowerCase();
+        if (!value) return;
+        if (!groups.has(value)) groups.set(value, []);
+        groups.get(value).push({ id: item.id, ...item.data() });
+      });
+      let removed = 0;
+      for (const records of groups.values()) {
+        if (records.length < 2) continue;
+        // Retain the most recently maintained register record. Old attendance-day snapshots remain untouched.
+        records.sort((a, b) => String(b.updatedAtClient || b.createdAtClient || '').localeCompare(String(a.updatedAtClient || a.createdAtClient || '')));
+        const keep = records[0];
+        const duplicates = records.slice(1);
+        await Promise.all(duplicates.map((item) => deleteDoc(doc(db, 'attendanceStudents', item.id))));
+        removed += duplicates.length;
+      }
+      return { removed };
+    },
     async addAttendanceStudent(student) {
       const user = requireAttendanceAccess();
       const studentId = String(student.studentId || '').trim();
+      const normalizedId = studentId.toLowerCase();
       const classNumber = String(student.classNumber || '');
       const batch = String(student.batch || '');
-      const safeStudentId = encodeURIComponent(studentId);
-      const recordId = `stu_c${classNumber}_${batch.toLowerCase()}_${safeStudentId}`;
+      if (!studentId) throw new Error('Student ID is required.');
+      // Student ID is institute-wide unique, not just unique within one class/batch.
+      const allStudents = await getDocs(collection(db, 'attendanceStudents'));
+      const duplicate = allStudents.docs.find((item) => String(item.data().studentId || '').trim().toLowerCase() === normalizedId);
+      if (duplicate) {
+        const existing = { id: duplicate.id, ...duplicate.data() };
+        throw new Error(`Student ID ${studentId} is already registered in Class ${existing.classNumber} · ${existing.batch} Batch. Existing record was kept; no duplicate was added.`);
+      }
+      const recordId = `stu_${encodeURIComponent(normalizedId)}`;
       const reference = doc(db, 'attendanceStudents', recordId);
       const now = new Date().toISOString();
       const payload = {
@@ -159,18 +189,25 @@ function createCloudBridge(configured) {
         updatedAt: serverTimestamp(),
         updatedAtClient: now
       };
+      let concurrentDuplicate = false;
       await runTransaction(db, async (transaction) => {
         const existing = await transaction.get(reference);
-        if (existing.exists()) throw new Error(`Student ID ${studentId} already exists in this class and batch.`);
+        if (existing.exists()) { concurrentDuplicate = true; return; }
         transaction.set(reference, payload);
       });
+      if (concurrentDuplicate) throw new Error(`Student ID ${studentId} was just added by another teacher. The duplicate was not created.`);
       return { id: recordId, ...payload };
     },
     async updateAttendanceStudent(id, student) {
       const user = requireAttendanceAccess();
       if (!id) throw new Error('Student record ID is missing. Refresh the register and try again.');
+      const studentId = String(student.studentId || '').trim();
+      if (!studentId) throw new Error('Student ID is required.');
+      const allStudents = await getDocs(collection(db, 'attendanceStudents'));
+      const duplicate = allStudents.docs.find((item) => item.id !== id && String(item.data().studentId || '').trim().toLowerCase() === studentId.toLowerCase());
+      if (duplicate) throw new Error(`Student ID ${studentId} is already used by another student. Each Student ID must be unique across the institute.`);
       const payload = {
-        studentId: String(student.studentId || '').trim(),
+        studentId,
         name: String(student.name || '').trim(),
         classNumber: String(student.classNumber || ''),
         batch: String(student.batch || ''),
