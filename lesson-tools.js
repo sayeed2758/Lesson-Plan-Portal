@@ -62,97 +62,218 @@ import { firebaseConfig } from './firebase-config.js';
     if (!select) return;
 
     const hint = $('#topicHint');
-    if (hint && !$('#evMultiTopicHint')) {
-      const note = document.createElement('small');
-      note.id = 'evMultiTopicHint';
-      note.className = 'field-hint ev-multi-topic-hint';
-      note.textContent = 'You can select more than one topic for the same class. Tap each topic to add it.';
-      hint.insertAdjacentElement('afterend', note);
-    }
-
-    const applyMode = () => {
-      const topicOptions = Array.from(select.options).filter((option) => option.value.startsWith('topic_'));
-      const manualOption = Array.from(select.options).some((option) => option.value === '__manual__');
-      if (topicOptions.length && select.value !== '__manual__') {
-        select.multiple = true;
-        select.size = Math.min(5, Math.max(3, topicOptions.length));
-        select.setAttribute('aria-label', 'Select one or more lesson topics');
-        select.classList.add('ev-topic-multiselect');
-      } else if (manualOption && select.value === '__manual__') {
-        select.multiple = false;
-        select.size = 1;
-        select.classList.remove('ev-topic-multiselect');
-      } else if (!topicOptions.length) {
-        select.multiple = false;
-        select.size = 1;
-        select.classList.remove('ev-topic-multiselect');
-      }
-    };
-
-    const observer = new MutationObserver(() => applyMode());
-    observer.observe(select, { childList: true });
-    select.addEventListener('change', () => {
-      const manualSelected = Array.from(select.selectedOptions).some((option) => option.value === '__manual__');
-      const manualWrap = $('#manualTopicWrap');
-      const manualInput = $('#manualTopic');
-      if (manualSelected) {
-        Array.from(select.options).forEach((option) => { option.selected = option.value === '__manual__'; });
-        select.multiple = false;
-        select.size = 1;
-        select.classList.remove('ev-topic-multiselect');
-        if (manualWrap) manualWrap.hidden = false;
-        if (manualInput) { manualInput.disabled = false; manualInput.required = true; }
-      } else {
-        if (manualWrap) manualWrap.hidden = true;
-        if (manualInput) { manualInput.disabled = true; manualInput.required = false; }
-        applyMode();
-      }
-    });
-    applyMode();
-
+    const manualWrap = $('#manualTopicWrap');
+    const manualInput = $('#manualTopic');
     const form = $('#lessonPlanForm');
-    if (form) {
-      // Capture runs before the original form submit listener.
-      document.addEventListener('submit', (event) => {
-        if (event.target !== form) return;
-        const selected = Array.from(select.selectedOptions || []);
-        const manual = selected.some((option) => option.value === '__manual__');
-        pendingTopics = manual
-          ? [($('#manualTopic')?.value || '').trim()].filter(Boolean)
-          : selected.filter((option) => option.value.startsWith('topic_')).map((option) => option.textContent.trim()).filter(Boolean);
+    if (!hint || !form) return;
 
-        if (!manual && pendingTopics.length) {
-          const originalValues = selected.map((option) => option.value);
-          const originalMultiple = select.multiple;
-          const originalSize = select.size;
-          const synthetic = new Option(pendingTopics.join(' • '), '__combined_topics__');
-          select.multiple = false;
-          Array.from(select.options).forEach((option) => { option.selected = false; });
-          select.add(synthetic);
-          synthetic.selected = true;
-          // Restore the visual multi-selection once the original submit handler has
-          // created the message and emitted ezee:lesson-created.
-          setTimeout(() => {
-            synthetic.remove();
-            select.multiple = originalMultiple;
-            select.size = originalSize;
-            Array.from(select.options).forEach((option) => { option.selected = originalValues.includes(option.value); });
-            applyMode();
-          }, 0);
-        }
-      }, true);
+    const list = document.createElement('div');
+    list.id = 'evTopicCheckboxList';
+    list.className = 'ev-topic-checkbox-list';
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', 'Select all topics covered in this lesson');
+    list.hidden = true;
 
-      // Attach period and the full topic array to the very same record that the
-      // Firebase cloud module saves. The WhatsApp text format remains unchanged.
-      window.addEventListener('ezee:lesson-created', (event) => {
-        if (!event.detail) return;
-        const period = $('#planPeriod')?.value || '';
-        event.detail.period = period;
-        event.detail.topics = pendingTopics.length ? [...pendingTopics] : (event.detail.topic ? [event.detail.topic] : []);
-        if (event.detail.topics.length) event.detail.topic = event.detail.topics.join(' • ');
-        pendingTopics = [];
-      }, true);
+    const summary = document.createElement('small');
+    summary.id = 'evTopicSelectionSummary';
+    summary.className = 'ev-topic-selection-summary';
+    summary.setAttribute('aria-live', 'polite');
+    summary.textContent = 'No topics selected';
+    summary.hidden = true;
+
+    hint.insertAdjacentElement('afterend', list);
+    list.insertAdjacentElement('afterend', summary);
+
+    // Keep the original select as the single data source for the existing
+    // lesson/message/Firebase code, but remove it from visual interaction.
+    select.required = false;
+    select.classList.add('ev-topic-source-select');
+    select.setAttribute('aria-hidden', 'true');
+    select.tabIndex = -1;
+
+    const selectedOptionValues = () => Array.from(select.selectedOptions || []).map((option) => option.value);
+    const topicOptions = () => Array.from(select.options).filter((option) => option.value.startsWith('topic_'));
+    const manualOption = () => Array.from(select.options).find((option) => option.value === '__manual__');
+    const validValues = () => Array.from(select.options).filter((option) => option.value.startsWith('topic_') || option.value === '__manual__');
+
+    function updateSummary() {
+      const selected = selectedOptionValues();
+      const manualSelected = selected.includes('__manual__');
+      const count = selected.filter((value) => value.startsWith('topic_')).length;
+      summary.textContent = manualSelected
+        ? ((manualInput?.value || '').trim() ? 'Manual topic added' : 'Enter your manual topic below')
+        : count ? `${count} topic${count === 1 ? '' : 's'} selected` : 'No topics selected';
+      summary.hidden = list.hidden;
+      list.classList.toggle('has-selection-error', false);
     }
+
+    function syncCheckboxes() {
+      const selected = new Set(selectedOptionValues());
+      list.querySelectorAll('input[data-topic-option]').forEach((input) => {
+        input.checked = selected.has(input.value);
+        input.closest('.ev-topic-checkbox-option')?.classList.toggle('is-selected', input.checked);
+      });
+      updateSummary();
+    }
+
+    function renderCheckboxes() {
+      const options = validValues();
+      const topicItems = options.filter((option) => option.value.startsWith('topic_'));
+      const hasManual = options.some((option) => option.value === '__manual__');
+      const signature = options.map((option) => `${option.value}\u0000${option.textContent}`).join('\u0001');
+      if (list.dataset.signature !== signature) {
+        list.dataset.signature = signature;
+        list.replaceChildren();
+
+        topicItems.forEach((option) => {
+          const label = document.createElement('label');
+          label.className = 'ev-topic-checkbox-option';
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          input.className = 'ev-topic-checkbox';
+          input.value = option.value;
+          input.dataset.topicOption = 'true';
+          const text = document.createElement('span');
+          text.className = 'ev-topic-checkbox-text';
+          text.textContent = option.textContent.trim();
+          label.append(input, text);
+          list.appendChild(label);
+        });
+
+        if (hasManual) {
+          const label = document.createElement('label');
+          label.className = 'ev-topic-checkbox-option ev-topic-manual-option';
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          input.className = 'ev-topic-checkbox';
+          input.value = '__manual__';
+          input.dataset.topicOption = 'true';
+          const text = document.createElement('span');
+          text.className = 'ev-topic-checkbox-text';
+          text.textContent = 'Add another topic manually';
+          label.append(input, text);
+          list.appendChild(label);
+        }
+      }
+      syncCheckboxes();
+    }
+
+    function applyMode() {
+      const topics = topicOptions();
+      const manual = manualOption();
+      const hasTopicList = topics.length > 0;
+
+      // A real syllabus topic list is displayed as checkboxes. If no topic
+      // list exists for this chapter, preserve the original manual-entry flow.
+      select.multiple = hasTopicList;
+      select.size = 1;
+      select.required = false;
+      select.classList.add('ev-topic-source-select');
+      select.setAttribute('aria-hidden', 'true');
+      select.tabIndex = -1;
+
+      if (hasTopicList) {
+        list.hidden = Boolean(select.disabled);
+        renderCheckboxes();
+      } else {
+        list.hidden = true;
+        summary.hidden = true;
+        list.replaceChildren();
+        list.dataset.signature = '';
+        if (manual && select.value !== '__manual__' && !select.disabled) {
+          select.multiple = false;
+          select.value = '__manual__';
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+
+      list.setAttribute('aria-disabled', String(Boolean(select.disabled)));
+      list.querySelectorAll('input').forEach((input) => { input.disabled = Boolean(select.disabled); });
+      updateSummary();
+    }
+
+    list.addEventListener('change', (event) => {
+      const checkbox = event.target.closest('input[data-topic-option]');
+      if (!checkbox) return;
+
+      const options = Array.from(select.options);
+      if (checkbox.value === '__manual__' && checkbox.checked) {
+        select.multiple = false;
+        options.forEach((option) => { option.selected = option.value === '__manual__'; });
+      } else {
+        select.multiple = true;
+        const checked = new Set(Array.from(list.querySelectorAll('input[data-topic-option]:checked')).map((input) => input.value));
+        options.forEach((option) => {
+          option.selected = option.value !== '__manual__' && checked.has(option.value);
+        });
+      }
+
+      // The original script listens to this event to update manual entry and
+      // quick-starter text. Dispatch only once, after syncing the source select.
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      syncCheckboxes();
+      if (manualInput && manualInput.value.trim()) updateSummary();
+    });
+
+    manualInput?.addEventListener('input', updateSummary);
+
+    // If the form submits without a topic, stop it before the main submit
+    // handler and point the teacher to the visible checkbox list.
+    document.addEventListener('submit', (event) => {
+      if (event.target !== form) return;
+      const selected = Array.from(select.selectedOptions || []);
+      const manual = selected.some((option) => option.value === '__manual__');
+      pendingTopics = manual
+        ? [String(manualInput?.value || '').trim()].filter(Boolean)
+        : selected.filter((option) => option.value.startsWith('topic_')).map((option) => option.textContent.trim()).filter(Boolean);
+
+      if (!manual && !pendingTopics.length && !select.disabled) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        list.classList.add('has-selection-error');
+        summary.textContent = 'Please select at least one topic.';
+        summary.hidden = false;
+        list.querySelector('input[data-topic-option]')?.focus({ preventScroll: false });
+        toast('Please select at least one topic before continuing.');
+        pendingTopics = [];
+        return;
+      }
+
+      if (!manual && pendingTopics.length) {
+        const originalValues = selected.map((option) => option.value);
+        const originalMultiple = select.multiple;
+        const synthetic = new Option(pendingTopics.join(' • '), '__combined_topics__');
+        select.multiple = false;
+        Array.from(select.options).forEach((option) => { option.selected = false; });
+        select.add(synthetic);
+        synthetic.selected = true;
+
+        // The original submit handler builds the WhatsApp message from this
+        // temporary combined option. Restore the checkbox selection right after.
+        setTimeout(() => {
+          synthetic.remove();
+          select.multiple = originalMultiple;
+          Array.from(select.options).forEach((option) => { option.selected = originalValues.includes(option.value); });
+          applyMode();
+        }, 0);
+      }
+    }, true);
+
+    // Attach all selected topics to the same lesson event consumed by Firebase.
+    window.addEventListener('ezee:lesson-created', (event) => {
+      if (!event.detail) return;
+      const period = $('#planPeriod')?.value || '';
+      event.detail.period = period;
+      event.detail.topics = pendingTopics.length
+        ? [...pendingTopics]
+        : (event.detail.topic ? [event.detail.topic] : []);
+      if (event.detail.topics.length) event.detail.topic = event.detail.topics.join(' • ');
+      pendingTopics = [];
+    }, true);
+
+    const observer = new MutationObserver(applyMode);
+    observer.observe(select, { childList: true });
+    applyMode();
   }
 
   // -----------------------------------------------------------------------
@@ -189,9 +310,6 @@ import { firebaseConfig } from './firebase-config.js';
     style.id = 'evLessonToolsStyles';
     style.textContent = `
       .ev-period-field select { width:100%; }
-      #planTopic.ev-topic-multiselect { min-height:132px; height:auto; padding:10px 12px; background-image:none; }
-      #planTopic.ev-topic-multiselect option { padding:8px 10px; border-radius:7px; }
-      #planTopic.ev-topic-multiselect option:checked { background:#dcebdc linear-gradient(0deg,#dcebdc 0%,#dcebdc 100%); color:#123f34; }
       .ev-multi-topic-hint { display:block; margin-top:7px; }
       .history-actions { flex-wrap:wrap; }
       .history-actions button { flex:1 1 130px; }

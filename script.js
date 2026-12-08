@@ -3671,14 +3671,19 @@
   }
 
   function getCurrentTopicForStarter() {
-    if (!planTopic?.value) return 'today’s topic';
-    if (planTopic.value === '__manual__') return manualTopic?.value.trim() || 'today’s topic';
-    if (!String(planTopic.value).startsWith('topic_')) return 'today’s topic';
+    if (!planTopic) return 'today’s topic';
+    const selected = Array.from(planTopic.selectedOptions || []);
+    if (selected.some((option) => option.value === '__manual__')) {
+      return manualTopic?.value.trim() || 'today’s topic';
+    }
     const chapters = getSyllabusChapters();
     const chapterIndex = Number(String(planChapter?.value || '').replace('chapter_', ''));
     const topics = chapters[chapterIndex]?.topics || [];
-    const topicIndex = Number(String(planTopic.value).replace('topic_', ''));
-    return topics[topicIndex] || 'today’s topic';
+    const labels = selected
+      .filter((option) => String(option.value).startsWith('topic_'))
+      .map((option) => topics[Number(String(option.value).replace('topic_', ''))] || option.textContent.trim())
+      .filter(Boolean);
+    return labels.length ? labels.join(', ') : 'today’s topic';
   }
 
   function getClassworkStarters() {
