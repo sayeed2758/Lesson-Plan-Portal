@@ -15,6 +15,8 @@
   const tabButtons = $$('[data-app-tab]');
   const studentDialog = $('#attendanceStudentDialog');
   const studentForm = $('#attendanceStudentForm');
+  const rosterImportButton = $('#attendanceImportRoster');
+  const rosterImportStatus = $('#attendanceRosterImportStatus');
   const printSheet = $('#attendancePrintSheet');
   const CLASSES = ['4', '5', '6', '7', '8', '9', '10'];
   const BATCHES = ['Morning', 'Evening'];
@@ -34,7 +36,7 @@
     busy: false,
     editingStudentId: null,
     classNumber: '4',
-    batch: 'Morning',
+    batch: 'Evening',
     dateKey: todayKey(),
     reportMonth: monthKey(),
     selectedReportStudent: '',
@@ -158,9 +160,21 @@
     if (panel === 'reports') renderReports();
   }
 
+  function allowedBatches(classNumber) {
+    return ['6', '10'].includes(String(classNumber)) ? ['Morning', 'Evening'] : ['Evening'];
+  }
+
+  function syncBatchOptions(select, classNumber, preferredBatch = 'Evening') {
+    if (!select) return;
+    const available = allowedBatches(classNumber);
+    const selected = available.includes(preferredBatch) ? preferredBatch : 'Evening';
+    select.innerHTML = available.map((batch) => `<option value="${batch}">${batch} Batch</option>`).join('');
+    select.value = selected;
+  }
+
   function updateContextFromControls() {
     state.classNumber = els.classSelect?.value || '4';
-    state.batch = els.batchSelect?.value || 'Morning';
+    state.batch = els.batchSelect?.value || 'Evening';
     state.dateKey = els.dateSelect?.value || todayKey();
     state.reportMonth = els.reportMonth?.value || monthKey();
   }
@@ -354,7 +368,7 @@
     if (els.studentId) els.studentId.value = student?.studentId || '';
     if (els.studentName) els.studentName.value = student?.name || '';
     if (els.studentClass) els.studentClass.value = String(student?.classNumber || state.classNumber);
-    if (els.studentBatch) els.studentBatch.value = student?.batch || state.batch;
+    syncBatchOptions(els.studentBatch, els.studentClass?.value || state.classNumber, student?.batch || state.batch);
     if (els.studentFormMessage) { els.studentFormMessage.hidden = true; els.studentFormMessage.textContent = ''; }
     if (!studentDialog.open) studentDialog.showModal();
     window.setTimeout(() => els.studentId?.focus({ preventScroll: true }), 80);
@@ -383,7 +397,7 @@
     const classNumber = els.studentClass?.value || '';
     const batch = els.studentBatch?.value || '';
     if (!studentId || !name) { setStudentFormError('Student ID and Student Name are required.'); return; }
-    if (!CLASSES.includes(classNumber) || !BATCHES.includes(batch)) { setStudentFormError('Choose a valid class and batch.'); return; }
+    if (!CLASSES.includes(classNumber) || !allowedBatches(classNumber).includes(batch)) { setStudentFormError('Choose a valid batch for the selected class. Morning is available only for Classes 6 and 10.'); return; }
     if (!state.editingStudentId && String(classNumber) === state.classNumber && batch === state.batch && activeStudents().length >= 300) {
       setStudentFormError('This class and batch has reached the 300-student limit for one daily attendance sheet.');
       return;
@@ -430,6 +444,81 @@
     confirmResolver = null;
     if (closeDialog && els.confirmDialog?.open) els.confirmDialog.close();
     if (resolve) resolve(Boolean(accepted));
+  }
+
+  async function importSuppliedRoster() {
+    const roster = Array.isArray(window.EVAttendanceRoster?.entries) ? window.EVAttendanceRoster.entries : [];
+    const pendingCount = Array.isArray(window.EVAttendanceRoster?.pendingClass8) ? window.EVAttendanceRoster.pendingClass8.length : 0;
+    if (!state.user || !window.EVCloud?.configured) {
+      notify('Sign in to the Teacher Portal before importing the student list.', true);
+      showScreen('teacher');
+      return;
+    }
+    if (!roster.length) {
+      notify('The supplied student list is not available in this release.', true);
+      return;
+    }
+    const approved = await askConfirmation(
+      'Import Supplied Student List',
+      `Add ${roster.length} verified students to their classes, all in Evening Batch? Existing matching Class + Batch + Student ID records will be skipped. No attendance statuses will be created.`,
+      'Import Students'
+    );
+    if (!approved) return;
+
+    const button = rosterImportButton;
+    if (button) { button.disabled = true; button.textContent = 'Preparing…'; }
+    if (rosterImportStatus) rosterImportStatus.textContent = 'Checking existing student records…';
+    let imported = 0;
+    let skipped = 0;
+    let failed = 0;
+    try {
+      const existing = await window.EVCloud.listAttendanceStudents();
+      const keyFor = (student) => `${String(student.classNumber)}|${String(student.batch)}|${String(student.studentId).trim().toLowerCase()}`;
+      const existingKeys = new Set((Array.isArray(existing) ? existing : []).map(keyFor));
+      const pending = roster.filter((student) => {
+        const key = keyFor(student);
+        if (existingKeys.has(key)) { skipped += 1; return false; }
+        existingKeys.add(key);
+        return true;
+      });
+      if (!pending.length) {
+        if (rosterImportStatus) rosterImportStatus.textContent = `All ${roster.length} verified roster records are already present. ${pendingCount ? `${pendingCount} Class 8 IDs still need a clearer source photo.` : ''}`;
+        notify('No new students needed importing. Existing records were left unchanged.');
+        return;
+      }
+      const chunkSize = 8;
+      for (let offset = 0; offset < pending.length; offset += chunkSize) {
+        const chunk = pending.slice(offset, offset + chunkSize);
+        if (button) button.textContent = `Importing ${Math.min(offset + chunk.length, pending.length)} / ${pending.length}…`;
+        if (rosterImportStatus) rosterImportStatus.textContent = `Importing verified student records… ${imported} of ${pending.length} completed.`;
+        const results = await Promise.all(chunk.map(async (student) => {
+          try {
+            await window.EVCloud.addAttendanceStudent(student);
+            return { ok: true };
+          } catch (error) {
+            return { ok: false, error };
+          }
+        }));
+        const errors = results.filter((result) => !result.ok);
+        imported += results.filter((result) => result.ok).length;
+        if (errors.length) {
+          failed += errors.length;
+          break;
+        }
+      }
+      await loadAttendanceData();
+      const class8Note = pendingCount ? ` Class 8: ${pendingCount} students are held back until their cropped Student IDs can be verified.` : '';
+      const resultText = `Imported ${imported}; skipped existing ${skipped}; failed ${failed}.${class8Note}`;
+      if (rosterImportStatus) rosterImportStatus.textContent = resultText;
+      if (failed) notify(`Import stopped after an error. ${imported} added; ${failed} failed. Check Firebase rules/network and retry.`, true);
+      else notify(`Student list imported successfully. ${imported} added; ${skipped} already existed.${class8Note}`);
+    } catch (error) {
+      const message = friendlyError(error);
+      if (rosterImportStatus) rosterImportStatus.textContent = `Import could not complete: ${message}`;
+      notify(message, true);
+    } finally {
+      if (button) { button.disabled = false; button.textContent = 'Import Supplied Student List'; }
+    }
   }
 
   async function deleteStudent(studentId) {
@@ -819,11 +908,12 @@
       );
       if (!accepted) {
         if (els.classSelect) els.classSelect.value = state.classNumber;
-        if (els.batchSelect) els.batchSelect.value = state.batch;
+        syncBatchOptions(els.batchSelect, state.classNumber, state.batch);
         if (els.dateSelect) els.dateSelect.value = state.dateKey;
         return;
       }
     }
+    syncBatchOptions(els.batchSelect, els.classSelect?.value || state.classNumber, els.batchSelect?.value || state.batch);
     updateContextFromControls();
     loadCurrentDayIntoState();
     renderStudents();
@@ -841,6 +931,7 @@
     renderStudentReport();
   });
 
+  rosterImportButton?.addEventListener('click', importSuppliedRoster);
   $('#attendanceAddStudent')?.addEventListener('click', () => {
     if (!state.user) { notify('Sign in to the Teacher Portal before adding students.', true); showScreen('teacher'); return; }
     openStudentDialog();
@@ -854,6 +945,7 @@
     }
     if (deleteButton) deleteStudent(deleteButton.dataset.deleteStudent);
   });
+  els.studentClass?.addEventListener('change', () => syncBatchOptions(els.studentBatch, els.studentClass.value, els.studentBatch?.value || 'Evening'));
   studentForm?.addEventListener('submit', saveStudent);
   $$('[data-close-attendance-student]').forEach((button) => button.addEventListener('click', closeStudentDialog));
   studentDialog?.addEventListener('click', (event) => { if (event.target === studentDialog) closeStudentDialog(); });
@@ -903,9 +995,11 @@
   });
   window.addEventListener('ezee:auth-state', (event) => onAuthState(event.detail?.user || null));
 
-  // Initial values are set without guessing any student roster data.
+  // Initial values: supplied roster uses Evening. Morning is selectable only in Classes 6 and 10.
   if (els.classSelect) els.classSelect.value = state.classNumber;
-  if (els.batchSelect) els.batchSelect.value = state.batch;
+  syncBatchOptions(els.batchSelect, state.classNumber, state.batch);
+  if (els.studentClass) els.studentClass.value = state.classNumber;
+  syncBatchOptions(els.studentBatch, state.classNumber, state.batch);
   if (els.dateSelect) els.dateSelect.value = state.dateKey;
   if (els.reportMonth) els.reportMonth.value = state.reportMonth;
   setAttendancePanel('students');

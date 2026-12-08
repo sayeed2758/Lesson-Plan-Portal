@@ -526,3 +526,12 @@ body {
   font: 600 13px/1.6 var(--ds-font-ui, system-ui, sans-serif);
   white-space: pre-line;
 }
+
+
+/* Supplied roster import controls. */
+.attendance-panel-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.attendance-roster-import-status { margin: -2px 0 12px; color: var(--muted, #66766b); font: 600 11px/1.5 var(--ds-font-ui, system-ui, sans-serif); }
+@media (max-width: 680px) {
+  .attendance-panel-actions { width: 100%; justify-content: flex-start; }
+  .attendance-panel-actions > button { flex: 1 1 100%; width: 100%; }
+}

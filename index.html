@@ -181,7 +181,7 @@
             <div class="attendance-context-heading"><div><p class="attendance-kicker">YOUR ATTENDANCE REGISTER</p><h2>Choose Class &amp; Batch</h2></div><span class="attendance-private-pill">Private Records</span></div>
             <div class="attendance-context-grid">
               <label><span>Class</span><select id="attendanceClass"><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
-              <label><span>Batch</span><select id="attendanceBatch"><option value="Morning">Morning Batch</option><option value="Evening">Evening Batch</option></select></label>
+              <label><span>Batch</span><select id="attendanceBatch"><option value="Evening">Evening Batch</option></select></label>
               <label><span>Attendance Date</span><input id="attendanceDate" type="date"></label>
             </div>
           </section>
@@ -193,8 +193,9 @@
           </nav>
 
           <section class="attendance-panel is-active" id="attendanceStudentsPanel" data-attendance-section="students">
-            <div class="attendance-panel-heading"><div><p class="attendance-kicker">STUDENT MANAGEMENT</p><h2>Student Register</h2><p>Manage the students of the selected class and batch.</p></div><button class="attendance-primary-button" id="attendanceAddStudent" type="button">＋ Add Student</button></div>
+            <div class="attendance-panel-heading"><div><p class="attendance-kicker">STUDENT MANAGEMENT</p><h2>Student Register</h2><p>Manage the students of the selected class and batch.</p></div><div class="attendance-panel-actions"><button class="attendance-quiet-button" id="attendanceImportRoster" type="button">Import Supplied Student List</button><button class="attendance-primary-button" id="attendanceAddStudent" type="button">＋ Add Student</button></div></div>
             <div class="attendance-register-summary" id="attendanceRegisterSummary">Loading student register…</div>
+            <p class="attendance-roster-import-status" id="attendanceRosterImportStatus" role="status">Verified list: 114 students for Evening Batch. Class 8 has 15 names pending because the uploaded Student IDs are cropped.</p>
             <div class="attendance-student-list" id="attendanceStudentList"><div class="attendance-empty-state">Sign in to load the student register.</div></div>
           </section>
 
@@ -233,7 +234,7 @@
       <div class="attendance-dialog-heading"><div><p class="attendance-kicker">STUDENT REGISTER</p><h2 id="attendanceStudentDialogTitle">Add Student</h2></div><button class="attendance-close-button" type="button" data-close-attendance-student aria-label="Close student form">×</button></div>
       <label><span>Student ID <b>*</b></span><input id="attendanceStudentId" type="text" maxlength="32" required autocomplete="off" placeholder="Enter your assigned student ID"></label>
       <label><span>Student Name <b>*</b></span><input id="attendanceStudentName" type="text" maxlength="80" required autocomplete="name" placeholder="Enter full name"></label>
-      <div class="attendance-form-grid"><label><span>Class</span><select id="attendanceStudentClass"><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label><label><span>Batch</span><select id="attendanceStudentBatch"><option value="Morning">Morning</option><option value="Evening">Evening</option></select></label></div>
+      <div class="attendance-form-grid"><label><span>Class</span><select id="attendanceStudentClass"><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label><label><span>Batch</span><select id="attendanceStudentBatch"><option value="Evening">Evening</option></select></label></div>
       <p class="attendance-form-message" id="attendanceStudentFormMessage" role="alert" hidden></p>
       <div class="attendance-dialog-actions"><button class="attendance-quiet-button" type="button" data-close-attendance-student>Cancel</button><button class="attendance-primary-button" id="attendanceStudentSave" type="submit">Save Student</button></div>
     </form>
@@ -370,6 +371,7 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="attendance-roster.js"></script>
   <script src="attendance.js"></script>
   <script type="module" src="firebase-cloud.js"></script>
 </body>
