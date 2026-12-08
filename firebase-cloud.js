@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, addDoc, getDocs, query, where, limit, serverTimestamp, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, addDoc, getDocs, query, where, limit, serverTimestamp, deleteDoc, doc, setDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -30,6 +30,27 @@ let currentUser = null;
 let createMode = false;
 let records = [];
 let pendingLesson = null;
+const buttonBusyStates = new WeakMap();
+
+function setButtonBusy(button, busy, loadingLabel = '') {
+  if (!button) return;
+  if (busy) {
+    if (!buttonBusyStates.has(button)) {
+      buttonBusyStates.set(button, { html: button.innerHTML, disabled: button.disabled });
+    }
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    if (loadingLabel) button.textContent = loadingLabel;
+    return;
+  }
+  const original = buttonBusyStates.get(button);
+  if (original) {
+    button.innerHTML = original.html;
+    button.disabled = original.disabled;
+    buttonBusyStates.delete(button);
+  }
+  button.removeAttribute('aria-busy');
+}
 
 function toast(message) {
   const node = $('#toast');
@@ -73,6 +94,92 @@ function errorMessage(error) {
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
+
+function dispatchCloudEvent(name, detail = {}) {
+  window.dispatchEvent(new CustomEvent(name, { detail }));
+}
+
+function requireAttendanceAccess() {
+  if (!db || !currentUser) throw new Error('Sign in to the Teacher Portal before managing attendance.');
+  return currentUser;
+}
+
+function createCloudBridge(configured) {
+  return Object.freeze({
+    ready: true,
+    configured: Boolean(configured),
+    get user() { return currentUser; },
+    async listAttendanceStudents() {
+      const user = requireAttendanceAccess();
+      const snapshot = await getDocs(query(collection(db, 'attendanceStudents'), where('teacherUid', '==', user.uid)));
+      return snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    },
+    async addAttendanceStudent(student) {
+      const user = requireAttendanceAccess();
+      const payload = {
+        studentId: String(student.studentId || '').trim(),
+        name: String(student.name || '').trim(),
+        classNumber: String(student.classNumber || ''),
+        batch: String(student.batch || ''),
+        active: true,
+        teacherUid: user.uid,
+        createdAt: serverTimestamp(),
+        createdAtClient: new Date().toISOString(),
+        updatedAt: serverTimestamp(),
+        updatedAtClient: new Date().toISOString()
+      };
+      const reference = await addDoc(collection(db, 'attendanceStudents'), payload);
+      return { id: reference.id, ...payload };
+    },
+    async updateAttendanceStudent(id, student) {
+      const user = requireAttendanceAccess();
+      if (!id) throw new Error('Student record ID is missing. Refresh the register and try again.');
+      const payload = {
+        studentId: String(student.studentId || '').trim(),
+        name: String(student.name || '').trim(),
+        classNumber: String(student.classNumber || ''),
+        batch: String(student.batch || ''),
+        updatedAt: serverTimestamp(),
+        updatedAtClient: new Date().toISOString()
+      };
+      await updateDoc(doc(db, 'attendanceStudents', id), { ...payload, teacherUid: user.uid });
+      return { id, ...payload, teacherUid: user.uid, active: true };
+    },
+    async deleteAttendanceStudent(id) {
+      requireAttendanceAccess();
+      if (!id) throw new Error('Student record ID is missing. Refresh the register and try again.');
+      // Daily attendance documents keep a historical copy of Student ID and Name.
+      await deleteDoc(doc(db, 'attendanceStudents', id));
+      return true;
+    },
+    async listAttendanceDays() {
+      const user = requireAttendanceAccess();
+      const snapshot = await getDocs(query(collection(db, 'attendanceDays'), where('teacherUid', '==', user.uid)));
+      return snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    },
+    async saveAttendanceDay(day) {
+      const user = requireAttendanceAccess();
+      const id = String(day.id || '').trim();
+      if (!id) throw new Error('Attendance record key is missing.');
+      const { id: ignoredId, ...data } = day;
+      const payload = {
+        ...data,
+        teacherUid: user.uid,
+        teacherEmail: user.email || '',
+        updatedAt: serverTimestamp(),
+        updatedAtClient: new Date().toISOString()
+      };
+      await setDoc(doc(db, 'attendanceDays', id), payload, { merge: true });
+      return { id, ...payload };
+    }
+  });
+}
+
+function publishCloudBridge(configured) {
+  window.EVCloud = createCloudBridge(configured);
+  dispatchCloudEvent('ezee:cloud-ready', { configured: Boolean(configured) });
+}
+
 function updateDashboardMetrics() {
   const lessonCount = $('#metricLessonCount');
   const classCount = $('#metricClassCount');
@@ -86,7 +193,7 @@ function setInitialCloudState() {
   if (historyButton) historyButton.disabled = true;
   if (!firebaseReady()) {
     if (statusText) statusText.textContent = 'Firebase setup pending. Check firebase-config.js.';
-    window.EVCloud = { configured: false, get user() { return currentUser; } };
+    publishCloudBridge(false);
     return;
   }
   try {
@@ -95,6 +202,7 @@ function setInitialCloudState() {
     db = getFirestore(app);
     onAuthStateChanged(auth, async (user) => {
       setCloudStatus(user);
+      dispatchCloudEvent('ezee:auth-state', { user: user ? { uid: user.uid, email: user.email || '', displayName: user.displayName || '' } : null });
       if (user) {
         await loadHistory(false);
         if (pendingLesson) {
@@ -107,11 +215,11 @@ function setInitialCloudState() {
         updateDashboardMetrics();
       }
     });
-    window.EVCloud = { configured: true, get user() { return currentUser; } };
+    publishCloudBridge(true);
   } catch (error) {
     if (statusText) statusText.textContent = 'Firebase could not initialise. Check the web app configuration.';
     toast(errorMessage(error));
-    window.EVCloud = { configured: false, get user() { return currentUser; } };
+    publishCloudBridge(false);
   }
 }
 setInitialCloudState();
@@ -159,7 +267,7 @@ authForm?.addEventListener('submit', async (event) => {
   if (!authForm.reportValidity()) return;
   const email = authEmail.value.trim();
   const password = authPassword.value;
-  if (authSubmit) authSubmit.disabled = true;
+  setButtonBusy(authSubmit, true, createMode ? 'Creating account…' : 'Signing in…');
   try {
     if (createMode) {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
@@ -174,11 +282,12 @@ authForm?.addEventListener('submit', async (event) => {
   } catch (error) {
     toast(errorMessage(error));
   } finally {
-    if (authSubmit) authSubmit.disabled = false;
+    setButtonBusy(authSubmit, false);
   }
 });
 signOutButton?.addEventListener('click', async () => {
   if (!auth) return;
+  setButtonBusy(signOutButton, true, 'Signing out…');
   try {
     await signOut(auth);
     close(accountDialog);
@@ -186,6 +295,7 @@ signOutButton?.addEventListener('click', async () => {
     updateDashboardMetrics();
     toast('Signed out successfully.');
   } catch (error) { toast(errorMessage(error)); }
+  finally { setButtonBusy(signOutButton, false); }
 });
 
 async function saveLesson(lesson) {
@@ -255,7 +365,12 @@ function renderHistory() {
 historySearch?.addEventListener('input', renderHistory);
 historyClassFilter?.addEventListener('change', renderHistory);
 historySubjectFilter?.addEventListener('change', renderHistory);
-$('#historyRefresh')?.addEventListener('click', () => loadHistory());
+$('#historyRefresh')?.addEventListener('click', async (event) => {
+  const button = event.currentTarget;
+  setButtonBusy(button, true, 'Refreshing…');
+  try { await loadHistory(); }
+  finally { setButtonBusy(button, false); }
+});
 
 function csvCell(value) {
   const string = String(value ?? '');
@@ -303,12 +418,14 @@ historyList?.addEventListener('click', async (event) => {
   if (deleteButton) {
     const record = records.find((item) => item.id === deleteButton.dataset.deleteHistory);
     if (!record || !confirm('Delete this saved lesson record? This cannot be undone.')) return;
+    setButtonBusy(deleteButton, true, 'Deleting…');
     try {
       await deleteDoc(doc(db, 'lessons', record.id));
       records = records.filter((item) => item.id !== record.id);
       renderHistory(); updateDashboardMetrics();
       toast('Lesson record deleted.');
     } catch (error) { toast(errorMessage(error)); }
+    finally { setButtonBusy(deleteButton, false); }
   }
 });
 

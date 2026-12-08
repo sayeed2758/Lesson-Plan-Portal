@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="design-system.css">
   <link rel="stylesheet" href="phase15-interactions.css">
+  <link rel="stylesheet" href="attendance.css">
 </head>
 <body data-theme="sage">
   <div class="scene-backdrop" aria-hidden="true">
@@ -34,8 +35,8 @@
         <a class="header-brand" href="#home" aria-label="EZEE VISION CHAMPUA home">
           <img src="assets/ev-logo.png" alt="" width="40" height="40">
           <span class="header-brand-copy">
-            <strong>EZEE VISION</strong>
-            <small>CHAMPUA · TEACHER SPACE</small>
+            <strong>EZEE VISION CHAMPUA</strong>
+            <small>TEACHER SPACE</small>
           </span>
         </a>
 
@@ -101,7 +102,8 @@
     </header>
     <button class="mobile-menu-scrim" id="mobileMenuScrim" type="button" aria-label="Close navigation" hidden></button>
 
-    <main id="home">
+    <main id="appMain">
+      <section class="app-screen is-active" id="home" data-app-screen="home">
       <section class="hero-section" data-motion-reveal>
         <div class="hero-orbit" aria-hidden="true"></div>
         <div class="motion-graphics-stage" aria-hidden="true">
@@ -139,7 +141,10 @@
       </section>
 
       <section class="portal-note" id="about" data-motion-reveal><div class="note-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></div><div><h2>Your lessons, organised in one place</h2><p>Select a class, fill in the classwork and homework details, then create a ready-to-share message for the class group.</p></div></section>
+      <footer class="site-footer" data-motion-reveal><span class="footer-brand">EZEE VISION CHAMPUA</span><span>LESSON PLAN PORTAL</span><span>© <span id="currentYear"></span></span></footer>
+      </section>
 
+      <section class="app-screen teacher-portal-screen" id="teacherPortalScreen" data-app-screen="teacher" hidden>
       <section class="teacher-workspace-section" id="teacherWorkspace" data-motion-reveal>
         <div class="section-heading-row"><div class="section-title-wrap"><span class="section-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><p class="section-kicker">SECURE TEACHER AREA</p><h2>Teacher Portal</h2></div></div><span class="active-count"><i></i> Cloud Workspace</span></div>
         <div class="cloud-account">
@@ -153,10 +158,95 @@
         </div>
         <p class="dashboard-note">Your lesson records are private to the signed-in teacher account. Sign in before or after preparing a lesson to sync it to your cloud history.</p>
       </section>
+      </section>
+
+      <section class="app-screen attendance-screen" id="attendanceScreen" data-app-screen="attendance" hidden aria-labelledby="attendanceTitle">
+        <div class="attendance-page-head">
+          <div class="attendance-title-lockup">
+            <span class="attendance-title-icon" aria-hidden="true">✓</span>
+            <div><p class="attendance-kicker">EZEE VISION CHAMPUA · STUDENT RECORDS</p><h1 id="attendanceTitle">Attendance Management</h1><p class="attendance-subtitle">Class 4 to 10 · Morning and Evening batches</p></div>
+          </div>
+          <div class="attendance-auth-state" id="attendanceAuthState"><span class="attendance-status-dot"></span><span id="attendanceAuthText">Checking teacher account…</span></div>
+        </div>
+
+        <div class="attendance-login-required" id="attendanceLoginRequired" hidden>
+          <div class="attendance-empty-icon" aria-hidden="true">🔒</div>
+          <h2>Teacher sign-in required</h2>
+          <p>Attendance records are private. Sign in to manage students, mark attendance and view reports.</p>
+          <button class="attendance-primary-button" type="button" data-open-teacher>Open Teacher Portal</button>
+        </div>
+
+        <div class="attendance-workspace" id="attendanceWorkspace" hidden>
+          <section class="attendance-context-card" aria-label="Attendance class and batch selection">
+            <div class="attendance-context-heading"><div><p class="attendance-kicker">YOUR ATTENDANCE REGISTER</p><h2>Choose Class &amp; Batch</h2></div><span class="attendance-private-pill">Private Records</span></div>
+            <div class="attendance-context-grid">
+              <label><span>Class</span><select id="attendanceClass"><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
+              <label><span>Batch</span><select id="attendanceBatch"><option value="Morning">Morning Batch</option><option value="Evening">Evening Batch</option></select></label>
+              <label><span>Attendance Date</span><input id="attendanceDate" type="date"></label>
+            </div>
+          </section>
+
+          <nav class="attendance-section-tabs" aria-label="Attendance sections">
+            <button type="button" class="is-active" data-attendance-panel="students" aria-pressed="true"><span aria-hidden="true">♙</span> Student Register</button>
+            <button type="button" data-attendance-panel="daily" aria-pressed="false"><span aria-hidden="true">✓</span> Daily Attendance</button>
+            <button type="button" data-attendance-panel="reports" aria-pressed="false"><span aria-hidden="true">▤</span> Monthly Reports</button>
+          </nav>
+
+          <section class="attendance-panel is-active" id="attendanceStudentsPanel" data-attendance-section="students">
+            <div class="attendance-panel-heading"><div><p class="attendance-kicker">STUDENT MANAGEMENT</p><h2>Student Register</h2><p>Manage the students of the selected class and batch.</p></div><button class="attendance-primary-button" id="attendanceAddStudent" type="button">＋ Add Student</button></div>
+            <div class="attendance-register-summary" id="attendanceRegisterSummary">Loading student register…</div>
+            <div class="attendance-student-list" id="attendanceStudentList"><div class="attendance-empty-state">Sign in to load the student register.</div></div>
+          </section>
+
+          <section class="attendance-panel" id="attendanceDailyPanel" data-attendance-section="daily" hidden>
+            <div class="attendance-panel-heading"><div><p class="attendance-kicker">DAILY MARKING</p><h2>Mark Attendance</h2><p id="attendanceDailySubheading">Select Present, Absent, Leave or Late for every student.</p></div><span class="attendance-date-badge" id="attendanceDailyDateLabel"></span></div>
+            <div class="attendance-daily-toolbar"><div class="attendance-marking-progress" id="attendanceMarkingProgress">0 of 0 marked</div><button class="attendance-quiet-button" id="attendanceMarkAllPresent" type="button">Mark All Present</button></div>
+            <div class="attendance-status-summary" id="attendanceStatusSummary"></div>
+            <div class="attendance-daily-list" id="attendanceDailyList"><div class="attendance-empty-state">Add students to this class and batch first.</div></div>
+            <div class="attendance-save-row"><p id="attendanceSaveHint">Every student must have an attendance status before saving.</p><div><button class="attendance-quiet-button" id="attendancePrintAbsentees" type="button" disabled>Print Absentees · A4</button><button class="attendance-primary-button" id="attendanceSaveDay" type="button" disabled>Save Daily Attendance</button></div></div>
+          </section>
+
+          <section class="attendance-panel" id="attendanceReportsPanel" data-attendance-section="reports" hidden>
+            <div class="attendance-panel-heading"><div><p class="attendance-kicker">MONTHLY RECORDS</p><h2>Attendance Reports</h2><p>Review class-wise attendance and individual student history.</p></div></div>
+            <div class="attendance-report-filters">
+              <label><span>Report Month</span><input id="attendanceReportMonth" type="month"></label>
+              <label><span>Student Report</span><select id="attendanceReportStudent"><option value="">Choose a student</option></select></label>
+            </div>
+            <div class="attendance-month-summary" id="attendanceMonthSummary"><div class="attendance-empty-state">No monthly records loaded.</div></div>
+            <div class="attendance-report-actions"><button class="attendance-primary-button" id="attendanceExportMonth" type="button" disabled>Export Monthly CSV</button><button class="attendance-quiet-button" id="attendancePrintMonth" type="button" disabled>Print Monthly Report</button></div>
+            <div class="attendance-student-report" id="attendanceStudentReport"><div class="attendance-empty-state">Select a student to view their monthly report.</div></div>
+            <div class="attendance-report-actions"><button class="attendance-quiet-button" id="attendanceExportStudent" type="button" disabled>Export Student CSV</button><button class="attendance-quiet-button" id="attendancePrintStudent" type="button" disabled>Print Student Report</button></div>
+          </section>
+        </div>
+      </section>
     </main>
-    <footer class="site-footer" data-motion-reveal><span class="footer-brand">EZEE VISION CHAMPUA</span><span>LESSON PLAN PORTAL</span><span>© <span id="currentYear"></span></span></footer>
   </div>
 
+  <nav class="app-bottom-nav" id="appBottomNav" aria-label="Main app navigation">
+    <button type="button" class="app-tab-button is-active" data-app-tab="home" aria-current="page"><span class="app-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
+    <button type="button" class="app-tab-button" data-app-tab="attendance" aria-pressed="false"><span class="app-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v3m6-3v3M4 7h16v14H4z"/><path d="m8 13 2.5 2.5L16 10"/></svg></span><span>Attendance</span></button>
+    <button type="button" class="app-tab-button" data-app-tab="teacher" aria-pressed="false"><span class="app-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Teacher Portal</span></button>
+  </nav>
+
+  <dialog class="attendance-dialog" id="attendanceStudentDialog" aria-labelledby="attendanceStudentDialogTitle">
+    <form id="attendanceStudentForm" class="attendance-student-form">
+      <div class="attendance-dialog-heading"><div><p class="attendance-kicker">STUDENT REGISTER</p><h2 id="attendanceStudentDialogTitle">Add Student</h2></div><button class="attendance-close-button" type="button" data-close-attendance-student aria-label="Close student form">×</button></div>
+      <label><span>Student ID <b>*</b></span><input id="attendanceStudentId" type="text" maxlength="32" required autocomplete="off" placeholder="Enter your assigned student ID"></label>
+      <label><span>Student Name <b>*</b></span><input id="attendanceStudentName" type="text" maxlength="80" required autocomplete="name" placeholder="Enter full name"></label>
+      <div class="attendance-form-grid"><label><span>Class</span><select id="attendanceStudentClass"><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label><label><span>Batch</span><select id="attendanceStudentBatch"><option value="Morning">Morning</option><option value="Evening">Evening</option></select></label></div>
+      <p class="attendance-form-message" id="attendanceStudentFormMessage" role="alert" hidden></p>
+      <div class="attendance-dialog-actions"><button class="attendance-quiet-button" type="button" data-close-attendance-student>Cancel</button><button class="attendance-primary-button" id="attendanceStudentSave" type="submit">Save Student</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="attendance-dialog attendance-confirm-dialog" id="attendanceConfirmDialog" aria-labelledby="attendanceConfirmTitle">
+    <div class="attendance-student-form">
+      <div class="attendance-dialog-heading"><div><p class="attendance-kicker">PLEASE CONFIRM</p><h2 id="attendanceConfirmTitle">Confirm action</h2></div></div>
+      <p class="attendance-confirm-message" id="attendanceConfirmMessage"></p>
+      <div class="attendance-dialog-actions"><button class="attendance-quiet-button" id="attendanceConfirmCancel" type="button">Cancel</button><button class="attendance-primary-button" id="attendanceConfirmAccept" type="button">Confirm</button></div>
+    </div>
+  </dialog>
+  <section class="attendance-print-sheet" id="attendancePrintSheet" hidden aria-label="Attendance report print preview"></section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <dialog class="settings-dialog sound-dialog" id="soundDialog">
@@ -280,6 +370,7 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="attendance.js"></script>
   <script type="module" src="firebase-cloud.js"></script>
 </body>
 </html>

@@ -1,18 +1,76 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsExistingRecord() {
+      return signedIn() && resource.data.teacherUid == request.auth.uid;
+    }
+
+    function ownsIncomingRecord() {
+      return signedIn() && request.resource.data.teacherUid == request.auth.uid;
+    }
+
+    function validAttendanceClass(value) {
+      return value in ['4', '5', '6', '7', '8', '9', '10'];
+    }
+
+    function validAttendanceBatch(value) {
+      return value in ['Morning', 'Evening'];
+    }
+
     match /lessons/{lessonId} {
-      allow create: if request.auth != null
+      allow create: if signedIn()
         && request.resource.data.teacherUid == request.auth.uid
         && request.resource.data.classNumber in ['6', '7', '8', '9', '10']
         && request.resource.data.subject is string
         && request.resource.data.classwork is string
         && request.resource.data.homework is string;
-      allow read, delete: if request.auth != null
-        && resource.data.teacherUid == request.auth.uid;
-      allow update: if request.auth != null
-        && resource.data.teacherUid == request.auth.uid
+      allow read, delete: if ownsExistingRecord();
+      allow update: if ownsExistingRecord()
         && request.resource.data.teacherUid == request.auth.uid;
+    }
+
+    // Private student register. Each record belongs to one signed-in teacher.
+    match /attendanceStudents/{studentDocId} {
+      allow create: if ownsIncomingRecord()
+        && validAttendanceClass(request.resource.data.classNumber)
+        && validAttendanceBatch(request.resource.data.batch)
+        && request.resource.data.studentId is string
+        && request.resource.data.studentId.size() > 0
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.active == true;
+      allow read, delete: if ownsExistingRecord();
+      allow update: if ownsExistingRecord()
+        && ownsIncomingRecord()
+        && validAttendanceClass(request.resource.data.classNumber)
+        && validAttendanceBatch(request.resource.data.batch)
+        && request.resource.data.studentId is string
+        && request.resource.data.studentId.size() > 0
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0;
+    }
+
+    // One date + class + batch document stores a snapshot of the marked roster.
+    // ID/name snapshots keep previous monthly reports available if a student is removed later.
+    match /attendanceDays/{attendanceDayId} {
+      allow create: if ownsIncomingRecord()
+        && validAttendanceClass(request.resource.data.classNumber)
+        && validAttendanceBatch(request.resource.data.batch)
+        && request.resource.data.dateKey is string
+        && request.resource.data.entries is list
+        && request.resource.data.entries.size() <= 300;
+      allow read, delete: if ownsExistingRecord();
+      allow update: if ownsExistingRecord()
+        && ownsIncomingRecord()
+        && validAttendanceClass(request.resource.data.classNumber)
+        && validAttendanceBatch(request.resource.data.batch)
+        && request.resource.data.dateKey is string
+        && request.resource.data.entries is list
+        && request.resource.data.entries.size() <= 300;
     }
   }
 }
