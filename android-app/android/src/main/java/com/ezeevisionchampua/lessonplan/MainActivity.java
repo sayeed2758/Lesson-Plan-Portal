@@ -35,6 +35,9 @@ import android.widget.Toast;
 import android.net.http.SslError;
 
 import java.io.OutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import androidx.core.content.FileProvider;
 import java.util.ArrayList;
 
 public class MainActivity extends Activity {
@@ -208,6 +211,28 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void beginPdfShare(String fileName, String base64Content) {
+        try {
+            byte[] pdfBytes = Base64.decode(base64Content, Base64.DEFAULT);
+            File folder = new File(getCacheDir(), "shared_pdfs");
+            if (!folder.exists() && !folder.mkdirs()) throw new IllegalStateException("Unable to prepare PDF share folder.");
+            String cleanName = fileName == null ? "EZEE-VISION-attendance.pdf" : fileName.replaceAll("[^A-Za-z0-9._-]", "-");
+            if (!cleanName.toLowerCase().endsWith(".pdf")) cleanName += ".pdf";
+            File pdfFile = new File(folder, cleanName);
+            try (FileOutputStream output = new FileOutputStream(pdfFile)) { output.write(pdfBytes); output.flush(); }
+            Uri contentUri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", pdfFile);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("application/pdf");
+            send.putExtra(Intent.EXTRA_STREAM, contentUri);
+            send.putExtra(Intent.EXTRA_TITLE, cleanName);
+            send.setClipData(ClipData.newUri(getContentResolver(), cleanName, contentUri));
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(send, "Share Attendance PDF"));
+        } catch (Exception e) {
+            Toast.makeText(this, "Could not share the attendance PDF: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
     private String safeFileName(String name) {
         String clean = name == null ? "EZEE-VISION-lesson-history.csv" : name.replaceAll("[^A-Za-z0-9._-]", "-");
         if (!clean.toLowerCase().endsWith(".csv")) clean += ".csv";
@@ -319,6 +344,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void sharePdf(String fileName, String base64Content) {
+            activity.runOnUiThread(() -> activity.beginPdfShare(fileName, base64Content));
+        }
+
+        @JavascriptInterface
         public void printHtml(String title, String html) {
             activity.runOnUiThread(() -> activity.printHtmlDocument(
                     title == null ? "EZEE VISION CHAMPUA Diary" : title,
@@ -334,8 +364,20 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+        if (webView == null) {
+            super.onBackPressed();
+            return;
+        }
+        // Let the web app close an open dialog or return from Attendance/Teacher Portal
+        // before the Android activity navigates backward or exits.
+        webView.evaluateJavascript(
+                "(function(){try{return !!(window.EVApp && window.EVApp.handleBack && window.EVApp.handleBack());}catch(e){return false;}})()",
+                value -> {
+                    if (!"true".equals(value)) {
+                        if (webView != null && webView.canGoBack()) webView.goBack();
+                        else super.onBackPressed();
+                    }
+                });
     }
 
     @Override
