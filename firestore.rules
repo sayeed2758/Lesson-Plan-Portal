@@ -5,6 +5,16 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Shared Attendance access is an email allowlist, separate from Firebase Authentication.
+    // Existing accounts/passwords remain unchanged. Add future teacher emails here when authorised.
+    function approvedAttendanceTeacher() {
+      return signedIn()
+        && request.auth.token.email in [
+          'creativesayeedd@gmail.com',
+          'aqueelenamullah@gmail.com'
+        ];
+    }
+
     function ownsExistingRecord() {
       return signedIn() && resource.data.teacherUid == request.auth.uid;
     }
@@ -17,11 +27,13 @@ service cloud.firestore {
       return value in ['4', '5', '6', '7', '8', '9', '10'];
     }
 
-    function validAttendanceBatch(value) {
-      return value in ['Morning', 'Evening'];
+    function validAttendanceBatchForClass(classNumber, batch) {
+      return batch == 'Evening'
+        || (batch == 'Morning' && classNumber in ['6', '10']);
     }
 
     match /lessons/{lessonId} {
+      // Existing personal Lesson History permissions are intentionally unchanged.
       allow create: if signedIn()
         && request.resource.data.teacherUid == request.auth.uid
         && request.resource.data.classNumber in ['6', '7', '8', '9', '10']
@@ -33,44 +45,51 @@ service cloud.firestore {
         && request.resource.data.teacherUid == request.auth.uid;
     }
 
-    // Private student register. Each record belongs to one signed-in teacher.
+    // Shared institute student register: only the two approved email accounts can access it.
     match /attendanceStudents/{studentDocId} {
-      allow create: if ownsIncomingRecord()
+      allow create: if approvedAttendanceTeacher()
+        && ownsIncomingRecord()
         && validAttendanceClass(request.resource.data.classNumber)
-        && validAttendanceBatch(request.resource.data.batch)
+        && validAttendanceBatchForClass(request.resource.data.classNumber, request.resource.data.batch)
         && request.resource.data.studentId is string
         && request.resource.data.studentId.size() > 0
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
-        && request.resource.data.active == true;
-      allow read, delete: if ownsExistingRecord();
-      allow update: if ownsExistingRecord()
-        && ownsIncomingRecord()
+        && request.resource.data.active == true
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid;
+      allow read, delete: if approvedAttendanceTeacher();
+      allow update: if approvedAttendanceTeacher()
+        && request.resource.data.teacherUid == resource.data.teacherUid
         && validAttendanceClass(request.resource.data.classNumber)
-        && validAttendanceBatch(request.resource.data.batch)
+        && validAttendanceBatchForClass(request.resource.data.classNumber, request.resource.data.batch)
         && request.resource.data.studentId is string
         && request.resource.data.studentId.size() > 0
         && request.resource.data.name is string
-        && request.resource.data.name.size() > 0;
+        && request.resource.data.name.size() > 0
+        && request.resource.data.updatedByUid == request.auth.uid;
     }
 
-    // One date + class + batch document stores a snapshot of the marked roster.
-    // ID/name snapshots keep previous monthly reports available if a student is removed later.
+    // Shared date + class + batch sheet. Any approved teacher can view/edit every class.
     match /attendanceDays/{attendanceDayId} {
-      allow create: if ownsIncomingRecord()
-        && validAttendanceClass(request.resource.data.classNumber)
-        && validAttendanceBatch(request.resource.data.batch)
-        && request.resource.data.dateKey is string
-        && request.resource.data.entries is list
-        && request.resource.data.entries.size() <= 300;
-      allow read, delete: if ownsExistingRecord();
-      allow update: if ownsExistingRecord()
+      allow create: if approvedAttendanceTeacher()
         && ownsIncomingRecord()
         && validAttendanceClass(request.resource.data.classNumber)
-        && validAttendanceBatch(request.resource.data.batch)
+        && validAttendanceBatchForClass(request.resource.data.classNumber, request.resource.data.batch)
         && request.resource.data.dateKey is string
         && request.resource.data.entries is list
-        && request.resource.data.entries.size() <= 300;
+        && request.resource.data.entries.size() <= 300
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid;
+      allow read, delete: if approvedAttendanceTeacher();
+      allow update: if approvedAttendanceTeacher()
+        && request.resource.data.teacherUid == resource.data.teacherUid
+        && validAttendanceClass(request.resource.data.classNumber)
+        && validAttendanceBatchForClass(request.resource.data.classNumber, request.resource.data.batch)
+        && request.resource.data.dateKey is string
+        && request.resource.data.entries is list
+        && request.resource.data.entries.size() <= 300
+        && request.resource.data.updatedByUid == request.auth.uid;
     }
   }
 }

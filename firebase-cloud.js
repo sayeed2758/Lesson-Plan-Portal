@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, collection, addDoc, getDocs, query, where, limit, serverTimestamp, deleteDoc, doc, setDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, collection, addDoc, getDocs, query, where, limit, serverTimestamp, deleteDoc, doc, updateDoc, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -30,6 +30,12 @@ let currentUser = null;
 let createMode = false;
 let records = [];
 let pendingLesson = null;
+// Attendance access is intentionally limited to the two existing teacher accounts supplied by the institute owner.
+// Add future teacher emails here AND to firestore.rules; no Firebase Auth accounts or passwords are recreated.
+const APPROVED_ATTENDANCE_EMAILS = new Set([
+  'creativesayeedd@gmail.com',
+  'aqueelenamullah@gmail.com'
+]);
 const buttonBusyStates = new WeakMap();
 
 function setButtonBusy(button, busy, loadingLabel = '') {
@@ -73,7 +79,7 @@ function setCloudStatus(user) {
   if (authSubmit) authSubmit.textContent = createMode ? 'Create Account' : 'Sign In';
   if (authForm) authForm.hidden = !!user;
   if (authModeToggle) authModeToggle.hidden = !!user;
-  if (authModeHint && user) authModeHint.textContent = `Signed in as ${user.email || 'teacher'}. Your records are private to this account.`;
+  if (authModeHint && user) authModeHint.textContent = `Signed in as ${user.email || 'teacher'}. Lesson history remains private to this account.`;
   if (authEmail && user) authEmail.value = user.email || '';
 }
 function firebaseReady() {
@@ -99,8 +105,13 @@ function dispatchCloudEvent(name, detail = {}) {
   window.dispatchEvent(new CustomEvent(name, { detail }));
 }
 
+function isApprovedAttendanceTeacher(user = currentUser) {
+  return Boolean(user?.email && APPROVED_ATTENDANCE_EMAILS.has(String(user.email).trim().toLowerCase()));
+}
+
 function requireAttendanceAccess() {
   if (!db || !currentUser) throw new Error('Sign in to the Teacher Portal before managing attendance.');
+  if (!isApprovedAttendanceTeacher(currentUser)) throw new Error('This email is not yet approved for shared institute Attendance. Contact the portal administrator.');
   return currentUser;
 }
 
@@ -109,27 +120,51 @@ function createCloudBridge(configured) {
     ready: true,
     configured: Boolean(configured),
     get user() { return currentUser; },
+    get attendanceAuthorized() { return isApprovedAttendanceTeacher(currentUser); },
+    isAttendanceTeacher(user = currentUser) { return isApprovedAttendanceTeacher(user); },
     async listAttendanceStudents() {
-      const user = requireAttendanceAccess();
-      const snapshot = await getDocs(query(collection(db, 'attendanceStudents'), where('teacherUid', '==', user.uid)));
+      requireAttendanceAccess();
+      const snapshot = await getDocs(collection(db, 'attendanceStudents'));
       return snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    },
+    listenAttendanceStudents(onData, onError = () => {}) {
+      requireAttendanceAccess();
+      return onSnapshot(collection(db, 'attendanceStudents'), (snapshot) => {
+        onData(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
+      }, onError);
     },
     async addAttendanceStudent(student) {
       const user = requireAttendanceAccess();
+      const studentId = String(student.studentId || '').trim();
+      const classNumber = String(student.classNumber || '');
+      const batch = String(student.batch || '');
+      const safeStudentId = encodeURIComponent(studentId);
+      const recordId = `stu_c${classNumber}_${batch.toLowerCase()}_${safeStudentId}`;
+      const reference = doc(db, 'attendanceStudents', recordId);
+      const now = new Date().toISOString();
       const payload = {
-        studentId: String(student.studentId || '').trim(),
+        studentId,
         name: String(student.name || '').trim(),
-        classNumber: String(student.classNumber || ''),
-        batch: String(student.batch || ''),
+        classNumber,
+        batch,
         active: true,
+        // teacherUid is retained for compatibility with older records; it is the creator, not an access boundary.
         teacherUid: user.uid,
+        createdByUid: user.uid,
+        createdByEmail: user.email || '',
+        updatedByUid: user.uid,
+        updatedByEmail: user.email || '',
         createdAt: serverTimestamp(),
-        createdAtClient: new Date().toISOString(),
+        createdAtClient: now,
         updatedAt: serverTimestamp(),
-        updatedAtClient: new Date().toISOString()
+        updatedAtClient: now
       };
-      const reference = await addDoc(collection(db, 'attendanceStudents'), payload);
-      return { id: reference.id, ...payload };
+      await runTransaction(db, async (transaction) => {
+        const existing = await transaction.get(reference);
+        if (existing.exists()) throw new Error(`Student ID ${studentId} already exists in this class and batch.`);
+        transaction.set(reference, payload);
+      });
+      return { id: recordId, ...payload };
     },
     async updateAttendanceStudent(id, student) {
       const user = requireAttendanceAccess();
@@ -139,11 +174,14 @@ function createCloudBridge(configured) {
         name: String(student.name || '').trim(),
         classNumber: String(student.classNumber || ''),
         batch: String(student.batch || ''),
+        updatedByUid: user.uid,
+        updatedByEmail: user.email || '',
         updatedAt: serverTimestamp(),
         updatedAtClient: new Date().toISOString()
       };
-      await updateDoc(doc(db, 'attendanceStudents', id), { ...payload, teacherUid: user.uid });
-      return { id, ...payload, teacherUid: user.uid, active: true };
+      // Do not replace the creator's legacy teacherUid when another approved teacher edits the shared record.
+      await updateDoc(doc(db, 'attendanceStudents', id), payload);
+      return { id, ...payload, active: true };
     },
     async deleteAttendanceStudent(id) {
       requireAttendanceAccess();
@@ -153,28 +191,49 @@ function createCloudBridge(configured) {
       return true;
     },
     async listAttendanceDays() {
-      const user = requireAttendanceAccess();
-      const snapshot = await getDocs(query(collection(db, 'attendanceDays'), where('teacherUid', '==', user.uid)));
+      requireAttendanceAccess();
+      const snapshot = await getDocs(collection(db, 'attendanceDays'));
       return snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    },
+    listenAttendanceDays(onData, onError = () => {}) {
+      requireAttendanceAccess();
+      return onSnapshot(collection(db, 'attendanceDays'), (snapshot) => {
+        onData(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
+      }, onError);
     },
     async saveAttendanceDay(day) {
       const user = requireAttendanceAccess();
       const id = String(day.id || '').trim();
       if (!id) throw new Error('Attendance record key is missing.');
-      const { id: ignoredId, ...data } = day;
-      const payload = {
-        ...data,
-        teacherUid: user.uid,
-        teacherEmail: user.email || '',
-        updatedAt: serverTimestamp(),
-        updatedAtClient: new Date().toISOString()
-      };
-      await setDoc(doc(db, 'attendanceDays', id), payload, { merge: true });
-      return { id, ...payload };
+      const { id: ignoredId, expectedUpdatedAtClient = '', ...data } = day;
+      const reference = doc(db, 'attendanceDays', id);
+      const now = new Date().toISOString();
+      let savedPayload = null;
+      await runTransaction(db, async (transaction) => {
+        const snapshot = await transaction.get(reference);
+        const existing = snapshot.exists() ? snapshot.data() : null;
+        const actualVersion = String(existing?.updatedAtClient || '');
+        if (actualVersion !== String(expectedUpdatedAtClient || '')) {
+          throw new Error('Another teacher updated this attendance sheet while you were editing. Your unsaved changes are still on this device. Refresh the sheet, review the latest marks, and then save again.');
+        }
+        savedPayload = {
+          ...data,
+          // Preserve original creator/legacy fields; editing teacher is separately audited.
+          teacherUid: existing?.teacherUid || user.uid,
+          teacherEmail: existing?.teacherEmail || existing?.createdByEmail || user.email || '',
+          createdByUid: existing?.createdByUid || existing?.teacherUid || user.uid,
+          createdByEmail: existing?.createdByEmail || existing?.teacherEmail || user.email || '',
+          updatedByUid: user.uid,
+          updatedByEmail: user.email || '',
+          updatedAt: serverTimestamp(),
+          updatedAtClient: now
+        };
+        transaction.set(reference, savedPayload, { merge: true });
+      });
+      return { id, ...savedPayload };
     }
   });
 }
-
 function publishCloudBridge(configured) {
   window.EVCloud = createCloudBridge(configured);
   dispatchCloudEvent('ezee:cloud-ready', { configured: Boolean(configured) });
@@ -202,7 +261,7 @@ function setInitialCloudState() {
     db = getFirestore(app);
     onAuthStateChanged(auth, async (user) => {
       setCloudStatus(user);
-      dispatchCloudEvent('ezee:auth-state', { user: user ? { uid: user.uid, email: user.email || '', displayName: user.displayName || '' } : null });
+      dispatchCloudEvent('ezee:auth-state', { user: user ? { uid: user.uid, email: user.email || '', displayName: user.displayName || '' } : null, attendanceAuthorized: isApprovedAttendanceTeacher(user) });
       if (user) {
         await loadHistory(false);
         if (pendingLesson) {
@@ -232,7 +291,7 @@ function openTeacherAccount() {
   }
   createMode = false;
   if (authModeHint) authModeHint.textContent = currentUser
-    ? `Signed in as ${currentUser.email || 'teacher'}. Your records are private to this account.`
+    ? `Signed in as ${currentUser.email || 'teacher'}. Lesson history remains private to this account.`
     : 'Sign in with your existing teacher account. Only trusted teachers should create accounts.';
   if (authModeToggle) {
     authModeToggle.hidden = !!currentUser;

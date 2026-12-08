@@ -26,6 +26,11 @@
     screen: 'home',
     panel: 'students',
     user: null,
+    attendanceAllowed: false,
+    unsubscribeStudents: null,
+    unsubscribeDays: null,
+    syncUid: '',
+    remoteUpdatePending: false,
     cloudReady: false,
     configured: false,
     students: [],
@@ -136,7 +141,7 @@
     });
     if (options.scroll !== false) window.scrollTo({ top: 0, behavior: 'auto' });
     if (name === 'attendance') {
-      if (state.user && (state.loadedForUid !== state.user.uid || Date.now() - state.loadedAt > 120000)) loadAttendanceData().catch((error) => notify(error.message || 'Could not load attendance data.', true));
+      if (state.user && state.attendanceAllowed && (state.loadedForUid !== state.user.uid || Date.now() - state.loadedAt > 120000)) loadAttendanceData().catch((error) => notify(error.message || 'Could not load attendance data.', true));
       else renderLoginState();
     }
     return true;
@@ -188,39 +193,89 @@
   }
 
   function currentDayRecord() {
-    return state.days.find((day) => day.dateKey === state.dateKey
-      && String(day.classNumber) === state.classNumber
-      && day.batch === state.batch) || null;
+    return state.days
+      .filter((day) => day.dateKey === state.dateKey
+        && String(day.classNumber) === state.classNumber
+        && day.batch === state.batch)
+      .sort((a, b) => String(b.updatedAtClient || b.createdAtClient || '').localeCompare(String(a.updatedAtClient || a.createdAtClient || '')))[0] || null;
   }
 
   function makeDayDocumentId() {
-    const uid = String(state.user?.uid || '').replace(/[^A-Za-z0-9_-]/g, '_');
-    return `att_${uid}_${state.dateKey}_c${state.classNumber}_${state.batch.toLowerCase()}`;
+    const existing = currentDayRecord();
+    if (existing?.id) return existing.id; // Preserve and continue editing a legacy teacher-owned sheet without deleting it.
+    return `att_${state.dateKey}_c${state.classNumber}_${state.batch.toLowerCase()}`;
   }
 
   function updateAuthState() {
-    const loggedIn = Boolean(state.user);
+    const loggedIn = Boolean(state.user && state.attendanceAllowed);
     if (els.attendanceAuthState) {
       els.attendanceAuthState.classList.toggle('is-online', loggedIn);
       els.attendanceAuthState.classList.toggle('is-error', state.cloudReady && !state.configured);
     }
     if (els.attendanceAuthText) {
       els.attendanceAuthText.textContent = loggedIn
-        ? `Signed in · ${state.user.email || 'Teacher account'}`
-        : (state.configured ? 'Teacher sign-in required' : 'Firebase setup required');
+        ? `Shared institute access · ${state.user.email || 'Teacher account'}`
+        : (state.user ? 'Signed in, but this email is not approved for shared Attendance' : (state.configured ? 'Teacher sign-in required' : 'Firebase setup required'));
     }
     renderLoginState();
   }
 
   function renderLoginState() {
-    const loggedIn = Boolean(state.user);
-    if (els.attendanceLoginRequired) els.attendanceLoginRequired.hidden = loggedIn;
+    const loggedIn = Boolean(state.user && state.attendanceAllowed);
+    if (els.attendanceLoginRequired) {
+      els.attendanceLoginRequired.hidden = loggedIn;
+      const heading = els.attendanceLoginRequired.querySelector('h2');
+      const message = els.attendanceLoginRequired.querySelector('p');
+      if (state.user && !state.attendanceAllowed) {
+        if (heading) heading.textContent = 'Attendance access not enabled';
+        if (message) message.textContent = `You are signed in as ${state.user.email || 'this account'}, but this email is not on the approved shared Attendance list. Ask the administrator to authorise it.`;
+      } else {
+        if (heading) heading.textContent = 'Teacher sign-in required';
+        if (message) message.textContent = 'Sign in with an approved teacher email to access the shared institute Attendance register.';
+      }
+    }
     if (els.attendanceWorkspace) els.attendanceWorkspace.hidden = !loggedIn;
+  }
+
+  function stopAttendanceRealtimeSync() {
+    state.unsubscribeStudents?.();
+    state.unsubscribeDays?.();
+    state.unsubscribeStudents = null;
+    state.unsubscribeDays = null;
+    state.syncUid = '';
+  }
+
+  function startAttendanceRealtimeSync() {
+    const cloud = window.EVCloud;
+    if (!state.user || !state.attendanceAllowed || !cloud?.configured) return;
+    if (state.syncUid === state.user.uid && state.unsubscribeStudents && state.unsubscribeDays) return;
+    stopAttendanceRealtimeSync();
+    state.syncUid = state.user.uid;
+    state.unsubscribeStudents = cloud.listenAttendanceStudents((students) => {
+      state.students = Array.isArray(students) ? students : [];
+      if (!state.dirty) loadCurrentDayIntoState();
+      renderStudents();
+      renderDailyAttendance();
+      renderReports();
+    }, (error) => notify(friendlyError(error), true));
+    state.unsubscribeDays = cloud.listenAttendanceDays((days) => {
+      const previousVersion = String(state.currentRecord?.updatedAtClient || '');
+      state.days = Array.isArray(days) ? days : [];
+      const latest = currentDayRecord();
+      if (!state.dirty) {
+        state.currentRecord = latest;
+        loadCurrentDayIntoState();
+      } else if (latest && String(latest.updatedAtClient || '') !== previousVersion) {
+        state.remoteUpdatePending = true;
+      }
+      renderDailyAttendance();
+      renderReports();
+    }, (error) => notify(friendlyError(error), true));
   }
 
   async function loadAttendanceData() {
     const cloud = window.EVCloud;
-    if (!state.user || !cloud?.configured) {
+    if (!state.user || !state.attendanceAllowed || !cloud?.configured) {
       renderLoginState();
       return;
     }
@@ -232,7 +287,7 @@
     state.days = Array.isArray(days) ? days : [];
     state.loadedForUid = state.user.uid;
     state.loadedAt = Date.now();
-    loadCurrentDayIntoState();
+    if (!state.dirty) loadCurrentDayIntoState();
     renderStudents();
     renderDailyAttendance();
     renderReports();
@@ -256,15 +311,15 @@
 
   function renderStudents() {
     if (!els.studentList || !els.registerSummary) return;
-    if (!state.user) {
-      els.registerSummary.textContent = 'Sign in to manage the student register.';
-      els.studentList.innerHTML = '<div class="attendance-empty-state">Teacher sign-in is required to view students.</div>';
+    if (!state.user || !state.attendanceAllowed) {
+      els.registerSummary.textContent = 'Approved teacher access is required.';
+      els.studentList.innerHTML = '<div class="attendance-empty-state">Sign in with an approved institute teacher email to view the shared student register.</div>'; 
       return;
     }
     const students = activeStudents();
     els.registerSummary.textContent = `Class ${state.classNumber} · ${state.batch} Batch · ${students.length} active student${students.length === 1 ? '' : 's'}`;
     if (!students.length) {
-      els.studentList.innerHTML = '<div class="attendance-empty-state">No students have been added to this class and batch yet. Use “Add Student” to create the register. Student ID and name will be kept private to your teacher account.</div>';
+      els.studentList.innerHTML = '<div class="attendance-empty-state">No students have been added to this class and batch yet. Use “Add Student” to update the shared institute register.</div>';
       return;
     }
     els.studentList.innerHTML = students.map((student, index) => `
@@ -316,7 +371,7 @@
       return;
     }
     const students = activeStudents();
-    const savedForDate = currentDayRecord();
+    const savedForDate = state.currentRecord || currentDayRecord();
     if (els.dailyDateLabel) els.dailyDateLabel.textContent = formatDate(state.dateKey);
     if (els.dailySubheading) els.dailySubheading.textContent = `Class ${state.classNumber} · ${state.batch} Batch · Mark each student below.`;
     if (!students.length) {
@@ -388,8 +443,8 @@
 
   async function saveStudent(event) {
     event.preventDefault();
-    if (!state.user || !window.EVCloud?.configured) {
-      setStudentFormError('Please sign in to the Teacher Portal first.');
+    if (!state.user || !state.attendanceAllowed || !window.EVCloud?.configured) {
+      setStudentFormError('Sign in with an approved teacher email first.');
       return;
     }
     const studentId = els.studentId?.value.trim() || '';
@@ -449,8 +504,8 @@
   async function importSuppliedRoster() {
     const roster = Array.isArray(window.EVAttendanceRoster?.entries) ? window.EVAttendanceRoster.entries : [];
     const pendingCount = Array.isArray(window.EVAttendanceRoster?.pendingClass8) ? window.EVAttendanceRoster.pendingClass8.length : 0;
-    if (!state.user || !window.EVCloud?.configured) {
-      notify('Sign in to the Teacher Portal before importing the student list.', true);
+    if (!state.user || !state.attendanceAllowed || !window.EVCloud?.configured) {
+      notify('Sign in with an approved teacher email before importing the student list.', true);
       showScreen('teacher');
       return;
     }
@@ -551,7 +606,7 @@
   }
 
   async function saveDailyAttendance() {
-    if (!state.user || !window.EVCloud?.configured) { notify('Sign in to the Teacher Portal before saving attendance.', true); return; }
+    if (!state.user || !state.attendanceAllowed || !window.EVCloud?.configured) { notify('Sign in with an approved teacher email before saving attendance.', true); return; }
     const students = activeStudents();
     const activeEntries = allDailyEntries();
     if (!students.length || activeEntries.some((entry) => !STATUSES.includes(entry.status))) {
@@ -573,6 +628,7 @@
     }
     const payload = {
       id: makeDayDocumentId(),
+      expectedUpdatedAtClient: state.currentRecord?.updatedAtClient || '',
       dateKey: state.dateKey,
       classNumber: state.classNumber,
       batch: state.batch,
@@ -588,7 +644,8 @@
       state.days = state.days.filter((day) => day.id !== saved.id).concat(saved);
       state.currentRecord = saved;
       state.dirty = false;
-      notify('Daily attendance saved securely to your teacher account.');
+      state.remoteUpdatePending = false;
+      notify('Attendance saved to the shared institute register. All approved teachers can see the update.');
       renderDailyAttendance();
       renderReports();
     } catch (error) {
@@ -856,9 +913,12 @@
 
   function onAuthState(user) {
     state.user = user || null;
+    state.attendanceAllowed = Boolean(state.user && window.EVCloud?.attendanceAuthorized);
     updateAuthState();
-    if (!state.user) {
+    if (!state.user || !state.attendanceAllowed) {
+      stopAttendanceRealtimeSync();
       state.loadedForUid = '';
+      state.remoteUpdatePending = false;
       state.loadedAt = 0;
       state.students = [];
       state.days = [];
@@ -868,7 +928,8 @@
       renderStudents();
       renderDailyAttendance();
       renderReports();
-    } else if (state.screen === 'attendance') {
+    } else {
+      startAttendanceRealtimeSync();
       loadAttendanceData().catch((error) => notify(friendlyError(error), true));
     }
   }

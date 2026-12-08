@@ -11,5 +11,19 @@
   "android_version_consistent": "1.3.1 / code 5",
   "manifest_xml": "passed",
   "workflow_yaml": "passed",
-  "static_assertions": "passed"
+  "static_assertions": "passed",
+  "version": "1.5.0",
+  "shared_attendance": {
+    "approved_teacher_emails": [
+      "creativesayeedd@gmail.com",
+      "aqueelenamullah@gmail.com"
+    ],
+    "shared_student_and_attendance_collections": "present",
+    "firestore_realtime_listeners": "present",
+    "transaction_version_conflict_guard": "present",
+    "existing_email_password_accounts": "preserved",
+    "lesson_history_private_uid_filter": "preserved",
+    "firebase_console_rules_publish": "pending deployment",
+    "live_two_account_device_sync_test": "pending deployment"
+  }
 }
