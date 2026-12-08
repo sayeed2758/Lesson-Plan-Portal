@@ -68,6 +68,7 @@
     saveDay: $('#attendanceSaveDay'),
     markAllPresent: $('#attendanceMarkAllPresent'),
     printAbsentees: $('#attendancePrintAbsentees'),
+    shareAbsentees: $('#attendanceShareAbsentees'),
     reportMonth: $('#attendanceReportMonth'),
     reportStudent: $('#attendanceReportStudent'),
     confirmDialog: $('#attendanceConfirmDialog'),
@@ -412,6 +413,7 @@
       else els.saveHint.textContent = state.dirty ? 'Changes are not saved yet.' : (savedForDate ? 'Attendance saved. You can edit statuses and save again.' : 'All students marked. Save the daily attendance to keep the record.');
     }
     if (els.printAbsentees) els.printAbsentees.disabled = !savedForDate || state.dirty || state.busy;
+    if (els.shareAbsentees) els.shareAbsentees.disabled = !savedForDate || state.dirty || state.busy;
     if (els.markAllPresent) els.markAllPresent.disabled = !entries.length || state.busy;
   }
 
@@ -852,7 +854,12 @@
       .ev-print-table th,.ev-print-table td{border:1px solid #aeb8b0;padding:8px 9px;text-align:left;vertical-align:middle}
       .ev-print-table th{background:#eef3ee;color:#25382b;font-weight:800}
       .ev-print-empty{text-align:center;color:#5e695f;font-style:italic;padding:15px!important}
-      .ev-print-signatures{display:flex;justify-content:space-between;gap:20px;margin-top:18mm;font-size:9pt}
+      .ev-print-signatures{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;margin-top:18mm;font-size:9pt;break-inside:avoid;page-break-inside:avoid}
+      .ev-signature-block{width:46%;min-height:28mm;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+      .ev-signature-script{display:block;min-height:11mm;margin:0 0 1mm 2mm;color:#18241d;font-family:"Segoe Script","Brush Script MT","Comic Sans MS",cursive;font-size:16pt;font-style:italic;font-weight:600;transform:rotate(-2deg)}
+      .ev-signature-rule{display:block;width:100%;border-top:1px solid #3e4940;margin-top:1mm}
+      .ev-signature-label{display:block;margin-top:2mm;color:#303a32;font-size:8.5pt}
+      .ev-founder-signature{display:block;width:34mm;height:18mm;object-fit:contain;object-position:left bottom;margin:0 0 1mm 0}
       .ev-print-foot{margin-top:9mm;padding-top:3mm;border-top:1px solid #e0e4e0;color:#69736b;text-align:center;font-size:8pt}
       .ev-report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6mm 0}
       .ev-report-stat{padding:9px;border:1px solid #cbd5cd;border-radius:7px;background:#f7faf7}
@@ -862,25 +869,209 @@
     `;
   }
 
+  const CLASS_TEACHERS = Object.freeze({
+    '4': 'Abdur Rahman Sir', '5': 'Takmil Sir', '6': 'Shahid Sir',
+    '7': 'Zeeshan Sir', '8': 'Shahid Sir', '9': 'Enam Sir', '10': 'Zeeshan Sir'
+  });
+
+  function assetUrl(path) { return new URL(path, document.baseURI).href; }
+
   function brandPrintHeader() {
-    return `<header class="ev-print-brand"><img src="assets/ev-logo.png" alt="EZEE VISION logo"><div><h1>EZEE VISION CHAMPUA</h1><p>Opposite to Swagat Guest House Champua</p></div></header>`;
+    return `<header class="ev-print-brand"><img src="${escapeHtml(assetUrl('assets/ev-logo.png'))}" alt="EZEE VISION logo"><div><h1>EZEE VISION CHAMPUA</h1><p>Opposite to Swagat Guest House Champua</p></div></header>`;
+  }
+
+  function printSignatureBlock() {
+    const classTeacher = CLASS_TEACHERS[String(state.classNumber)] || 'Class Teacher';
+    return `<div class="ev-print-signatures">
+      <div class="ev-signature-block"><span class="ev-signature-script">${escapeHtml(classTeacher)}</span><span class="ev-signature-rule"></span><span class="ev-signature-label">Class Teacher Signature</span></div>
+      <div class="ev-signature-block"><img class="ev-founder-signature" src="${escapeHtml(assetUrl('assets/founder-signature.png'))}" alt="Founder signature"><span class="ev-signature-rule"></span><span class="ev-signature-label">Founder Signature</span></div>
+    </div>`;
+  }
+
+  function getAbsenteeAndLateEntries() {
+    return (state.currentRecord?.entries || []).filter((entry) => entry.status === 'Absent' || entry.status === 'Late');
+  }
+
+  function getAttendanceReportMeta() {
+    const date = new Date(`${state.dateKey}T00:00:00`);
+    const weekday = new Intl.DateTimeFormat('en-IN', { weekday: 'long' }).format(date);
+    return {
+      dateLabel: formatDate(state.dateKey, false), weekday,
+      heading: `ABSENTEES & LATE ARRIVALS — CLASS ${state.classNumber} · ${state.batch.toUpperCase()} BATCH, ${formatDate(state.dateKey, false)} (${weekday})`,
+      title: `Attendance Report - Class ${state.classNumber} - ${state.batch} Batch - ${state.dateKey}`,
+      teacher: CLASS_TEACHERS[String(state.classNumber)] || 'Class Teacher'
+    };
+  }
+
+  function attendanceReportRowsHtml(entries) {
+    if (!entries.length) return '<tr><td class="ev-print-empty" colspan="5">No absentees or late arrivals recorded.</td></tr>';
+    return entries.map((entry, index) => {
+      const recordedLateMinutes = Number(entry.lateMinutes || 0);
+      const lateText = entry.status === 'Late' ? (recordedLateMinutes >= 1 ? `${recordedLateMinutes} minutes` : 'Not recorded') : '—';
+      return `<tr><td>${index + 1}</td><td>${escapeHtml(entry.studentId)}</td><td>${escapeHtml(entry.name)}</td><td>${escapeHtml(entry.status)}</td><td>${escapeHtml(lateText)}</td></tr>`;
+    }).join('');
   }
 
   function printAbsentees() {
     if (!state.currentRecord || state.dirty) {
-      notify('Save the daily attendance first, then print the absentee list.', true);
+      notify('Save the daily attendance first, then print the attendance report.', true);
       return;
     }
-    const absent = (state.currentRecord.entries || []).filter((entry) => entry.status === 'Absent');
-    const title = `Absentees — Class ${state.classNumber} — ${state.batch} Batch`;
-    const date = new Date(`${state.dateKey}T00:00:00`);
-    const weekday = new Intl.DateTimeFormat('en-IN', { weekday: 'long' }).format(date);
-    const heading = `ABSENTEES — CLASS ${state.classNumber} · ${state.batch.toUpperCase()} BATCH, ${formatDate(state.dateKey, false)} (${weekday})`;
-    const rows = absent.length
-      ? absent.map((student, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(student.studentId)}</td><td>${escapeHtml(student.name)}</td></tr>`).join('')
-      : '<tr><td class="ev-print-empty" colspan="3">No absentees recorded.</td></tr>';
-    const html = `<main class="ev-print-page">${brandPrintHeader()}<h2 class="ev-print-title">${escapeHtml(heading)}</h2><table class="ev-print-table"><thead><tr><th style="width:16%">Sl. No.</th><th style="width:28%">Student ID</th><th>Name</th></tr></thead><tbody>${rows}</tbody></table><div class="ev-print-signatures"><span>Class Teacher: __________________________</span><span>Signature: ________________________</span></div></main>`;
-    printDocument(title, html);
+    const entries = getAbsenteeAndLateEntries();
+    const meta = getAttendanceReportMeta();
+    const rows = attendanceReportRowsHtml(entries);
+    const html = `<main class="ev-print-page">${brandPrintHeader()}<h2 class="ev-print-title">${escapeHtml(meta.heading)}</h2><table class="ev-print-table"><thead><tr><th style="width:10%">Sl. No.</th><th style="width:18%">Student ID</th><th>Name</th><th style="width:16%">Status</th><th style="width:16%">Late By</th></tr></thead><tbody>${rows}</tbody></table>${printSignatureBlock()}</main>`;
+    printDocument(meta.title, html);
+  }
+
+  // Self-contained PDF generator: works offline and does not depend on a third-party CDN.
+  function concatUint8(parts) {
+    const result = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
+    let offset = 0;
+    parts.forEach((part) => { result.set(part, offset); offset += part.length; });
+    return result;
+  }
+  function asciiBytes(value) { return new TextEncoder().encode(value); }
+  function pdfSafeText(value) {
+    return String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[–—]/g, '-').replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
+      .replace(/[^\x20-\x7E]/g, '').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+  }
+  function pdfText(x, y, value, size = 9, font = 'F1', color = '0.13 0.17 0.14') {
+    return `BT /${font} ${size} Tf ${color} rg 1 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)} Tm (${pdfSafeText(value)}) Tj ET\n`;
+  }
+  async function fetchAssetBytes(path) {
+    const response = await fetch(assetUrl(path), { cache: 'force-cache' });
+    if (!response.ok) throw new Error(`Could not load report image: ${path}`);
+    return new Uint8Array(await response.arrayBuffer());
+  }
+
+  async function buildAttendancePdf(entries, meta) {
+    const [logoBytes, signatureBytes] = await Promise.all([
+      fetchAssetBytes('assets/ev-logo-print.jpg'), fetchAssetBytes('assets/founder-signature.jpg')
+    ]);
+    const rowsPerPage = 20;
+    const rowChunks = entries.length ? Array.from({ length: Math.ceil(entries.length / rowsPerPage) }, (_, i) => entries.slice(i * rowsPerPage, (i + 1) * rowsPerPage)) : [[]];
+    const pageStreams = [];
+    const columns = [42, 82, 158, 365, 451, 553];
+
+    rowChunks.forEach((pageRows, pageIndex) => {
+      let stream = '1 1 1 rg 0 0 595 842 re f\nq 42 0 0 42 45 770 cm /Logo Do Q\n';
+      stream += pdfText(98, 793, 'EZEE VISION CHAMPUA', 16, 'F2', '0.09 0.28 0.19');
+      stream += pdfText(98, 776, 'Opposite to Swagat Guest House Champua', 8, 'F1', '0.32 0.38 0.33');
+      stream += '0.82 0.86 0.82 RG 0.8 w 42 755 m 553 755 l S\n';
+      stream += pdfText(82, 728, 'ABSENTEES & LATE ARRIVALS', 14, 'F2', '0.70 0.13 0.12');
+      stream += pdfText(95, 710, `CLASS ${state.classNumber} | ${state.batch.toUpperCase()} BATCH | ${meta.dateLabel} (${meta.weekday})`, 9, 'F2', '0.28 0.33 0.29');
+      const headerY = 661, headerH = 24;
+      stream += `0.92 0.95 0.92 rg 42 ${headerY} 511 ${headerH} re f\n0.63 0.69 0.64 RG 0.65 w 42 ${headerY} 511 ${headerH} re S\n`;
+      ['Sl. No.', 'Student ID', 'Name', 'Status', 'Late By'].forEach((heading, i) => {
+        stream += pdfText(columns[i] + 5, headerY + 8, heading, 8.5, 'F2', '0.12 0.20 0.15');
+        if (i > 0) stream += `${columns[i]} ${headerY} m ${columns[i]} ${headerY + headerH} l S\n`;
+      });
+      if (!pageRows.length) {
+        stream += '0.72 0.76 0.72 RG 0.65 w 42 613 511 30 re S\n';
+        stream += pdfText(168, 625, 'No absentees or late arrivals recorded.', 10, 'F3', '0.35 0.40 0.36');
+      } else {
+        pageRows.forEach((entry, rowIndex) => {
+          const y = 637 - rowIndex * 22;
+          stream += `0.70 0.74 0.70 RG 0.55 w 42 ${y} 511 22 re S\n`;
+          for (let i = 1; i < columns.length - 1; i++) stream += `${columns[i]} ${y} m ${columns[i]} ${y + 22} l S\n`;
+          const serial = pageIndex * rowsPerPage + rowIndex + 1;
+          const rawName = String(entry.name || '');
+          const name = rawName.length > 37 ? rawName.slice(0, 34) + '...' : rawName;
+          const recordedLateMinutes = Number(entry.lateMinutes || 0);
+          const lateBy = entry.status === 'Late' ? (recordedLateMinutes >= 1 ? `${recordedLateMinutes} min` : 'Not recorded') : '-';
+          stream += pdfText(columns[0] + 5, y + 7.2, serial, 8.5);
+          stream += pdfText(columns[1] + 5, y + 7.2, entry.studentId, 8.5);
+          stream += pdfText(columns[2] + 5, y + 7.2, name, 8.5);
+          stream += pdfText(columns[3] + 5, y + 7.2, entry.status, 8.5, 'F2', entry.status === 'Late' ? '0.12 0.32 0.62' : '0.68 0.14 0.12');
+          stream += pdfText(columns[4] + 5, y + 7.2, lateBy, 8.5);
+        });
+      }
+      if (pageIndex === rowChunks.length - 1) {
+        stream += pdfText(48, 121, meta.teacher, 15, 'F3', '0.09 0.12 0.10');
+        stream += '0.18 0.22 0.19 RG 0.8 w 45 108 m 255 108 l S\n';
+        stream += pdfText(48, 91, 'Class Teacher Signature', 8.5, 'F1', '0.18 0.22 0.19');
+        stream += 'q 105 0 0 75 405 92 cm /Sig Do Q\n';
+        stream += '0.18 0.22 0.19 RG 0.8 w 384 88 m 553 88 l S\n';
+        stream += pdfText(384, 72, 'Founder Signature', 8.5, 'F1', '0.18 0.22 0.19');
+      }
+      stream += '0.84 0.86 0.84 RG 0.5 w 42 42 m 553 42 l S\n';
+      stream += pdfText(42, 27, 'EZEE VISION CHAMPUA | Attendance Report', 7.5, 'F1', '0.39 0.43 0.40');
+      stream += pdfText(508, 27, `Page ${pageIndex + 1} of ${rowChunks.length}`, 7.5, 'F1', '0.39 0.43 0.40');
+      pageStreams.push(stream);
+    });
+
+    const objects = [];
+    objects[1] = asciiBytes('<< /Type /Catalog /Pages 2 0 R >>');
+    objects[3] = asciiBytes('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+    objects[4] = asciiBytes('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+    objects[5] = asciiBytes('<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>');
+    const imageObject = (bytes, width, height) => concatUint8([
+      asciiBytes(`<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`),
+      bytes, asciiBytes('\nendstream')
+    ]);
+    objects[6] = imageObject(logoBytes, 320, 320);
+    objects[7] = imageObject(signatureBytes, 1200, 863);
+    const pageIds = [];
+    let nextId = 8;
+    pageStreams.forEach((pageStream) => {
+      const pageId = nextId++, contentId = nextId++;
+      pageIds.push(pageId);
+      objects[pageId] = asciiBytes(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> /XObject << /Logo 6 0 R /Sig 7 0 R >> >> /Contents ${contentId} 0 R >>`);
+      const contentBytes = asciiBytes(pageStream);
+      objects[contentId] = concatUint8([asciiBytes(`<< /Length ${contentBytes.length} >>\nstream\n`), contentBytes, asciiBytes('\nendstream')]);
+    });
+    objects[2] = asciiBytes(`<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`);
+    const parts = [asciiBytes('%PDF-1.4\n')], offsets = [0];
+    let offset = parts[0].length;
+    for (let id = 1; id < objects.length; id++) {
+      if (!objects[id]) continue;
+      const bytes = concatUint8([asciiBytes(`${id} 0 obj\n`), objects[id], asciiBytes('\nendobj\n')]);
+      offsets[id] = offset; parts.push(bytes); offset += bytes.length;
+    }
+    const xrefOffset = offset;
+    let xref = `xref\n0 ${objects.length}\n0000000000 65535 f \n`;
+    for (let id = 1; id < objects.length; id++) xref += `${String(offsets[id] || 0).padStart(10, '0')} 00000 n \n`;
+    xref += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+    parts.push(asciiBytes(xref));
+    return new Blob([concatUint8(parts)], { type: 'application/pdf' });
+  }
+
+  function bytesToBase64(bytes) {
+    let binary = '';
+    for (let offset = 0; offset < bytes.length; offset += 0x8000) binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + 0x8000, bytes.length)));
+    return btoa(binary);
+  }
+
+  async function shareAbsenteePdf() {
+    if (!state.currentRecord || state.dirty || state.busy) { notify('Save the daily attendance first, then share the PDF.', true); return; }
+    const button = els.shareAbsentees;
+    if (button) { button.disabled = true; button.textContent = 'Preparing PDF…'; }
+    try {
+      const meta = getAttendanceReportMeta();
+      const blob = await buildAttendancePdf(getAbsenteeAndLateEntries(), meta);
+      const fileName = `ezee-vision-attendance-class-${safeFilePart(state.classNumber)}-${safeFilePart(state.batch.toLowerCase())}-${state.dateKey}.pdf`;
+      if (window.AndroidBridge?.sharePdf) {
+        window.AndroidBridge.sharePdf(fileName, bytesToBase64(new Uint8Array(await blob.arrayBuffer())));
+        notify('PDF ready. Choose WhatsApp, then select the correct class group.');
+        return;
+      }
+      const file = new File([blob], fileName, { type: 'application/pdf' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: meta.title, text: meta.heading });
+        notify('Choose WhatsApp and select the correct class group.');
+        return;
+      }
+      const url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = fileName; document.body.appendChild(link); link.click(); link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+      notify('PDF downloaded. Open WhatsApp and attach it as a Document.');
+    } catch (error) {
+      notify(error?.message || 'Could not prepare the attendance PDF.', true);
+    } finally {
+      if (button) { button.textContent = 'Share PDF · WhatsApp'; button.disabled = !state.currentRecord || state.dirty || state.busy; }
+    }
   }
 
   function printMonthlyReport() {
@@ -1043,6 +1234,7 @@
   });
   els.saveDay?.addEventListener('click', saveDailyAttendance);
   els.printAbsentees?.addEventListener('click', printAbsentees);
+  els.shareAbsentees?.addEventListener('click', shareAbsenteePdf);
   els.exportMonth?.addEventListener('click', exportMonthlyCsv);
   els.printMonth?.addEventListener('click', printMonthlyReport);
   els.exportStudent?.addEventListener('click', exportStudentCsv);
