@@ -34,8 +34,8 @@ let pendingLesson = null;
 // Add future teacher emails here AND to firestore.rules; no Firebase Auth accounts or passwords are recreated.
 const APPROVED_ATTENDANCE_EMAILS = new Set([
   'creativesayeedd@gmail.com',
-  'aqueelenamullah@gmail.com'
-  'intelligenceai007@gmail.com'
+  'aqueelenamullah@gmail.com',
+  'intelligenceai007@gmail.com',
   'mdtakmil300@gmail.com'
 ]);
 const buttonBusyStates = new WeakMap();
