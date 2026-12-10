@@ -11,7 +11,8 @@ service cloud.firestore {
       return signedIn()
         && request.auth.token.email in [
           'creativesayeedd@gmail.com',
-          'aqueelenamullah@gmail.com'
+          'aqueelenamullah@gmail.com',
+          'mdtakmil300@gmail.com'
         ];
     }
 
@@ -45,7 +46,7 @@ service cloud.firestore {
         && request.resource.data.teacherUid == request.auth.uid;
     }
 
-    // Shared institute student register: only the two approved email accounts can access it.
+    // Shared institute student register: only approved teacher emails can access it.
     match /attendanceStudents/{studentDocId} {
       allow create: if approvedAttendanceTeacher()
         && ownsIncomingRecord()
@@ -91,5 +92,36 @@ service cloud.firestore {
         && request.resource.data.entries.size() <= 300
         && request.resource.data.updatedByUid == request.auth.uid;
     }
+
+    // Homework assignments and student checks are shared separately from attendance sheets.
+    // Deleting a homework document removes only that assignment and its embedded checks.
+    match /homeworkAssignments/{homeworkId} {
+      allow read, delete: if approvedAttendanceTeacher();
+      allow create: if approvedAttendanceTeacher()
+        && validAttendanceClass(request.resource.data.classNumber)
+        && validAttendanceBatchForClass(request.resource.data.classNumber, request.resource.data.batch)
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() > 0
+        && request.resource.data.topic is string
+        && request.resource.data.topic.size() > 0
+        && request.resource.data.givenDate is string
+        && request.resource.data.dueDate is string
+        && request.resource.data.entries is list
+        && request.resource.data.entries.size() <= 300
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.updatedByUid == request.auth.uid;
+      allow update: if approvedAttendanceTeacher()
+        && validAttendanceClass(request.resource.data.classNumber)
+        && validAttendanceBatchForClass(request.resource.data.classNumber, request.resource.data.batch)
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() > 0
+        && request.resource.data.topic is string
+        && request.resource.data.topic.size() > 0
+        && request.resource.data.entries is list
+        && request.resource.data.entries.size() <= 300
+        && request.resource.data.createdByUid == resource.data.createdByUid
+        && request.resource.data.updatedByUid == request.auth.uid;
+    }
+
   }
 }

@@ -150,7 +150,7 @@
   }
 
   function setAttendancePanel(panel) {
-    if (!['students', 'daily', 'reports'].includes(panel)) return;
+    if (!['students', 'daily', 'reports', 'homework'].includes(panel)) return;
     state.panel = panel;
     $$('[data-attendance-panel]').forEach((button) => {
       const active = button.dataset.attendancePanel === panel;
@@ -165,6 +165,7 @@
     if (panel === 'students') renderStudents();
     if (panel === 'daily') renderDailyAttendance();
     if (panel === 'reports') renderReports();
+    if (panel === 'homework') window.EVHomework?.render();
   }
 
   function allowedBatches(classNumber) {
@@ -332,7 +333,7 @@
         </div>
         <div class="attendance-student-actions">
           <button type="button" class="attendance-mini-button" data-edit-student="${escapeHtml(student.id)}">Edit</button>
-          <button type="button" class="attendance-mini-button is-danger" data-delete-student="${escapeHtml(student.id)}">Delete</button>
+          <details class="attendance-more-menu"><summary aria-label="More student actions" title="More actions">•••</summary><div class="attendance-more-menu-popover"><button type="button" data-delete-student="${escapeHtml(student.id)}">Delete Student</button></div></details>
         </div>
       </article>`).join('');
   }
@@ -506,6 +507,8 @@
     if (closeDialog && els.confirmDialog?.open) els.confirmDialog.close();
     if (resolve) resolve(Boolean(accepted));
   }
+  // Shared confirmation dialog for adjacent modules such as Homework Tracker.
+  window.EVAppConfirm = Object.freeze({ ask: askConfirmation });
 
   async function importSuppliedRoster() {
     const roster = Array.isArray(window.EVAttendanceRoster?.entries) ? window.EVAttendanceRoster.entries : [];
@@ -963,16 +966,32 @@
     }).join('');
   }
 
-  function printAbsentees() {
-    if (!state.currentRecord || state.dirty) {
+  async function printAbsentees() {
+    if (!state.currentRecord || state.dirty || state.busy) {
       notify('Save the daily attendance first, then print the attendance report.', true);
       return;
     }
-    const entries = getAbsenteeAndLateEntries();
-    const meta = getAttendanceReportMeta();
-    const rows = attendanceReportRowsHtml(entries);
-    const html = `<main class="ev-print-page">${brandPrintHeader()}<h2 class="ev-print-title">${escapeHtml(meta.heading)}</h2><table class="ev-print-table"><thead><tr><th style="width:10%">Sl. No.</th><th style="width:18%">Student ID</th><th>Name</th><th style="width:16%">Status</th><th style="width:16%">Late By</th></tr></thead><tbody>${rows}</tbody></table>${printSignatureBlock()}<footer class="ev-auto-watermark">This is an auto generated Print Designed By Shahid Sir</footer></main>`;
-    printDocument(meta.title, html);
+    const button = els.printAbsentees;
+    if (button) { button.disabled = true; button.textContent = 'Preparing PDF…'; }
+    try {
+      const meta = getAttendanceReportMeta();
+      const blob = await buildAttendancePdf(getAbsenteeAndLateEntries(), meta);
+      const fileName = `ezee-vision-attendance-class-${safeFilePart(state.classNumber)}-${safeFilePart(state.batch.toLowerCase())}-${state.dateKey}.pdf`;
+      if (typeof window.AndroidBridge?.printPdf === 'function') {
+        window.AndroidBridge.printPdf(fileName, bytesToBase64(new Uint8Array(await blob.arrayBuffer())));
+        notify('Opening the exact A4 PDF used by WhatsApp sharing.');
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const printWindow = window.open(url, '_blank');
+      if (!printWindow) { URL.revokeObjectURL(url); notify('Allow pop-ups to open the attendance PDF for printing.', true); return; }
+      notify('PDF opened. Use the PDF viewer print option.');
+      window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (error) {
+      notify(error?.message || 'Could not prepare the attendance PDF.', true);
+    } finally {
+      if (button) { button.textContent = 'Print Report · A4'; button.disabled = !state.currentRecord || state.dirty || state.busy; }
+    }
   }
 
   // Self-contained PDF generator: works offline and does not depend on a third-party CDN.
@@ -1035,7 +1054,8 @@
           stream += pdfText(columns[0] + 5, y + 7.2, serial, 8.5);
           stream += pdfText(columns[1] + 5, y + 7.2, entry.studentId, 8.5);
           stream += pdfText(columns[2] + 5, y + 7.2, name, 8.5);
-          stream += pdfText(columns[3] + 5, y + 7.2, entry.status, 8.5, 'F2', entry.status === 'Late' ? '0.12 0.32 0.62' : '0.68 0.14 0.12');
+          const statusColor = entry.status === 'Absent' ? '0.70 0.13 0.12' : (entry.status === 'Late' ? '0.12 0.32 0.62' : '0.13 0.17 0.14');
+          stream += pdfText(columns[3] + 5, y + 7.2, entry.status, 8.5, 'F2', statusColor);
           stream += pdfText(columns[4] + 5, y + 7.2, lateBy, 8.5);
         });
       }
@@ -1119,7 +1139,7 @@
       }
       const isAndroidWebView = /EZEEVisionAndroid/i.test(navigator.userAgent) || Boolean(window.AndroidBridge);
       if (isAndroidWebView) {
-        notify('Direct PDF sharing needs the updated EZEE VISION Android app. Install APK version 1.5.2, then try again.', true);
+        notify('Direct PDF sharing needs the updated EZEE VISION Android app. Install APK version 1.6.0, then try again.', true);
         return;
       }
       // Browser fallback only. Blob downloads are not supported by Android WebView DownloadManager.
@@ -1179,7 +1199,9 @@
       renderStudents();
       renderDailyAttendance();
       renderReports();
+      window.EVHomework?.setAuth(null, false);
     } else {
+      window.EVHomework?.setAuth(state.user, state.attendanceAllowed);
       startAttendanceRealtimeSync();
       loadAttendanceData().catch((error) => notify(friendlyError(error), true));
     }
@@ -1231,6 +1253,7 @@
     renderStudents();
     renderDailyAttendance();
     renderReports();
+    window.EVHomework?.contextChanged();
   }
   [els.classSelect, els.batchSelect, els.dateSelect].forEach((control) => control?.addEventListener('change', handleAttendanceContextChange));
 

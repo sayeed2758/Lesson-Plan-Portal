@@ -190,6 +190,7 @@
             <button type="button" class="is-active" data-attendance-panel="students" aria-pressed="true"><span aria-hidden="true">♙</span> Student Register</button>
             <button type="button" data-attendance-panel="daily" aria-pressed="false"><span aria-hidden="true">✓</span> Daily Attendance</button>
             <button type="button" data-attendance-panel="reports" aria-pressed="false"><span aria-hidden="true">▤</span> Monthly Reports</button>
+            <button type="button" data-attendance-panel="homework" aria-pressed="false"><span aria-hidden="true">▣</span> Homework Tracker</button>
           </nav>
 
           <section class="attendance-panel is-active" id="attendanceStudentsPanel" data-attendance-section="students">
@@ -217,6 +218,40 @@
             <div class="attendance-report-actions"><button class="attendance-primary-button" id="attendanceExportMonth" type="button" disabled>Export Monthly CSV</button><button class="attendance-quiet-button" id="attendancePrintMonth" type="button" disabled>Print Monthly Report</button></div>
             <div class="attendance-student-report" id="attendanceStudentReport"><div class="attendance-empty-state">Select a student to view their monthly report.</div></div>
             <div class="attendance-report-actions"><button class="attendance-quiet-button" id="attendanceExportStudent" type="button" disabled>Export Student CSV</button><button class="attendance-quiet-button" id="attendancePrintStudent" type="button" disabled>Print Student Report</button></div>
+          </section>
+
+          <section class="attendance-panel homework-panel" id="attendanceHomeworkPanel" data-attendance-section="homework" hidden>
+            <div class="attendance-panel-heading homework-heading">
+              <div><p class="attendance-kicker">ASSIGNMENT &amp; FOLLOW-UP</p><h2>Homework Tracker</h2><p>Track each subject assignment separately using the existing attendance student register.</p></div>
+              <button class="attendance-primary-button" id="homeworkNewAssignment" type="button">＋ New Homework</button>
+            </div>
+            <div class="homework-intro-note">The same Class 4–10 student records are used here. Attendance status never changes homework status automatically.</div>
+            <section class="homework-editor" id="homeworkEditor" hidden>
+              <div class="homework-editor-heading"><div><p class="attendance-kicker">ASSIGNMENT DETAILS</p><h3 id="homeworkEditorTitle">Create Homework</h3></div><span class="homework-editor-badge">Shared with approved teachers</span></div>
+              <div class="homework-form-grid">
+                <label><span>Subject *</span><input id="homeworkSubject" maxlength="60" required placeholder="e.g. Mathematics"></label>
+                <label><span>Chapter / Topic *</span><input id="homeworkTopic" maxlength="120" required placeholder="e.g. Fractions - Exercise 3"></label>
+                <label><span>Given Date *</span><input id="homeworkGivenDate" type="date" required></label>
+                <label><span>Due Date *</span><input id="homeworkDueDate" type="date" required></label>
+              </div>
+              <label class="homework-description-label"><span>Homework Description</span><textarea id="homeworkAssignmentDescription" rows="2" maxlength="600" placeholder="Write questions, page numbers or instructions…"></textarea></label>
+              <div class="homework-student-heading"><div><h3>Student-wise Checking</h3><p>Set each student's work to Submitted, Not Done, Incomplete, Excused or Not Checked.</p></div><span id="homeworkStudentCount" class="attendance-date-badge">0 students</span></div>
+              <div id="homeworkStudentChecks" class="homework-student-checks"><div class="attendance-empty-state">Select a class and batch with registered students.</div></div>
+              <p id="homeworkFormMessage" class="attendance-form-message" role="alert" hidden></p>
+              <div class="attendance-dialog-actions homework-form-actions"><button class="attendance-quiet-button" id="homeworkCancelEdit" type="button">Cancel</button><button class="attendance-primary-button" id="homeworkSaveAssignment" type="button">Save Homework Record</button></div>
+            </section>
+            <section class="homework-records-section">
+              <div class="homework-filter-row">
+                <label><span>Month</span><input id="homeworkMonth" type="month"></label>
+                <label><span>Subject filter</span><input id="homeworkSubjectFilter" type="search" placeholder="All subjects"></label>
+              </div>
+              <div class="homework-summary-grid" id="homeworkMonthStats"></div>
+              <div class="homework-assignment-list" id="homeworkAssignmentList"><div class="attendance-empty-state">Sign in to load shared homework records.</div></div>
+            </section>
+            <section class="homework-followup-section">
+              <div class="homework-student-heading"><div><p class="attendance-kicker">MONTHLY OVERVIEW</p><h3>Student Follow-up Summary</h3><p>Counts of Not Done and Incomplete assignments for this month.</p></div></div>
+              <div id="homeworkStudentSummary" class="attendance-month-table-wrap"><div class="attendance-empty-state">No monthly homework checks yet.</div></div>
+            </section>
           </section>
         </div>
       </section>
@@ -373,6 +408,7 @@
   <script src="script.js"></script>
   <script src="attendance-roster.js"></script>
   <script src="attendance.js"></script>
+  <script src="homework.js"></script>
   <script type="module" src="firebase-cloud.js"></script>
 </body>
 </html>

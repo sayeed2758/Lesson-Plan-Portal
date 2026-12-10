@@ -30,12 +30,11 @@ let currentUser = null;
 let createMode = false;
 let records = [];
 let pendingLesson = null;
-// Attendance access is intentionally limited to the two existing teacher accounts supplied by the institute owner.
+// Attendance access is intentionally limited to the three teacher emails supplied by the institute owner.
 // Add future teacher emails here AND to firestore.rules; no Firebase Auth accounts or passwords are recreated.
 const APPROVED_ATTENDANCE_EMAILS = new Set([
   'creativesayeedd@gmail.com',
   'aqueelenamullah@gmail.com',
-  'intelligenceai007@gmail.com',
   'mdtakmil300@gmail.com'
 ]);
 const buttonBusyStates = new WeakMap();
@@ -292,6 +291,83 @@ function createCloudBridge(configured) {
         transaction.set(reference, savedPayload, { merge: true });
       });
       return { id, ...savedPayload };
+    },
+    async listHomeworkAssignments() {
+      requireAttendanceAccess();
+      const snapshot = await getDocs(collection(db, 'homeworkAssignments'));
+      return snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    },
+    listenHomeworkAssignments(onData, onError = () => {}) {
+      requireAttendanceAccess();
+      return onSnapshot(collection(db, 'homeworkAssignments'), (snapshot) => {
+        onData(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
+      }, onError);
+    },
+    async saveHomeworkAssignment(assignment) {
+      const user = requireAttendanceAccess();
+      const id = String(assignment.id || '').trim();
+      const expectedVersion = String(assignment.expectedUpdatedAtClient || '');
+      const data = { ...assignment };
+      delete data.id;
+      delete data.expectedUpdatedAtClient;
+      const classNumber = String(data.classNumber || '');
+      const batch = String(data.batch || '');
+      const entries = Array.isArray(data.entries) ? data.entries : [];
+      if (!['4', '5', '6', '7', '8', '9', '10'].includes(classNumber)) throw new Error('Choose a valid class for this homework.');
+      if (!(batch === 'Evening' || (batch === 'Morning' && ['6', '10'].includes(classNumber)))) throw new Error('This batch is not available for the selected class.');
+      if (!String(data.subject || '').trim() || !String(data.topic || '').trim()) throw new Error('Subject and Chapter / Topic are required.');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(data.givenDate || '')) || !/^\d{4}-\d{2}-\d{2}$/.test(String(data.dueDate || ''))) throw new Error('Enter valid Given Date and Due Date.');
+      if (entries.length > 300) throw new Error('A homework assignment can contain up to 300 students.');
+      const allowedStatuses = ['Submitted', 'Not Done', 'Incomplete', 'Excused', 'Not Checked'];
+      if (entries.some((entry) => !entry.studentId || !entry.name || !allowedStatuses.includes(entry.status))) throw new Error('Every student must have a valid Student ID, name and homework status.');
+      const now = new Date().toISOString();
+      if (!id) {
+        const payload = {
+          ...data,
+          classNumber, batch,
+          createdByUid: user.uid, createdByEmail: user.email || '',
+          updatedByUid: user.uid, updatedByEmail: user.email || '',
+          createdAt: serverTimestamp(), createdAtClient: now,
+          updatedAt: serverTimestamp(), updatedAtClient: now,
+          schemaVersion: 1
+        };
+        const reference = await addDoc(collection(db, 'homeworkAssignments'), payload);
+        return { id: reference.id, ...payload };
+      }
+      const reference = doc(db, 'homeworkAssignments', id);
+      let savedPayload = null;
+      await runTransaction(db, async (transaction) => {
+        const snapshot = await transaction.get(reference);
+        if (!snapshot.exists()) throw new Error('This homework assignment has been removed. Refresh the Homework Tracker.');
+        const existing = snapshot.data();
+        if (String(existing.updatedAtClient || '') !== expectedVersion) throw new Error('Another teacher edited this homework assignment. Refresh it and review the latest data before saving again.');
+        savedPayload = {
+          ...data,
+          classNumber, batch,
+          createdByUid: existing.createdByUid || user.uid,
+          createdByEmail: existing.createdByEmail || user.email || '',
+          updatedByUid: user.uid, updatedByEmail: user.email || '',
+          updatedAt: serverTimestamp(), updatedAtClient: now,
+          schemaVersion: 1
+        };
+        transaction.set(reference, savedPayload, { merge: true });
+      });
+      return { id, ...savedPayload };
+    },
+    async deleteHomeworkAssignment(id, expectedUpdatedAtClient = '') {
+      requireAttendanceAccess();
+      if (!id) throw new Error('Homework assignment ID is missing. Refresh and try again.');
+      const reference = doc(db, 'homeworkAssignments', id);
+      let removed = null;
+      await runTransaction(db, async (transaction) => {
+        const snapshot = await transaction.get(reference);
+        if (!snapshot.exists()) throw new Error('This homework assignment has already been deleted.');
+        const existing = snapshot.data();
+        if (String(existing.updatedAtClient || '') !== String(expectedUpdatedAtClient || '')) throw new Error('Another teacher updated this homework assignment. Refresh before deleting.');
+        removed = { subject: existing.subject || '', topic: existing.topic || '', classNumber: existing.classNumber || '', batch: existing.batch || '' };
+        transaction.delete(reference);
+      });
+      return removed;
     }
   });
 }
