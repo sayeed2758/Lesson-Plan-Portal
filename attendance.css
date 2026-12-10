@@ -39,8 +39,8 @@ body {
   z-index: 1200;
   inset: auto 0 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
   width: 100%;
   padding: 9px max(12px, env(safe-area-inset-left, 0px)) calc(9px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--attendance-border);
@@ -96,7 +96,8 @@ body {
 .app-tab-button:active { transform: scale(.97); }
 
 /* Attendance workspace shell. */
-.attendance-screen {
+.attendance-screen,
+.homework-app-screen {
   width: min(100% - 28px, 1040px);
   margin: 24px auto 32px;
   padding: clamp(16px, 3vw, 28px);
@@ -227,7 +228,7 @@ body {
 
 .attendance-section-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 0 0 16px;
   padding: 6px;
@@ -473,7 +474,7 @@ body {
 }
 
 @media (max-width: 680px) {
-  .attendance-screen { width: calc(100% - 18px); margin: 12px auto 22px; padding: 13px; border-radius: 21px; }
+  .attendance-screen, .homework-app-screen { width: calc(100% - 18px); margin: 12px auto 22px; padding: 13px; border-radius: 21px; }
   .attendance-page-head { align-items: flex-start; flex-direction: column; gap: 10px; }
   .attendance-title-icon { width: 48px; height: 48px; flex-basis: 48px; border-radius: 15px; font-size: 23px; }
   .attendance-page-head h1 { font-size: 24px; }
@@ -591,7 +592,7 @@ body {
 .homework-card-actions { display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:12px; }
 .homework-followup-section .attendance-month-table-wrap { margin-top:9px; }
 @media(max-width:680px) {
-  .attendance-section-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; padding:4px; }
+  .attendance-section-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; }
   .attendance-section-tabs button { min-height:55px; padding:6px 2px; font-size:9px; word-break:normal; }
   .homework-heading { flex-direction:column; }
   .homework-heading > button { width:100%; }
@@ -603,3 +604,11 @@ body {
   .homework-form-grid,.homework-filter-row { grid-template-columns:1fr; }
   .homework-card-actions > button { flex:1 1 calc(50% - 7px); }
 }
+
+/* Standalone Homework workspace, separate from Attendance navigation. */
+.homework-context-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.homework-app-screen .homework-panel { margin-top: 0; }
+.homework-status-chips .is-excused { color: #5f4a88; border-color: #d8cce9; background: #faf7ff; }
+.homework-summary-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 680px) { .homework-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .homework-context-grid { grid-template-columns: 1fr; } }

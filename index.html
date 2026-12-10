@@ -190,7 +190,6 @@
             <button type="button" class="is-active" data-attendance-panel="students" aria-pressed="true"><span aria-hidden="true">♙</span> Student Register</button>
             <button type="button" data-attendance-panel="daily" aria-pressed="false"><span aria-hidden="true">✓</span> Daily Attendance</button>
             <button type="button" data-attendance-panel="reports" aria-pressed="false"><span aria-hidden="true">▤</span> Monthly Reports</button>
-            <button type="button" data-attendance-panel="homework" aria-pressed="false"><span aria-hidden="true">▣</span> Homework Tracker</button>
           </nav>
 
           <section class="attendance-panel is-active" id="attendanceStudentsPanel" data-attendance-section="students">
@@ -220,7 +219,34 @@
             <div class="attendance-report-actions"><button class="attendance-quiet-button" id="attendanceExportStudent" type="button" disabled>Export Student CSV</button><button class="attendance-quiet-button" id="attendancePrintStudent" type="button" disabled>Print Student Report</button></div>
           </section>
 
-          <section class="attendance-panel homework-panel" id="attendanceHomeworkPanel" data-attendance-section="homework" hidden>
+
+        </div>
+      </section>
+
+
+      <section class="app-screen homework-app-screen" id="homeworkScreen" data-app-screen="homework" hidden aria-labelledby="homeworkScreenTitle">
+        <div class="attendance-page-head">
+          <div class="attendance-title-lockup">
+            <span class="attendance-title-icon" aria-hidden="true">▣</span>
+            <div><p class="attendance-kicker">EZEE VISION CHAMPUA · ASSIGNMENT FOLLOW-UP</p><h1 id="homeworkScreenTitle">Homework Management</h1><p class="attendance-subtitle">Shared homework records · Uses the existing institute student register</p></div>
+          </div>
+          <div class="attendance-auth-state" id="homeworkAuthState"><span class="attendance-status-dot"></span><span id="homeworkAuthText">Checking teacher account…</span></div>
+        </div>
+        <div class="attendance-login-required" id="homeworkLoginRequired">
+          <div class="attendance-empty-icon" aria-hidden="true">🔒</div>
+          <h2>Teacher sign-in required</h2>
+          <p id="homeworkLoginMessage">Sign in with an approved institute teacher email to create and review shared homework records.</p>
+          <button class="attendance-primary-button" type="button" data-open-teacher>Open Teacher Portal</button>
+        </div>
+        <div class="attendance-workspace" id="homeworkWorkspace" hidden>
+          <section class="attendance-context-card" aria-label="Homework class and batch selection">
+            <div class="attendance-context-heading"><div><p class="attendance-kicker">SHARED HOMEWORK REGISTER</p><h2>Choose Class &amp; Batch</h2></div><span class="attendance-private-pill">Shared Records</span></div>
+            <div class="attendance-context-grid homework-context-grid">
+              <label><span>Class</span><select id="homeworkClassSelect"><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
+              <label><span>Batch</span><select id="homeworkBatchSelect"><option value="Evening">Evening Batch</option></select></label>
+            </div>
+          </section>
+          <section class="attendance-panel homework-panel" id="homeworkPanel">
             <div class="attendance-panel-heading homework-heading">
               <div><p class="attendance-kicker">ASSIGNMENT &amp; FOLLOW-UP</p><h2>Homework Tracker</h2><p>Track each subject assignment separately using the existing attendance student register.</p></div>
               <button class="attendance-primary-button" id="homeworkNewAssignment" type="button">＋ New Homework</button>
@@ -261,6 +287,7 @@
   <nav class="app-bottom-nav" id="appBottomNav" aria-label="Main app navigation">
     <button type="button" class="app-tab-button is-active" data-app-tab="home" aria-current="page"><span class="app-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
     <button type="button" class="app-tab-button" data-app-tab="attendance" aria-pressed="false"><span class="app-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v3m6-3v3M4 7h16v14H4z"/><path d="m8 13 2.5 2.5L16 10"/></svg></span><span>Attendance</span></button>
+    <button type="button" class="app-tab-button" data-app-tab="homework" aria-pressed="false"><span class="app-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v14H5V6a2 2 0 0 1 2-2Z"/><path d="M9 4V2h6v2M8 10h8M8 14h5M8 18h7"/><path d="m15 14 1.5 1.5L20 12"/></svg></span><span>Homework</span></button>
     <button type="button" class="app-tab-button" data-app-tab="teacher" aria-pressed="false"><span class="app-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Teacher Portal</span></button>
   </nav>
 

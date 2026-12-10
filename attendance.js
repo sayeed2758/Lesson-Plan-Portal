@@ -1,5 +1,5 @@
 /* EZEE VISION CHAMPUA — Attendance Workspace
- * Three-screen app navigation + Firebase-backed class/batch attendance.
+ * Four-screen app navigation + Firebase-backed class/batch attendance.
  * Daily records store ID/name snapshots so past reports survive student removal.
  */
 (() => {
@@ -10,6 +10,7 @@
   const screens = {
     home: $('#home'),
     attendance: $('#attendanceScreen'),
+    homework: $('#homeworkScreen'),
     teacher: $('#teacherPortalScreen')
   };
   const tabButtons = $$('[data-app-tab]');
@@ -146,11 +147,12 @@
       if (state.user && state.attendanceAllowed && (state.loadedForUid !== state.user.uid || Date.now() - state.loadedAt > 120000)) loadAttendanceData().catch((error) => notify(error.message || 'Could not load attendance data.', true));
       else renderLoginState();
     }
+    if (name === 'homework') window.EVHomework?.render();
     return true;
   }
 
   function setAttendancePanel(panel) {
-    if (!['students', 'daily', 'reports', 'homework'].includes(panel)) return;
+    if (!['students', 'daily', 'reports'].includes(panel)) return;
     state.panel = panel;
     $$('[data-attendance-panel]').forEach((button) => {
       const active = button.dataset.attendancePanel === panel;
@@ -165,7 +167,6 @@
     if (panel === 'students') renderStudents();
     if (panel === 'daily') renderDailyAttendance();
     if (panel === 'reports') renderReports();
-    if (panel === 'homework') window.EVHomework?.render();
   }
 
   function allowedBatches(classNumber) {
@@ -1253,7 +1254,6 @@
     renderStudents();
     renderDailyAttendance();
     renderReports();
-    window.EVHomework?.contextChanged();
   }
   [els.classSelect, els.batchSelect, els.dateSelect].forEach((control) => control?.addEventListener('change', handleAttendanceContextChange));
 
