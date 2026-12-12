@@ -35,7 +35,8 @@ let pendingLesson = null;
 const APPROVED_ATTENDANCE_EMAILS = new Set([
   'creativesayeedd@gmail.com',
   'aqueelenamullah@gmail.com',
-  'mdtakmil300@gmail.com'
+  'mdtakmil300@gmail.com',
+  'mdzeeshanaqueel@gmail.com'
 ]);
 const buttonBusyStates = new WeakMap();
 
